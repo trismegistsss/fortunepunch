@@ -1,0 +1,1040 @@
+fileFormatVersion: 2
+guid: 9279ad4939da9c64fb76a53b464a6070
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6353722754667865979
+    second: weekly-swords_0
+  - first:
+      213: 8886509554102892043
+    second: weekly-swords_1
+  - first:
+      213: -8010640682078087573
+    second: weekly-swords_2
+  - first:
+      213: -5186855860441216813
+    second: weekly-swords_3
+  - first:
+      213: -1396563832158209666
+    second: weekly-swords_4
+  - first:
+      213: -6461811982614575356
+    second: weekly-swords_5
+  - first:
+      213: 1374007127518970326
+    second: weekly-swords_6
+  - first:
+      213: -1200048177831424238
+    second: weekly-swords_7
+  - first:
+      213: 582415642285945232
+    second: weekly-swords_8
+  - first:
+      213: 5504701414559933596
+    second: weekly-swords_9
+  - first:
+      213: -7036759802260600945
+    second: weekly-swords_10
+  - first:
+      213: 1347036573854342595
+    second: weekly-swords_11
+  - first:
+      213: -653038258272232988
+    second: weekly-swords_12
+  - first:
+      213: 8143774739227004012
+    second: weekly-swords_13
+  - first:
+      213: -8033953256047239339
+    second: weekly-swords_14
+  - first:
+      213: -8856533033435223375
+    second: weekly-swords_15
+  - first:
+      213: -2353250353265626737
+    second: weekly-swords_16
+  - first:
+      213: 130516931000657223
+    second: weekly-swords_17
+  - first:
+      213: 6090867596003408183
+    second: weekly-swords_18
+  - first:
+      213: -6637359249828899044
+    second: weekly-swords_19
+  - first:
+      213: 4611415667206635079
+    second: weekly-swords_20
+  - first:
+      213: -807273214935674570
+    second: weekly-swords_21
+  - first:
+      213: 4120656437228740746
+    second: weekly-swords_22
+  - first:
+      213: 8093054342031091326
+    second: weekly-swords_23
+  - first:
+      213: -4067878614695235470
+    second: weekly-swords_24
+  - first:
+      213: 920916732761011592
+    second: weekly-swords_25
+  - first:
+      213: 5764770245773911091
+    second: weekly-swords_26
+  - first:
+      213: -3440354372141887750
+    second: weekly-swords_27
+  - first:
+      213: -597164256638889017
+    second: weekly-swords_28
+  - first:
+      213: 2163864913635087680
+    second: weekly-swords_29
+  - first:
+      213: -3918435613009647987
+    second: weekly-swords_30
+  - first:
+      213: 8068737762529817942
+    second: weekly-swords_31
+  - first:
+      213: -4132531573551591416
+    second: weekly-swords_32
+  - first:
+      213: 65871228248592521
+    second: weekly-swords_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: weekly-swords_0
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 889
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58894be61da03d7a0800000000000000
+      internalID: -6353722754667865979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_1
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 3
+        width: 1182
+        height: 939
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06fa615b59335b70800000000000000
+      internalID: 8886509554102892043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_2
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 903
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b665179edbc74d090800000000000000
+      internalID: -8010640682078087573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_3
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 816
+        width: 58
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d88f3973169408b0800000000000000
+      internalID: -5186855860441216813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_4
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 865
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e793d0e08986e9ce0800000000000000
+      internalID: -1396563832158209666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_5
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 845
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40745eaec380356a0800000000000000
+      internalID: -6461811982614575356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_6
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 792
+        width: 98
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d18f92e334711310800000000000000
+      internalID: 1374007127518970326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_7
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 792
+        width: 34
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fc0075a82985fe0800000000000000
+      internalID: -1200048177831424238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_8
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 816
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 091b51ed0f7251800800000000000000
+      internalID: 582415642285945232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_9
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 759
+        width: 48
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c946f6975c0a46c40800000000000000
+      internalID: 5504701414559933596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_10
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 751
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8742800e38685e90800000000000000
+      internalID: -7036759802260600945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_11
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 743
+        width: 9
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd1c0480a2a1b210800000000000000
+      internalID: 1347036573854342595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_12
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 721
+        width: 68
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e991fef921ffe6f0800000000000000
+      internalID: -653038258272232988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_13
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 743
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ccc6e4aff740170800000000000000
+      internalID: 8143774739227004012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_14
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 457
+        width: 179
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f163f441aa18090800000000000000
+      internalID: -8033953256047239339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_15
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 524
+        width: 153
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1baa4984126471580800000000000000
+      internalID: -8856533033435223375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_16
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 526
+        width: 164
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f813a029543975fd0800000000000000
+      internalID: -2353250353265626737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_17
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 455
+        width: 184
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745e77d0570bfc100800000000000000
+      internalID: 130516931000657223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_18
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 332
+        width: 181
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73978b9cecb178450800000000000000
+      internalID: 6090867596003408183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_19
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 329
+        width: 168
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c179b43bdec53e3a0800000000000000
+      internalID: -6637359249828899044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_20
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 248
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74eb583fd1a0fff30800000000000000
+      internalID: 4611415667206635079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_21
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 192
+        width: 56
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6315213c94dfbc4f0800000000000000
+      internalID: -807273214935674570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_22
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 206
+        width: 9
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a80227e82338f2930800000000000000
+      internalID: 4120656437228740746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_23
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 222
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7622b49b0e405070800000000000000
+      internalID: 8093054342031091326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_24
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 226
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 270bea5d3fdfb87c0800000000000000
+      internalID: -4067878614695235470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_25
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 104
+        width: 100
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885fee3a3e0c7cc00800000000000000
+      internalID: 920916732761011592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_26
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 201
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3346817def3900050800000000000000
+      internalID: 5764770245773911091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_27
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 167
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe45032de76140d0800000000000000
+      internalID: -3440354372141887750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_28
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 106
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c39a72c54276b7f0800000000000000
+      internalID: -597164256638889017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_29
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 105
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045962f9ca7970e10800000000000000
+      internalID: 2163864913635087680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_30
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 110
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86e15b129bee99c0800000000000000
+      internalID: -3918435613009647987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_31
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 55
+        width: 22
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655be59be3ae9ff60800000000000000
+      internalID: 8068737762529817942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_32
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 70
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8001f5fcd6c46a6c0800000000000000
+      internalID: -4132531573551591416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weekly-swords_33
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 48
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9801da878850ae000800000000000000
+      internalID: 65871228248592521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      weekly-swords_0: -6353722754667865979
+      weekly-swords_1: 8886509554102892043
+      weekly-swords_10: -7036759802260600945
+      weekly-swords_11: 1347036573854342595
+      weekly-swords_12: -653038258272232988
+      weekly-swords_13: 8143774739227004012
+      weekly-swords_14: -8033953256047239339
+      weekly-swords_15: -8856533033435223375
+      weekly-swords_16: -2353250353265626737
+      weekly-swords_17: 130516931000657223
+      weekly-swords_18: 6090867596003408183
+      weekly-swords_19: -6637359249828899044
+      weekly-swords_2: -8010640682078087573
+      weekly-swords_20: 4611415667206635079
+      weekly-swords_21: -807273214935674570
+      weekly-swords_22: 4120656437228740746
+      weekly-swords_23: 8093054342031091326
+      weekly-swords_24: -4067878614695235470
+      weekly-swords_25: 920916732761011592
+      weekly-swords_26: 5764770245773911091
+      weekly-swords_27: -3440354372141887750
+      weekly-swords_28: -597164256638889017
+      weekly-swords_29: 2163864913635087680
+      weekly-swords_3: -5186855860441216813
+      weekly-swords_30: -3918435613009647987
+      weekly-swords_31: 8068737762529817942
+      weekly-swords_32: -4132531573551591416
+      weekly-swords_33: 65871228248592521
+      weekly-swords_4: -1396563832158209666
+      weekly-swords_5: -6461811982614575356
+      weekly-swords_6: 1374007127518970326
+      weekly-swords_7: -1200048177831424238
+      weekly-swords_8: 582415642285945232
+      weekly-swords_9: 5504701414559933596
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
