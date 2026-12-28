@@ -792,8 +792,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -17.265, y: -21}
-  m_SizeDelta: {x: 865.47, y: 220.97}
+  m_AnchoredPosition: {x: 0, y: -21}
+  m_SizeDelta: {x: 865, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5541248165104716295
 CanvasRenderer:
@@ -1372,7 +1372,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 59.3
+  m_fontSize: 59.25
   m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3458,6 +3458,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1866467127687461924}
     m_Modifications:
+    - target: {fileID: 937146323364136193, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -8.330002
+      objectReference: {fileID: 0}
     - target: {fileID: 2944438829997084118, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
       propertyPath: m_Name
       value: DayItem
@@ -3572,6 +3576,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1866467127687461924}
     m_Modifications:
+    - target: {fileID: 937146323364136193, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -8.330002
+      objectReference: {fileID: 0}
     - target: {fileID: 2944438829997084118, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
       propertyPath: m_Name
       value: DayItem (1)
@@ -3686,6 +3694,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1866467127687461924}
     m_Modifications:
+    - target: {fileID: 937146323364136193, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -8.330002
+      objectReference: {fileID: 0}
     - target: {fileID: 2944438829997084118, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
       propertyPath: m_Name
       value: DayItem (2)
@@ -3800,6 +3812,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1866467127687461924}
     m_Modifications:
+    - target: {fileID: 937146323364136193, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -8.330002
+      objectReference: {fileID: 0}
     - target: {fileID: 2944438829997084118, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
       propertyPath: m_Name
       value: DayItem (3)
@@ -3914,6 +3930,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1866467127687461924}
     m_Modifications:
+    - target: {fileID: 937146323364136193, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -8.330002
+      objectReference: {fileID: 0}
     - target: {fileID: 2944438829997084118, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
       propertyPath: m_Name
       value: DayItem (5)
@@ -4028,6 +4048,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1866467127687461924}
     m_Modifications:
+    - target: {fileID: 937146323364136193, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -8.330002
+      objectReference: {fileID: 0}
     - target: {fileID: 2944438829997084118, guid: 9707df4c07baa7147b7f92071019a2ee, type: 3}
       propertyPath: m_Name
       value: DayItem (4)
