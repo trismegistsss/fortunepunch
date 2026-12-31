@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282f5f875bb3a91418b2dc11a0a8ff14, type: 3}
+  m_Name: CharacterDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Characters.CharacterDatabase
+  characters:
+  - {fileID: 11400000, guid: 2ed3967079782d142b7960e8ae8023e2, type: 2}
+  - {fileID: 11400000, guid: bb21ae6a63f9cd54f954a24c15e1aae7, type: 2}
+  - {fileID: 11400000, guid: f74b4a3dbaa1a4041b00c91278f31989, type: 2}
+  - {fileID: 11400000, guid: 5c95230d5a51bf74ba5530e5036b7a20, type: 2}
+  - {fileID: 11400000, guid: 885186d1ceef23c4a96f6c988269f7ca, type: 2}
+  - {fileID: 11400000, guid: a49e6eaceb100264b90f6ae993b8c00e, type: 2}
+  - {fileID: 11400000, guid: 33a36a430b3c9b24aaf9621d966131e9, type: 2}
+  - {fileID: 11400000, guid: 7be285e376fecb84fa4e85d205637388, type: 2}
+  - {fileID: 11400000, guid: 4103b8d6a82541f41b848a6095fecade, type: 2}
+  - {fileID: 11400000, guid: fab0921e035b0b941959980333d455d8, type: 2}
+  - {fileID: 11400000, guid: 129e98b38057a8f4dabb886aaf56dbe5, type: 2}

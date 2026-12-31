@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a98b573acccae4bab4491fb5a29ad4, type: 3}
+  m_Name: SlotConfig
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Slot.SlotConfig
+  symbols:
+  - {fileID: 11400000, guid: 098ab15dc504f7145a39fd615a404fdc, type: 2}
+  - {fileID: 11400000, guid: 217f8f24b43f47a4f8832e7d9cdf3f4a, type: 2}
+  - {fileID: 11400000, guid: b3f51c3ea9a1b414189f94e14a73ed73, type: 2}
+  - {fileID: 11400000, guid: 7221d257abb587c4b9c7330012f6c95d, type: 2}
+  - {fileID: 11400000, guid: d0e539f569549824cb83f5981bb8d36b, type: 2}
+  - {fileID: 11400000, guid: 513dbe680a42a7a469cdac1c185e47a5, type: 2}
+  - {fileID: 11400000, guid: 7af00f6f1c51b6948b5c9db95217f04a, type: 2}
+  - {fileID: 11400000, guid: d53c0633b53e7974ebb8b8b2d93b8799, type: 2}
+  - {fileID: 11400000, guid: 168d7b7d19c1ceb4ea1f53ef952d04e2, type: 2}
+  - {fileID: 11400000, guid: 75b580cf125154f40916f58c6cef6898, type: 2}
+  - {fileID: 11400000, guid: 9ba82a7e0c6d130409051f190e0b40ee, type: 2}
+  - {fileID: 11400000, guid: f469c23a5fbabba45a1aadbc7ecc22b0, type: 2}
+  mixCombinations:
+  - id: primary_chips
+    symbols:
+    - {fileID: 11400000, guid: 098ab15dc504f7145a39fd615a404fdc, type: 2}
+    - {fileID: 11400000, guid: 217f8f24b43f47a4f8832e7d9cdf3f4a, type: 2}
+    - {fileID: 11400000, guid: b3f51c3ea9a1b414189f94e14a73ed73, type: 2}
+    pay: 3
+  - id: battle_set
+    symbols:
+    - {fileID: 11400000, guid: d53c0633b53e7974ebb8b8b2d93b8799, type: 2}
+    - {fileID: 11400000, guid: 7af00f6f1c51b6948b5c9db95217f04a, type: 2}
+    - {fileID: 11400000, guid: 513dbe680a42a7a469cdac1c185e47a5, type: 2}
+    pay: 6
+  pairPay: 1

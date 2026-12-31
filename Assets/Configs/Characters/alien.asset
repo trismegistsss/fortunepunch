@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227bf009663e13245b03e10b2b43f3b0, type: 3}
+  m_Name: alien
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Characters.CharacterConfig
+  id: alien
+  displayName: "\u041F\u0440\u0438\u0448\u0435\u043B\u0435\u0446"
+  icon: {fileID: 21300000, guid: 0fd6e610a97b54d42990783eb67625f8, type: 3}
+  image: {fileID: 21300000, guid: 1a61310a7c537c146a7ada8144194b47, type: 3}
+  card: {fileID: -5525127665916101840, guid: 5b7dd002a59a18745b7e0b10d82fe3e4, type: 3}
+  animator: {fileID: 0}
+  unlockedByDefault: 0
+  unlockCurrency: 0
+  unlockPrice: 15000
+  defaultStats:
+    hp: 165
+    attack: 28
+    armor: 10
+    critChance: 10
+  upgrades:
+  - level: 2
+    needExperience: 50
+    needCoins: 20
+    stats:
+      hp: 172
+      attack: 29
+      armor: 10
+      critChance: 10.2
+  - level: 3
+    needExperience: 100
+    needCoins: 30
+    stats:
+      hp: 178
+      attack: 30
+      armor: 11
+      critChance: 10.4
+  - level: 4
+    needExperience: 150
+    needCoins: 40
+    stats:
+      hp: 185
+      attack: 31
+      armor: 11
+      critChance: 10.6
+  - level: 5
+    needExperience: 200
+    needCoins: 50
+    stats:
+      hp: 191
+      attack: 32
+      armor: 12
+      critChance: 10.8
+  - level: 6
+    needExperience: 250
+    needCoins: 60
+    stats:
+      hp: 198
+      attack: 34
+      armor: 12
+      critChance: 11
+  - level: 7
+    needExperience: 300
+    needCoins: 70
+    stats:
+      hp: 205
+      attack: 35
+      armor: 12
+      critChance: 11.2
+  - level: 8
+    needExperience: 350
+    needCoins: 80
+    stats:
+      hp: 211
+      attack: 36
+      armor: 13
+      critChance: 11.4
+  - level: 9
+    needExperience: 400
+    needCoins: 90
+    stats:
+      hp: 218
+      attack: 37
+      armor: 13
+      critChance: 11.6
+  - level: 10
+    needExperience: 450
+    needCoins: 100
+    stats:
+      hp: 224
+      attack: 38
+      armor: 14
+      critChance: 11.8

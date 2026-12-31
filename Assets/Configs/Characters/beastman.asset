@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227bf009663e13245b03e10b2b43f3b0, type: 3}
+  m_Name: beastman
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Characters.CharacterConfig
+  id: beastman
+  displayName: "\u0417\u0432\u0435\u0440\u043E\u043B\u044E\u0434"
+  icon: {fileID: 21300000, guid: 5517b2edc9abd3741961ba3e87c136cd, type: 3}
+  image: {fileID: 21300000, guid: eaeebdfd16213554da7cf98ee80960ef, type: 3}
+  card: {fileID: 8294442799351564743, guid: 8a3d795d4fb2f6346ad8fcdfd71f9f00, type: 3}
+  animator: {fileID: 0}
+  unlockedByDefault: 0
+  unlockCurrency: 0
+  unlockPrice: 5000
+  defaultStats:
+    hp: 160
+    attack: 20
+    armor: 8
+    critChance: 7
+  upgrades:
+  - level: 2
+    needExperience: 50
+    needCoins: 20
+    stats:
+      hp: 166
+      attack: 21
+      armor: 8
+      critChance: 7.2
+  - level: 3
+    needExperience: 100
+    needCoins: 30
+    stats:
+      hp: 173
+      attack: 22
+      armor: 9
+      critChance: 7.4
+  - level: 4
+    needExperience: 150
+    needCoins: 40
+    stats:
+      hp: 179
+      attack: 22
+      armor: 9
+      critChance: 7.6
+  - level: 5
+    needExperience: 200
+    needCoins: 50
+    stats:
+      hp: 186
+      attack: 23
+      armor: 9
+      critChance: 7.8
+  - level: 6
+    needExperience: 250
+    needCoins: 60
+    stats:
+      hp: 192
+      attack: 24
+      armor: 10
+      critChance: 8
+  - level: 7
+    needExperience: 300
+    needCoins: 70
+    stats:
+      hp: 198
+      attack: 25
+      armor: 10
+      critChance: 8.2
+  - level: 8
+    needExperience: 350
+    needCoins: 80
+    stats:
+      hp: 205
+      attack: 26
+      armor: 10
+      critChance: 8.4
+  - level: 9
+    needExperience: 400
+    needCoins: 90
+    stats:
+      hp: 211
+      attack: 26
+      armor: 11
+      critChance: 8.6
+  - level: 10
+    needExperience: 450
+    needCoins: 100
+    stats:
+      hp: 218
+      attack: 27
+      armor: 11
+      critChance: 8.8

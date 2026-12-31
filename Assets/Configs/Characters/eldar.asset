@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227bf009663e13245b03e10b2b43f3b0, type: 3}
+  m_Name: eldar
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Characters.CharacterConfig
+  id: eldar
+  displayName: "\u042D\u043B\u044C\u0434\u0430\u0440"
+  icon: {fileID: 21300000, guid: c17ed4e9c59246d4d9efaf7ced1b7adc, type: 3}
+  image: {fileID: 21300000, guid: 390ef4ede964c5748b2e6d6eee386f55, type: 3}
+  card: {fileID: -7283946933247631770, guid: 5521e204dd0aa6c439ceb24581dda705, type: 3}
+  animator: {fileID: 0}
+  unlockedByDefault: 0
+  unlockCurrency: 0
+  unlockPrice: 10000
+  defaultStats:
+    hp: 140
+    attack: 26
+    armor: 8
+    critChance: 12
+  upgrades:
+  - level: 2
+    needExperience: 50
+    needCoins: 20
+    stats:
+      hp: 146
+      attack: 27
+      armor: 8
+      critChance: 12.2
+  - level: 3
+    needExperience: 100
+    needCoins: 30
+    stats:
+      hp: 151
+      attack: 28
+      armor: 9
+      critChance: 12.4
+  - level: 4
+    needExperience: 150
+    needCoins: 40
+    stats:
+      hp: 157
+      attack: 29
+      armor: 9
+      critChance: 12.6
+  - level: 5
+    needExperience: 200
+    needCoins: 50
+    stats:
+      hp: 162
+      attack: 30
+      armor: 9
+      critChance: 12.8
+  - level: 6
+    needExperience: 250
+    needCoins: 60
+    stats:
+      hp: 168
+      attack: 31
+      armor: 10
+      critChance: 13
+  - level: 7
+    needExperience: 300
+    needCoins: 70
+    stats:
+      hp: 174
+      attack: 32
+      armor: 10
+      critChance: 13.2
+  - level: 8
+    needExperience: 350
+    needCoins: 80
+    stats:
+      hp: 179
+      attack: 33
+      armor: 10
+      critChance: 13.4
+  - level: 9
+    needExperience: 400
+    needCoins: 90
+    stats:
+      hp: 185
+      attack: 34
+      armor: 11
+      critChance: 13.6
+  - level: 10
+    needExperience: 450
+    needCoins: 100
+    stats:
+      hp: 190
+      attack: 35
+      armor: 11
+      critChance: 13.8
