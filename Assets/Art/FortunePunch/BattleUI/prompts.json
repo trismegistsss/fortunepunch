@@ -1,0 +1,26 @@
+{
+  "provider": "built-in image_gen",
+  "transparent_background": true,
+  "items": [
+    {
+      "key": "iteration_current",
+      "prompt": "Edit the attached blank purple square tile into the CURRENT/SELECTED iteration state. Change ONLY its COLORS and slight selected-state brightness. Preserve exact square silhouette, clipped corners, border widths, dark ink outlines, lower two curled flourishes, hatching, paper-like texture, blank central area, orientation and positioning. Replace pale lavender frame with WARM HONEY GOLD frame, and deep purple interior with rich AMBER GOLD/YELLOW interior with subtly lighter gold center and darker ochre edges. Selected but still matte hand painted comic, not metallic photorealistic or slick plastic. Keep all original geometry precisely identical. No letters, no digits, no checkmark, no tick, no symbols. Genuine transparent alpha outside tile; one single standalone square."
+    },
+    {
+      "key": "iteration_past",
+      "prompt": "Edit the attached blank purple square tile into the PAST/COMPLETED iteration state. Change ONLY COLORS/brightness, preserve exact square silhouette, clipped corners, border widths, ink outlines, both curled flourishes in bottom corners, hatching, paper texture and blank central area. Make it clearly muted and already used: border a subdued warm GREY-LAVENDER, face dark desaturated SLATE-MAUVE/GREY-PURPLE, reduced contrast and saturation compared to bright future purple but keep ink contours legible. No added icon to mean completed. NO checkmark, NO tick, NO text, NO number, no letters or symbols. Same exact geometry and hand drawn comic style as original. One standalone square tile with true transparent alpha outside silhouette."
+    },
+    {
+      "key": "step_enemy_active",
+      "prompt": "Edit the attached single circular step token. Preserve EXACT same outer silhouette, front-facing circular shape, thick warm gold rim, four trapezoid clasps at cardinal points, outline thickness, highlight shape at upper left, lower-right painted shading shape and diagonal ink hatching. Only change colors/state. Keep the same hand-painted storybook comic style, true transparent alpha outside token, no surrounding backdrop, no letters, no text, no numbers or symbols. Make ENEMY ACTIVE state: replace only lime-green face with vivid RUBY RED/SCARLET face, light pink painted upper-left highlight, deeper crimson shadow lower right; preserve honey gold rim as in source. Clearly bright active red."
+    },
+    {
+      "key": "step_player_inactive",
+      "prompt": "Edit the attached single circular step token. Preserve EXACT same outer silhouette, front-facing circular shape, thick warm gold rim, four trapezoid clasps at cardinal points, outline thickness, highlight shape at upper left, lower-right painted shading shape and diagonal ink hatching. Only change colors/state. Keep the same hand-painted storybook comic style, true transparent alpha outside token, no surrounding backdrop, no letters, no text, no numbers or symbols. Make PLAYER INACTIVE/USED state: face desaturated dark GREY-SAGE with a subtle green undertone (mostly gray, not vivid green). Smaller visual brightness of highlight: soft pale gray-green, subdued charcoal-sage shadow. Gold rim remains warm but slightly dulled. Clearly inactive and much dimmer/less saturated than original active lime. NO checkmark or completion icon."
+    },
+    {
+      "key": "step_enemy_inactive",
+      "prompt": "Edit the attached single circular step token. Preserve EXACT same outer silhouette, front-facing circular shape, thick warm gold rim, four trapezoid clasps at cardinal points, outline thickness, highlight shape at upper left, lower-right painted shading shape and diagonal ink hatching. Only change colors/state. Keep the same hand-painted storybook comic style, true transparent alpha outside token, no surrounding backdrop, no letters, no text, no numbers or symbols. Make ENEMY INACTIVE/USED state: face desaturated dark GREY-MAUVE with subtle reddish undertone (mostly gray, not vivid red). Highlight soft muted pale gray-pink, shadow charcoal mauve. Gold rim remains warm but slightly dulled. Clearly inactive and much dimmer than active red. It should form a matching disabled pair with grey-sage player inactive. NO checkmark or completion icon."
+    }
+  ]
+}
