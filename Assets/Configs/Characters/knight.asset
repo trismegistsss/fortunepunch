@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Characters.CharacterConfig
   id: knight
   displayName: "\u0420\u044B\u0446\u0430\u0440\u044C"
+  rarity: 0
   icon: {fileID: 21300000, guid: dca7faf052eb9dd4f9b062a7ea793594, type: 3}
   image: {fileID: 21300000, guid: 6d2083ff20fef324c987003d84403df9, type: 3}
   card: {fileID: -5110772249804542557, guid: 2f67c10efcf23e341a07a85594c711ff, type: 3}
   animator: {fileID: 9100000, guid: 30f47a74a7ce2b44ebcb03ea3d3fcce0, type: 2}
   unlockedByDefault: 1
+  unlockLevel: 1
   unlockCurrency: 0
   unlockPrice: 0
   defaultStats:

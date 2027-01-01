@@ -117,6 +117,10 @@ namespace com.FortunePunch.EditorTools
                     c.animator = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
                         $"Assets/Animations/{folder}/{folder}.controller");
                     c.unlockedByDefault = row.price == 0;
+                    var order = System.Array.FindIndex(table, t => t.id == row.id);
+                    c.unlockLevel = Mathf.Max(1, order);
+                    c.rarity = order < 4 ? HeroRarity.Bronze : order < 6 ? HeroRarity.Silver
+                        : order < 8 ? HeroRarity.Gold : order < 10 ? HeroRarity.Diamond : HeroRarity.Legend;
                     c.unlockCurrency = CurrencyType.Coins;
                     c.unlockPrice = row.price;
                     c.defaultStats = new CharacterStats

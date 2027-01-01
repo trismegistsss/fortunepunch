@@ -24,12 +24,15 @@ namespace com.FortunePunch.Characters
         public CharacterStats stats;
     }
 
+    public enum HeroRarity { Bronze, Silver, Gold, Diamond, Legend }
+
     [CreateAssetMenu(fileName = "Character", menuName = "FortunePunch/Characters/Character")]
     public sealed class CharacterConfig : ScriptableObject
     {
         [Header("Описание")]
         public string id;
         public string displayName;
+        public HeroRarity rarity;
 
         [Header("Графика")]
         public Sprite icon;
@@ -39,6 +42,8 @@ namespace com.FortunePunch.Characters
 
         [Header("Открытие")]
         public bool unlockedByDefault;
+        [Tooltip("С какого уровня игрока героя можно купить")]
+        [Min(1)] public int unlockLevel = 1;
         public CurrencyType unlockCurrency;
         [Min(0)] public int unlockPrice;
 

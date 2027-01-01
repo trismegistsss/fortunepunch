@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Characters.CharacterConfig
   id: alien
   displayName: "\u041F\u0440\u0438\u0448\u0435\u043B\u0435\u0446"
+  rarity: 3
   icon: {fileID: 21300000, guid: 0fd6e610a97b54d42990783eb67625f8, type: 3}
   image: {fileID: 21300000, guid: 1a61310a7c537c146a7ada8144194b47, type: 3}
   card: {fileID: -5525127665916101840, guid: 5b7dd002a59a18745b7e0b10d82fe3e4, type: 3}
   animator: {fileID: 0}
   unlockedByDefault: 0
+  unlockLevel: 9
   unlockCurrency: 0
   unlockPrice: 15000
   defaultStats:

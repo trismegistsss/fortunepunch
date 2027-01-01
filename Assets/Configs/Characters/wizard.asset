@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Characters.CharacterConfig
   id: wizard
   displayName: "\u0412\u043E\u043B\u0448\u0435\u0431\u043D\u0438\u043A"
+  rarity: 1
   icon: {fileID: 21300000, guid: ac5ac38d631096e439a7e811c1ec8e8a, type: 3}
   image: {fileID: 21300000, guid: ad54e150ab66d6248917a9fcb073ee19, type: 3}
   card: {fileID: 21300000, guid: ea3dd8acbbefb09498151459508f104a, type: 3}
   animator: {fileID: 0}
   unlockedByDefault: 0
+  unlockLevel: 5
   unlockCurrency: 0
   unlockPrice: 3500
   defaultStats:

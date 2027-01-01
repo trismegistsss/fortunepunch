@@ -248,6 +248,7 @@ namespace com.FortunePunch.EditorTools
                 ConfigGui.Field(serializedObject, "animator", "Анимация");
                 ConfigGui.Field(serializedObject, "id", "Id");
                 ConfigGui.Field(serializedObject, "displayName", "Имя");
+                ConfigGui.Field(serializedObject, "rarity", "Редкость");
             }
 
             using (new EditorGUILayout.VerticalScope(ConfigGui.Box))
@@ -255,6 +256,7 @@ namespace com.FortunePunch.EditorTools
                 ConfigGui.Field(serializedObject, "unlockedByDefault", "Открыт сразу");
                 using (new EditorGUI.DisabledScope(character.unlockedByDefault))
                 {
+                    ConfigGui.Field(serializedObject, "unlockLevel", "С уровня игрока");
                     ConfigGui.Field(serializedObject, "unlockCurrency", "Валюта");
                     ConfigGui.Field(serializedObject, "unlockPrice", "Цена");
                 }
