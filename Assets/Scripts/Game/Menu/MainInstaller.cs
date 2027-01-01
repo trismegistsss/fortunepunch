@@ -3,6 +3,7 @@ using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Heroes;
 using com.FortunePunch.Iap;
+using com.FortunePunch.Matchmaking;
 using com.FortunePunch.Shop;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +22,7 @@ namespace com.FortunePunch.MainMenu
 
         [SerializeField] private TopPanelView topPanel;
         [SerializeField] private Button playButton;              // START на главной
+        [SerializeField] private OpponentSearchView opponentSearch;
 
         private ISaveStorage _storage;
         private PlayerBalance _balance;
@@ -38,7 +40,9 @@ namespace com.FortunePunch.MainMenu
         protected override void SetControllers()
         {
             Container.Register(new TopPanelController(topPanel, _balance, Bus));
-            Container.Register(new BattleStartController(playButton, topPanel, _balance, balanceConfig.energyPerBattle));
+            var search = Container.Register(new OpponentSearchController(opponentSearch, _roster, characters, _balance,
+                balanceConfig.energyPerBattle));
+            Container.Register(new BattleStartController(playButton, topPanel, _balance, balanceConfig.energyPerBattle, search));
             Container.Register(new ShopPageController(shopPage, purchases, _iap));
             Container.Register(new HeroPageController(heroPage, _roster, Bus));
             Container.Register(new SelectedHeroController(selectedHero, _roster, Bus));

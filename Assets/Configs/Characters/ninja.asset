@@ -18,7 +18,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 8d8693a9326a5b94a9cc884783f44d35, type: 3}
   image: {fileID: 21300000, guid: 61d6a0e7997792e4aa4e322cc6d6191d, type: 3}
   card: {fileID: -7676968068872745740, guid: 9ed1d32ae0fb1fe47bc2a710c6b1aaac, type: 3}
-  animator: {fileID: 0}
+  animator: {fileID: 9100000, guid: 6db83f2d152e2994ab2c4ee8227f60cf, type: 2}
   unlockedByDefault: 0
   unlockLevel: 4
   unlockCurrency: 0
