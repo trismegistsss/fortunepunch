@@ -15,10 +15,13 @@ MonoBehaviour:
   id: golem
   displayName: "\u0413\u043E\u043B\u0435\u043C"
   rarity: 2
+  chip: {fileID: 11400000, guid: 217f8f24b43f47a4f8832e7d9cdf3f4a, type: 2}
   icon: {fileID: 21300000, guid: 1f73af633ccc5b449a30578c9ab7b4ab, type: 3}
   image: {fileID: 21300000, guid: a71c4ee1ed7ef0b469a6bc27fd0f8b87, type: 3}
   card: {fileID: 1954540263220750592, guid: 7367427305f804f47b8801dd4852b310, type: 3}
   animator: {fileID: 9100000, guid: 824323ae9d3b1e945a797a8378b20dc2, type: 2}
+  mainBackground: {fileID: 21300000, guid: 14e29a5b3afb22441900a56fb598e285, type: 3}
+  battleBackground: {fileID: 21300000, guid: 37c9085c0a98999439627090de2e1575, type: 3}
   unlockedByDefault: 0
   unlockLevel: 7
   unlockCurrency: 0

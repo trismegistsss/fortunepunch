@@ -15,10 +15,13 @@ MonoBehaviour:
   id: dwarf
   displayName: "\u0413\u043D\u043E\u043C"
   rarity: 0
+  chip: {fileID: 11400000, guid: 7221d257abb587c4b9c7330012f6c95d, type: 2}
   icon: {fileID: 21300000, guid: 30a4b8adcb7b80045867489401cf3118, type: 3}
   image: {fileID: 21300000, guid: 8f8abe5f477a9494ebce62b9471595be, type: 3}
   card: {fileID: -7201754473464017901, guid: ee5ea1ead8328e5409ce273afcadc4ab, type: 3}
   animator: {fileID: 9100000, guid: 33e4102810368d24b907187153b37311, type: 2}
+  mainBackground: {fileID: 21300000, guid: afd29695fcee0324d944b478cee742ff, type: 3}
+  battleBackground: {fileID: 21300000, guid: ad1ce99356200804da0847d8fd680339, type: 3}
   unlockedByDefault: 0
   unlockLevel: 3
   unlockCurrency: 0

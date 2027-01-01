@@ -8,6 +8,11 @@ namespace com.FortunePunch.Heroes
     public sealed class SelectedHeroView : MonoBehaviour
     {
         [SerializeField] private Image image;
+        [Tooltip("Фон главного экрана за фигурой героя")]
+        [SerializeField] private Image background;
+
+        private Sprite _defaultBackground;
+        private bool _backgroundRemembered;
         [SerializeField] private bool icon;          // аватар вместо фигуры в полный рост
         [SerializeField] private Animator animator;  // пусто - картинка неподвижна
         [Tooltip("В кадрах анимации вокруг фигуры больше пустого поля, чем в картинке героя")]
@@ -37,12 +42,20 @@ namespace com.FortunePunch.Heroes
 
         public void Show(CharacterConfig hero)
         {
+            if (!icon && background != null)
+            {
+                if (!_backgroundRemembered)
+                {
+                    _defaultBackground = background.sprite;
+                    _backgroundRemembered = true;
+                }
+                background.sprite = hero.mainBackground != null ? hero.mainBackground : _defaultBackground;
+            }
             image.sprite = icon ? hero.icon : hero.image;
             image.preserveAspect = true;
             if (animator == null) return;
             Remember();
 
-            // клипы героя меняют спрайт этой же картинки; без контроллера остаётся картинка из конфига
             animator.runtimeAnimatorController = hero.animator;
             var animated = hero.animator != null;
             animator.enabled = animated;
@@ -50,7 +63,26 @@ namespace com.FortunePunch.Heroes
             var rect = image.rectTransform;
             rect.localScale = animated ? _scale * animationScale : _scale;
             rect.anchoredPosition = animated ? _position + Vector2.up * (rect.rect.height * animationLift) : _position;
-            if (_awake && animator.isActiveAndEnabled) animator.Update(0f);     // первый кадр сразу, без мигания картинки
+            if (_awake) PlayMainIdle();
+        }
+
+        private void PlayMainIdle()
+        {
+            if (icon || animator == null || !animator.isActiveAndEnabled ||
+                animator.runtimeAnimatorController == null) return;
+
+            animator.Update(0f);
+            var state = Animator.StringToHash("Base Layer.idle_main");
+            if (animator.HasState(0, state))
+            {
+                animator.Play(state, 0, 0f);
+                animator.Update(0f);
+            }
+        }
+
+        private void OnEnable()
+        {
+            PlayMainIdle();
         }
     }
 }

@@ -15,10 +15,13 @@ MonoBehaviour:
   id: witch
   displayName: "\u0412\u0435\u0434\u044C\u043C\u0430"
   rarity: 0
+  chip: {fileID: 11400000, guid: d0e539f569549824cb83f5981bb8d36b, type: 2}
   icon: {fileID: 21300000, guid: 43cd3911f0bb9c24ea28912189d1b4f3, type: 3}
   image: {fileID: 21300000, guid: a379d8441553b014fb6c22d1af5b9055, type: 3}
   card: {fileID: -5811449278421290744, guid: 01a158f1b4ea56b4d890b23a070768a6, type: 3}
   animator: {fileID: 9100000, guid: 464a1b09b59b0a9498df7a3a527c58e7, type: 2}
+  mainBackground: {fileID: 21300000, guid: 308a823102f3c88499305226d888ffcf, type: 3}
+  battleBackground: {fileID: 21300000, guid: fa379f904828c7f418844db84429947d, type: 3}
   unlockedByDefault: 1
   unlockLevel: 1
   unlockCurrency: 0

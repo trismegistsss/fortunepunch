@@ -15,10 +15,13 @@ MonoBehaviour:
   id: knight
   displayName: "\u0420\u044B\u0446\u0430\u0440\u044C"
   rarity: 0
+  chip: {fileID: 11400000, guid: 217f8f24b43f47a4f8832e7d9cdf3f4a, type: 2}
   icon: {fileID: 21300000, guid: dca7faf052eb9dd4f9b062a7ea793594, type: 3}
   image: {fileID: 21300000, guid: 6d2083ff20fef324c987003d84403df9, type: 3}
   card: {fileID: -5110772249804542557, guid: 2f67c10efcf23e341a07a85594c711ff, type: 3}
   animator: {fileID: 9100000, guid: 30f47a74a7ce2b44ebcb03ea3d3fcce0, type: 2}
+  mainBackground: {fileID: 21300000, guid: 9c1aa9ca97f622641b3a7542e5b915e7, type: 3}
+  battleBackground: {fileID: 21300000, guid: d6281803d3bd8464b9a0d3d02883033e, type: 3}
   unlockedByDefault: 1
   unlockLevel: 1
   unlockCurrency: 0

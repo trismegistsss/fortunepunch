@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using com.FortunePunch.Balance;
+using com.FortunePunch.Slot;
 using UnityEngine;
 
 namespace com.FortunePunch.Characters
@@ -33,12 +34,20 @@ namespace com.FortunePunch.Characters
         public string id;
         public string displayName;
         public HeroRarity rarity;
+        [Tooltip("Цвет героя: фишка, которая усиливает удар и копит фриспин")]
+        public SlotSymbolConfig chip;
 
         [Header("Графика")]
         public Sprite icon;
         public Sprite image;
         public Sprite card;
         public RuntimeAnimatorController animator;
+
+        [Header("Фоны персонажа")]
+        [Tooltip("Книжная диорама персонажа на главном экране")]
+        public Sprite mainBackground;
+        [Tooltip("Площадка персонажа для сцены Battle")]
+        public Sprite battleBackground;
 
         [Header("Открытие")]
         public bool unlockedByDefault;

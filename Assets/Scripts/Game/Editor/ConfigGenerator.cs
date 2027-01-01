@@ -103,6 +103,10 @@ namespace com.FortunePunch.EditorTools
                     var folder = char.ToUpperInvariant(row.id[0]) + row.id.Substring(1);
                     c.animator = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
                         $"Assets/Animations/{folder}/{folder}.controller");
+                    c.mainBackground = Sprite($"{Art}/Bacgrounds/Main_Back/{row.id}_back.png");
+                    c.battleBackground = Sprite(row.id == "wizard"
+                        ? $"{Art}/Bacgrounds/Arena_Back/arena-1-wizard-landscape.png"
+                        : $"{Art}/Bacgrounds/Arena_Back/arena-{row.id}-landscape.png");
                     c.unlockedByDefault = row.price == 0;
                     var order = System.Array.FindIndex(table, t => t.id == row.id);
                     c.unlockLevel = Mathf.Max(1, order);

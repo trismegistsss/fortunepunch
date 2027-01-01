@@ -30,6 +30,7 @@ namespace com.FortunePunch.Heroes
         private void Refresh()
         {
             var hero = _roster.Selected;
+            CharacterArenaBackground.Select(hero);
             foreach (var view in _views) view.Show(hero);
         }
     }

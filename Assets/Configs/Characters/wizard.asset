@@ -15,10 +15,13 @@ MonoBehaviour:
   id: wizard
   displayName: "\u0412\u043E\u043B\u0448\u0435\u0431\u043D\u0438\u043A"
   rarity: 1
+  chip: {fileID: 11400000, guid: 217f8f24b43f47a4f8832e7d9cdf3f4a, type: 2}
   icon: {fileID: 21300000, guid: ac5ac38d631096e439a7e811c1ec8e8a, type: 3}
   image: {fileID: 21300000, guid: ad54e150ab66d6248917a9fcb073ee19, type: 3}
   card: {fileID: 21300000, guid: ea3dd8acbbefb09498151459508f104a, type: 3}
   animator: {fileID: 9100000, guid: 92d8fa69dcc840546a196750f5f5f8e3, type: 2}
+  mainBackground: {fileID: 21300000, guid: 7a60829446815604796a72616c4ca43c, type: 3}
+  battleBackground: {fileID: 21300000, guid: feecfa5d5c3672945a7941366506ad47, type: 3}
   unlockedByDefault: 0
   unlockLevel: 5
   unlockCurrency: 0
