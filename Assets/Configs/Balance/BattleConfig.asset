@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d4b09e2d6780a4fbcc709b16487706, type: 3}
+  m_Name: BattleConfig
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Battle.BattleConfig
+  minBet: 10
+  maxBet: 100
+  defaultBet: 100
+  betStep: 10
+  botBets: 0a0000003200000064000000
+  damageCoefficient: 4
+  critMultiplier: 1.5
+  ownChipBonus: 1.2
+  turnSeconds: 10
+  freeSpinCharges: 2
+  roundsFromLevel: 010000000400000007000000
+  rounds: 030000000400000005000000
+  victory:
+    coins: 50
+    playerExperience: 20
+    heroExperience: 20
+    cups: 30
+  defeat:
+    coins: 15
+    playerExperience: 8
+    heroExperience: 8
+    cups: -20
+  draw:
+    coins: 15
+    playerExperience: 8
+    heroExperience: 8
+    cups: 0

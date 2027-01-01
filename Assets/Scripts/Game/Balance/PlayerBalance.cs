@@ -26,6 +26,7 @@ namespace com.FortunePunch.Balance
         public int Energy => _data.energy;
         public int MaxEnergy => _config.maxEnergy;
         public int Level => _data.level;
+        public int Cups => _data.cups;
         public int Experience => _data.experience;
         public int ExperienceToNextLevel => Level >= _config.MaxLevel ? 0 : _config.experienceToNextLevel[Level - 1];
 
@@ -62,6 +63,22 @@ namespace com.FortunePunch.Balance
             EnergyRecovery.Apply(ref _data.energy, ref _data.energyStampTicks,
                 _config.maxEnergy, _config.secondsPerEnergy, _utcNow());
             if (_data.energy != before) Commit();
+        }
+
+        public void AddCups(int amount)
+        {
+            _data.cups = Math.Max(0, _data.cups + amount);
+            Commit();
+        }
+
+        // раз в календарные сутки (UTC); возвращает выданное
+        public int ClaimDailyCoins()
+        {
+            var today = _utcNow().ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+            if (_config.dailyCoins <= 0 || string.CompareOrdinal(today, _data.dailyCoinsDay) <= 0) return 0;
+            _data.dailyCoinsDay = today;
+            Add(CurrencyType.Coins, _config.dailyCoins);
+            return _config.dailyCoins;
         }
 
         public int Get(CurrencyType type) => _data.coins;

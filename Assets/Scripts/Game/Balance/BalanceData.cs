@@ -10,5 +10,7 @@ namespace com.FortunePunch.Balance
         public long energyStampTicks;
         public int level = 1;
         public int experience;      // опыт внутри текущего уровня
+        public int cups;
+        public string dailyCoinsDay;    // день последней бесплатной выдачи (UTC)
     }
 }

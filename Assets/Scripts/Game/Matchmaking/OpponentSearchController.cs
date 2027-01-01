@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using com.FortunePunch.Balance;
+using com.FortunePunch.Battle;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Heroes;
@@ -33,6 +34,7 @@ namespace com.FortunePunch.Matchmaking
         private Action _enterBattle;
         private List<LeaderboardEntry> _entries;
         private FighterData _player;
+        private FighterData _opponent;
         private float _elapsed;
         private float _searchTime;
         private bool _searching;
@@ -70,20 +72,14 @@ namespace com.FortunePunch.Matchmaking
             _searching = true;
             var session = ++_session;
 
-            _player = new FighterData { Name = "ВЫ", Portrait = _roster.Selected.icon };
+            _player = new FighterData { Name = "ВЫ", Portrait = _roster.Selected.icon, Trophies = _balance.Cups };
             _view.Open(_player, _balance.Coins, _balance.Energy, _balance.MaxEnergy);
-            ShowLeague(0);
+            ShowLeague(_player.Trophies);
 
             Leaderboard.LoadProfiles(list =>
             {
                 if (session != _session || list == null) return;
                 _entries = list;
-                var mine = list.FindIndex(e => e.isPlayer);
-                if (mine < 0) return;
-
-                _player.Trophies = list[mine].score;
-                _view.ShowPlayer(_player);
-                ShowLeague(_player.Trophies);
             });
         }
 
@@ -96,13 +92,17 @@ namespace com.FortunePunch.Matchmaking
             if (_elapsed < _searchTime) return;
 
             _searching = false;
-            _view.Reveal(PickOpponent());
+            _opponent = PickOpponent();
+            _view.Reveal(_opponent);
         }
 
         private FighterData PickOpponent()
         {
-            var heroes = _characters.characters;
-            var opponent = new FighterData { Portrait = heroes[Random.Range(0, heroes.Count)].icon };
+            // герой той же или соседней редкости
+            var rarity = (int)_roster.Selected.rarity;
+            var heroes = _characters.characters.Where(h => Mathf.Abs((int)h.rarity - rarity) <= 1).ToList();
+            var hero = heroes[Random.Range(0, heroes.Count)];
+            var opponent = new FighterData { Portrait = hero.icon, Hero = hero };
 
             // «игрока вашего уровня»: один из ближайших по кубкам
             var close = _entries?.Where(e => !e.isPlayer)
@@ -137,8 +137,14 @@ namespace com.FortunePunch.Matchmaking
             _view.PlayVersus(() =>
             {
                 if (session != _session) return;
-                if (_balance.TrySpendEnergy(_cost)) _enterBattle?.Invoke();
-                else Cancel();
+                if (!_balance.TrySpendEnergy(_cost))
+                {
+                    Cancel();
+                    return;
+                }
+
+                BattleSetup.Set(_opponent.Hero, _opponent.Name, _opponent.Trophies);
+                _enterBattle?.Invoke();
             });
         }
 

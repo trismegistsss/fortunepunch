@@ -14,6 +14,7 @@ namespace com.FortunePunch.Matchmaking
         public string Name;
         public int Trophies;
         public Sprite Portrait;
+        public com.FortunePunch.Characters.CharacterConfig Hero;
     }
 
     // Окно OpponentSearchWindow: только картинка и движение, решения принимает OpponentSearchController.

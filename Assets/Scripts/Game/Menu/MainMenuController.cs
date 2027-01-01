@@ -86,6 +86,8 @@ namespace com.FortunePunch.MainMenu
 
         private void OnDestroy() => _pageTween?.Kill();
 
+        public void OpenShop() => Open(shopTab);
+
         public void Open(int index, bool instant = false)
         {
             if (index < 0 || index >= tabs.Length || tabs[index].page == null) return;

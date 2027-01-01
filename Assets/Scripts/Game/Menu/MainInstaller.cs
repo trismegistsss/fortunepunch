@@ -1,4 +1,5 @@
 using com.FortunePunch.Balance;
+using com.FortunePunch.Battle;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Heroes;
@@ -23,6 +24,10 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private TopPanelView topPanel;
         [SerializeField] private Button playButton;              // START на главной
         [SerializeField] private OpponentSearchView opponentSearch;
+        [SerializeField] private BattleConfig battleConfig;
+        [SerializeField] private MainMenuController menu;
+        [SerializeField] private EnergyPopupView energyPopup;
+        [SerializeField] private GameObject dailyNotice;
 
         private ISaveStorage _storage;
         private PlayerBalance _balance;
@@ -42,10 +47,14 @@ namespace com.FortunePunch.MainMenu
             Container.Register(new TopPanelController(topPanel, _balance, Bus));
             var search = Container.Register(new OpponentSearchController(opponentSearch, _roster, characters, _balance,
                 balanceConfig.energyPerBattle));
-            Container.Register(new BattleStartController(playButton, topPanel, _balance, balanceConfig.energyPerBattle, search));
+            var energy = Container.Register(new EnergyPopupController(energyPopup, _balance, balanceConfig.energyPerBattle,
+                balanceConfig.secondsPerEnergy));
+            Container.Register(new BattleStartController(playButton, topPanel, _balance, balanceConfig.energyPerBattle,
+                battleConfig.minBet, search, energy, menu));
             Container.Register(new ShopPageController(shopPage, purchases, _iap));
             Container.Register(new HeroPageController(heroPage, _roster, Bus));
             Container.Register(new SelectedHeroController(selectedHero, _roster, Bus));
+            Container.Register(new DailyCoinsController(_balance, dailyNotice));
         }
     }
 }
