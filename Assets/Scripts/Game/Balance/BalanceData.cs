@@ -6,7 +6,6 @@ namespace com.FortunePunch.Balance
     public sealed class BalanceData
     {
         public int coins;
-        public int gems;
         public int energy;
         public long energyStampTicks;
         public int level = 1;

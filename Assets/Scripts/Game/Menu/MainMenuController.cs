@@ -21,6 +21,8 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private Tab[] tabs;                 // слева направо, как кнопки
         [SerializeField] private int startTab = 2;
         [SerializeField] private Button[] homeButtons;       // "назад" на страницах
+        [SerializeField] private int shopTab;
+        [SerializeField] private Button[] shopButtons;       // "+" у монет
         [SerializeField] private RectTransform topPanel;     // видна только на главной (startTab)
 
         [Header("Анимация")]
@@ -76,6 +78,8 @@ namespace com.FortunePunch.MainMenu
 
             foreach (var button in homeButtons)
                 if (button != null) button.onClick.AddListener(() => Open(startTab));
+            foreach (var button in shopButtons)
+                if (button != null) button.onClick.AddListener(() => Open(shopTab));
 
             Open(startTab, true);
         }

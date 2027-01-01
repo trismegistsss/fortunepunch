@@ -27,6 +27,7 @@ namespace com.FortunePunch.Heroes
             {
                 var config = _roster.All[i];
                 cards[i].name = "Hero_" + config.id;
+                cards[i].Clicked += () => _roster.Select(config);
                 cards[i].BuyClicked += () => _roster.TryBuy(config);
                 cards[i].UpgradeClicked += () => _roster.TryUpgrade(config);
             }
@@ -49,6 +50,7 @@ namespace com.FortunePunch.Heroes
                 {
                     Config = config,
                     State = _roster.State(config),
+                    Selected = _roster.Selected == config,
                     Level = level,
                     Rank = _roster.Rank(config),
                     Experience = _roster.Experience(config),

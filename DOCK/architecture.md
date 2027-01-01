@@ -15,7 +15,7 @@
 Также: `AppModel`, сигналы приложения, `BaseSceneController`, `BaseStateController`, `CheckInternetService`, `ISaveStorage` / `JsonFileStorage`.
 
 ## Системы
-- `Balance`: `BalanceConfig`, `PlayerBalance` (монеты, кристаллы, энергия с восстановлением, уровень игрока).
+- `Balance`: `BalanceConfig`, `PlayerBalance` (монеты, энергия с восстановлением, уровень игрока).
 - `Slot`: `SlotSymbolConfig`, `SlotConfig` (веса, тройки, смешанные комбинации, пара), `SlotEvaluator`, `ReelView`, `SlotMachine`.
   Префаб: `Assets/Prefabs/Slot/SlotMachine.prefab`. Запуск: `machine.Spin(result => ...)`.
 - `Characters`: `CharacterConfig`, `CharacterDatabase`. Открыты Рыцарь и Ведьма.

@@ -448,13 +448,13 @@ namespace com.FortunePunch.EditorTools
             using (new EditorGUILayout.VerticalScope(ConfigGui.Box))
             {
                 ConfigGui.Field(serializedObject, "startCoins", "Монеты");
-                ConfigGui.Field(serializedObject, "startGems", "Кристаллы");
             }
 
             using (new EditorGUILayout.VerticalScope(ConfigGui.Box))
             {
                 ConfigGui.Field(serializedObject, "maxEnergy", "Максимум");
                 ConfigGui.Field(serializedObject, "secondsPerEnergy", "Секунд на единицу");
+                ConfigGui.Field(serializedObject, "energyPerBattle", "Вход в бой");
             }
 
             using (new EditorGUILayout.VerticalScope(ConfigGui.Box))
@@ -476,20 +476,20 @@ namespace com.FortunePunch.EditorTools
         {
             var catalog = (IapCatalog)target;
             serializedObject.Update();
-            ConfigGui.Header("Покупки за деньги", $"Товаров: {catalog.products.Count} · id должны совпадать с Play Console");
+            ConfigGui.Header("Покупки", $"Строк: {catalog.products.Count} · id покупок за деньги должны совпадать с Play Console");
 
             var products = serializedObject.FindProperty("products");
-            ConfigGui.Head(("Id товара", 0), ("Валюта", 70), ("Кол-во", 70), ("Цена", 70), ("Акция", 40), ("", 20));
+            ConfigGui.Head(("Id товара", 0), ("Монеты", 55), ("Цена", 50), ("Акция", 90), ("Вкл", 30), ("", 20));
             for (var i = 0; i < products.arraySize; i++)
             {
                 var product = products.GetArrayElementAtIndex(i);
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     Value(product, "id", 0);
-                    Value(product, "currency", 70);
-                    Value(product, "amount", 70);
-                    Value(product, "fallbackPrice", 70);
-                    Value(product, "specialOffer", 40);
+                    Value(product, "amount", 55);
+                    Value(product, "fallbackPrice", 50);
+                    Value(product, "special", 90);
+                    Value(product, "active", 30);
                     if (!GUILayout.Button("×", EditorStyles.miniButton, GUILayout.Width(20))) continue;
                     products.DeleteArrayElementAtIndex(i);
                     break;
@@ -497,6 +497,11 @@ namespace com.FortunePunch.EditorTools
             }
 
             if (GUILayout.Button("Добавить товар")) products.arraySize++;
+            if (GUILayout.Button("Загрузить заново из Purchase.csv"))
+            {
+                PurchaseCsvImporter.Import();
+                GUIUtility.ExitGUI();
+            }
 
             var ids = catalog.products.Select(p => p.id).ToList();
             if (ids.Any(string.IsNullOrEmpty) || ids.Distinct().Count() != ids.Count)

@@ -31,6 +31,7 @@ namespace com.FortunePunch.Characters
         private sealed class Data
         {
             public List<Hero> owned = new();
+            public string selected;
         }
 
         private readonly CharacterDatabase _database;
@@ -52,6 +53,19 @@ namespace com.FortunePunch.Characters
         public void Initialize() => _data = _storage.Load<Data>(SaveKey) ?? new Data();
 
         public bool IsOwned(CharacterConfig config) => config.unlockedByDefault || Find(config.id) != null;
+
+        // выбранный герой; пока выбор не сделан - первый из открытых с начала
+        public CharacterConfig Selected =>
+            _database.characters.Find(c => c.id == _data.selected && IsOwned(c))
+            ?? _database.characters.Find(IsOwned);
+
+        public bool Select(CharacterConfig config)
+        {
+            if (!IsOwned(config) || Selected == config) return false;
+            _data.selected = config.id;
+            Commit();
+            return true;
+        }
 
         public int Level(CharacterConfig config) => Find(config.id)?.level ?? 1;
 

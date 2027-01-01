@@ -13,33 +13,138 @@ MonoBehaviour:
   m_Name: IapCatalog
   m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Iap.IapCatalog
   products:
-  - id: coins_500
-    currency: 0
-    amount: 500
-    fallbackPrice: "0,99 \u20AC"
-    specialOffer: 0
-  - id: coins_1500
-    currency: 0
-    amount: 1500
-    fallbackPrice: "2,49 \u20AC"
-    specialOffer: 0
-  - id: coins_3000
-    currency: 0
+  - id: com.g2d.fortunepunch.welcomepack
+    itemId: welcomePack
     amount: 3000
-    fallbackPrice: "4,99 \u20AC"
-    specialOffer: 0
-  - id: coins_7000
-    currency: 0
-    amount: 7000
-    fallbackPrice: "9,99 \u20AC"
-    specialOffer: 0
-  - id: coins_16000
-    currency: 0
-    amount: 16000
-    fallbackPrice: "19,99 \u20AC"
-    specialOffer: 0
-  - id: coins_36000
-    currency: 0
-    amount: 36000
-    fallbackPrice: "39,99 \u20AC"
-    specialOffer: 0
+    fallbackPrice: 2,99
+    special: 
+    active: 1
+    description: 
+    oneTime: 1
+    art: {fileID: 21300000, guid: 44c16cf45debf054c8ae2586bbc5cb4d, type: 3}
+  - id: com.g2d.fortunepunch.newplayerbundle
+    itemId: newPlayerBundle
+    amount: 1
+    fallbackPrice: 4,99
+    special: 
+    active: 0
+    description: 
+    oneTime: 0
+    art: {fileID: 0}
+  - id: com.g2d.fortunepunch.bronzeleaguebundle
+    itemId: bronzeLeagueBundle
+    amount: 1
+    fallbackPrice: 9,99
+    special: 
+    active: 0
+    description: 
+    oneTime: 0
+    art: {fileID: 0}
+  - id: com.g2d.fortunepunch.silverleaguebundle
+    itemId: silverLeagueBundle
+    amount: 1
+    fallbackPrice: 19,99
+    special: 
+    active: 0
+    description: 
+    oneTime: 0
+    art: {fileID: 0}
+  - id: com.g2d.fortunepunch.goldleaguebundle
+    itemId: goldLeagueBundle
+    amount: 1
+    fallbackPrice: 39,99
+    special: 
+    active: 0
+    description: 
+    oneTime: 0
+    art: {fileID: 0}
+  - id: com.g2d.fortunepunch.platinumleaguebundle
+    itemId: platinumLeagueBundle
+    amount: 1
+    fallbackPrice: 74,99
+    special: 
+    active: 0
+    description: 
+    oneTime: 0
+    art: {fileID: 0}
+  - id: com.g2d.fortunepunch.chestchampion
+    itemId: chestChampion
+    amount: 1
+    fallbackPrice: 19,99
+    special: 
+    active: 0
+    description: 
+    oneTime: 0
+    art: {fileID: 0}
+  - id: com.g2d.fortunepunch.chestgladiator
+    itemId: chestGladiator
+    amount: 1
+    fallbackPrice: 9,99
+    special: 
+    active: 0
+    description: 
+    oneTime: 0
+    art: {fileID: 0}
+  - id: com.g2d.fortunepunch.chesthero
+    itemId: chestHero
+    amount: 1
+    fallbackPrice: 4,99
+    special: 
+    active: 0
+    description: 
+    oneTime: 0
+    art: {fileID: 0}
+  - id: com.g2d.fortunepunch.coinoffer.one
+    itemId: coinSmalPack
+    amount: 300
+    fallbackPrice: 0,99
+    special: 
+    active: 1
+    description: 
+    oneTime: 0
+    art: {fileID: 21300000, guid: f9a53891c79a61a44a954d50224681da, type: 3}
+  - id: com.g2d.fortunepunch.coinoffer.two
+    itemId: coinMediumPack
+    amount: 850
+    fallbackPrice: 2,99
+    special: 
+    active: 1
+    description: 
+    oneTime: 0
+    art: {fileID: 21300000, guid: 44c16cf45debf054c8ae2586bbc5cb4d, type: 3}
+  - id: com.g2d.fortunepunch.coinoffer.three
+    itemId: coinLargePack
+    amount: 2000
+    fallbackPrice: 4,99
+    special: Popular Offer
+    active: 1
+    description: 
+    oneTime: 0
+    art: {fileID: 21300000, guid: ab6f906e11edb8441a715bf3483cfb3f, type: 3}
+  - id: com.g2d.fortunepunch.coinoffer.four
+    itemId: coinXLPack
+    amount: 4500
+    fallbackPrice: 9,99
+    special: 
+    active: 1
+    description: 
+    oneTime: 0
+    art: {fileID: 21300000, guid: 5e1d68868a916a346bf7eb9e5949682f, type: 3}
+  - id: com.g2d.fortunepunch.coinoffer.five
+    itemId: coinXXLPack
+    amount: 7500
+    fallbackPrice: 14,99
+    special: Limited daily offer
+    active: 1
+    description: 
+    oneTime: 0
+    art: {fileID: 21300000, guid: dfb53373e1325f34da6c4b8b75c0f9ef, type: 3}
+  - id: com.g2d.fortunepunch.coinoffer.six
+    itemId: coinMegaPack
+    amount: 15000
+    fallbackPrice: 39,99
+    special: 
+    active: 1
+    description: 
+    oneTime: 0
+    art: {fileID: 21300000, guid: f227668a0afa8184599a1a2f0025455d, type: 3}

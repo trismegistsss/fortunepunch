@@ -2,7 +2,10 @@ using com.FortunePunch.Balance;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Heroes;
+using com.FortunePunch.Iap;
+using com.FortunePunch.Shop;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace com.FortunePunch.MainMenu
 {
@@ -12,19 +15,33 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private BalanceConfig balanceConfig;
         [SerializeField] private CharacterDatabase characters;
         [SerializeField] private HeroPageView heroPage;
+        [SerializeField] private IapCatalog purchases;
+        [SerializeField] private ShopPageView shopPage;
+        [SerializeField] private SelectedHeroView[] selectedHero;  // фигура на главной и аватар
+
+        [SerializeField] private TopPanelView topPanel;
+        [SerializeField] private Button playButton;              // START на главной
 
         private ISaveStorage _storage;
         private PlayerBalance _balance;
         private HeroRoster _roster;
+        private IapService _iap;
 
         protected override void SetManagers()
         {
             _storage = Container.Register<ISaveStorage>(new JsonFileStorage());
             _balance = Container.Register(new PlayerBalance(balanceConfig, _storage, Bus));
             _roster = Container.Register(new HeroRoster(characters, _balance, _storage, Bus));
+            _iap = Container.Register(new IapService(purchases, _balance, _storage));
         }
 
-        protected override void SetControllers() =>
+        protected override void SetControllers()
+        {
+            Container.Register(new TopPanelController(topPanel, _balance, Bus));
+            Container.Register(new BattleStartController(playButton, topPanel, _balance, balanceConfig.energyPerBattle));
+            Container.Register(new ShopPageController(shopPage, purchases, _iap));
             Container.Register(new HeroPageController(heroPage, _roster, Bus));
+            Container.Register(new SelectedHeroController(selectedHero, _roster, Bus));
+        }
     }
 }

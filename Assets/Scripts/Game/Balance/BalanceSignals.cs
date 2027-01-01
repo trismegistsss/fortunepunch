@@ -1,6 +1,6 @@
 namespace com.FortunePunch.Balance
 {
-    public enum CurrencyType { Coins, Gems }
+    public enum CurrencyType { Coins }
 
     public struct BalanceChangedSignal { }
 

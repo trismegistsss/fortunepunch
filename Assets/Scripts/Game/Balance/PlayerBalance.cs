@@ -23,7 +23,6 @@ namespace com.FortunePunch.Balance
         }
 
         public int Coins => _data.coins;
-        public int Gems => _data.gems;
         public int Energy => _data.energy;
         public int MaxEnergy => _config.maxEnergy;
         public int Level => _data.level;
@@ -48,7 +47,6 @@ namespace com.FortunePunch.Balance
                 _data = new BalanceData
                 {
                     coins = _config.startCoins,
-                    gems = _config.startGems,
                     energy = _config.maxEnergy,
                     energyStampTicks = _utcNow().Ticks
                 };
@@ -66,7 +64,7 @@ namespace com.FortunePunch.Balance
             if (_data.energy != before) Commit();
         }
 
-        public int Get(CurrencyType type) => type == CurrencyType.Coins ? _data.coins : _data.gems;
+        public int Get(CurrencyType type) => _data.coins;
 
         public void Add(CurrencyType type, int amount)
         {
@@ -122,8 +120,7 @@ namespace com.FortunePunch.Balance
 
         private void Set(CurrencyType type, int value)
         {
-            if (type == CurrencyType.Coins) _data.coins = value;
-            else _data.gems = value;
+            _data.coins = value;
             Commit();
         }
 

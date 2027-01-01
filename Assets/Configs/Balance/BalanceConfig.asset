@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BalanceConfig
   m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Balance.BalanceConfig
   startCoins: 500
-  startGems: 20
   maxEnergy: 30
   secondsPerEnergy: 300
+  energyPerBattle: 6
   experienceToNextLevel: 64000000c80000005e01000026020000200300004c040000aa0500003a070000fc080000

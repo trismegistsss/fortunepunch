@@ -3,7 +3,6 @@ using System.IO;
 using com.FortunePunch.Achievements;
 using com.FortunePunch.Balance;
 using com.FortunePunch.Characters;
-using com.FortunePunch.Iap;
 using com.FortunePunch.Slot;
 using UnityEditor;
 using UnityEngine;
@@ -27,22 +26,10 @@ namespace com.FortunePunch.EditorTools
             var characters = GenerateCharacters();
             GenerateAchievements(characters);
             GenerateSlotPrefab(slot);
-            GenerateIap();
+            PurchaseCsvImporter.Import();
             AssetDatabase.SaveAssets();
             Debug.Log("[ConfigGenerator] Готово");
         }
-
-        private static void GenerateIap() =>
-            Asset<IapCatalog>($"{Root}/Iap/IapCatalog.asset", catalog =>
-            {
-                var table = new (string id, int coins, string price)[]
-                {
-                    ("coins_500", 500, "0,99 €"), ("coins_1500", 1500, "2,49 €"), ("coins_3000", 3000, "4,99 €"),
-                    ("coins_7000", 7000, "9,99 €"), ("coins_16000", 16000, "19,99 €"), ("coins_36000", 36000, "39,99 €")
-                };
-                foreach (var row in table)
-                    catalog.products.Add(new IapProductData { id = row.id, currency = CurrencyType.Coins, amount = row.coins, fallbackPrice = row.price });
-            });
 
         private static SlotConfig GenerateSlot()
         {

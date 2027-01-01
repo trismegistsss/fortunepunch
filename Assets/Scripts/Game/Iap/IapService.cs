@@ -9,12 +9,16 @@ using UnityEngine.Purchasing;
 namespace com.FortunePunch.Iap
 {
     [Serializable]
-    public sealed class IapReceipts { public List<string> processed = new(); }
+    public sealed class IapReceipts
+    {
+        public List<string> processed = new();
+        public List<string> owned = new();       // купленные разовые товары
+    }
 
     // Покупки через Unity IAP 5.x (образец: FlappySlot). Подтверждение (ConfirmPurchase) уходит только после записи
     // валюты в сейв, поэтому неподтверждённые покупки придут снова. Чеки на сервере не проверяются.
     // В редакторе покупка имитируется: валюта выдаётся сразу.
-    public sealed class IapService : IInitializable
+    public sealed class IapService : IInitializable, IDisposable
     {
         private const string SaveKey = "iap_receipts";
         private const int KeepReceipts = 100;
@@ -25,6 +29,7 @@ namespace com.FortunePunch.Iap
         private IapReceipts _receipts;
         private StoreController _store;
         private bool _ready;
+        private bool _disposed;
         private string _buying;
         private Action<bool, string> _buyDone;
 
@@ -38,8 +43,31 @@ namespace com.FortunePunch.Iap
         public bool IsSimulated => Application.isEditor;
         public bool IsReady => IsSimulated || _ready;
 
-        // магазин ответил: можно перечитать цены
+        // магазин ответил или что-то куплено: можно перерисовать витрину
         public event Action Changed;
+
+        public bool IsOwned(string productId) => _receipts.owned.Contains(productId);
+
+        // покупки расходуемые: восстанавливаются только оплаченные, но ещё не выданные
+        public void Restore()
+        {
+            if (_ready) _store.FetchPurchases();
+            else Debug.Log("[IAP] Восстанавливать нечего: магазин не подключён");
+        }
+
+        // StoreController переживает смену сцен: без отписки следующая сцена получала бы покупки дважды
+        public void Dispose()
+        {
+            _disposed = true;
+            if (_store == null) return;
+
+            _store.OnProductsFetched -= OnProductsFetched;
+            _store.OnProductsFetchFailed -= OnFetchFailed;
+            _store.OnPurchasePending -= OnPurchasePending;
+            _store.OnPurchaseFailed -= OnPurchaseFailed;
+            _store.OnPurchaseDeferred -= OnPurchaseDeferred;
+            _store.OnStoreDisconnected -= OnDisconnected;
+        }
 
         public async void Initialize()
         {
@@ -50,13 +78,15 @@ namespace com.FortunePunch.Iap
             {
                 _store = UnityIAPServices.StoreController();
                 _store.OnProductsFetched += OnProductsFetched;
-                _store.OnProductsFetchFailed += failure => Debug.LogWarning("[IAP] Товары не получены: " + failure.FailureReason);
+                _store.OnProductsFetchFailed += OnFetchFailed;
                 _store.OnPurchasePending += OnPurchasePending;
-                _store.OnPurchaseFailed += order => Finish(false, "Purchase failed");
-                _store.OnPurchaseDeferred += order => Finish(false, "Purchase failed");
-                _store.OnStoreDisconnected += failure => Debug.LogWarning("[IAP] Магазин отключился: " + failure.message);
+                _store.OnPurchaseFailed += OnPurchaseFailed;
+                _store.OnPurchaseDeferred += OnPurchaseDeferred;
+                _store.OnStoreDisconnected += OnDisconnected;
                 await _store.Connect();
-                _store.FetchProducts(_catalog.products.Select(p => new ProductDefinition(p.id, ProductType.Consumable)).ToList());
+                if (_disposed) return;
+                _store.FetchProducts(_catalog.products.Where(p => p.active && p.IsRealMoney)
+                    .Select(p => new ProductDefinition(p.id, ProductType.Consumable)).ToList());
             }
             catch (Exception e)
             {
@@ -71,13 +101,14 @@ namespace com.FortunePunch.Iap
             var product = _ready ? _store.GetProductById(productId) : null;
             return product != null && product.availableToPurchase
                 ? product.metadata.localizedPriceString
-                : _catalog.Get(productId)?.fallbackPrice;
+                : _catalog.Get(productId)?.fallbackPrice + " €";
         }
 
         // done(успех, сообщение для игрока)
         public void Purchase(string productId, Action<bool, string> done = null)
         {
-            if (_buying != null || _catalog.Get(productId) == null)
+            var data = _catalog.Get(productId);
+            if (_buying != null || data == null || !data.active || !data.IsRealMoney || IsOwned(productId))
             {
                 done?.Invoke(false, "Store is not available");
                 return;
@@ -102,6 +133,16 @@ namespace com.FortunePunch.Iap
             _buyDone = done;
             _store.PurchaseProduct(product);
         }
+
+        private void OnFetchFailed(ProductFetchFailed failure) =>
+            Debug.LogWarning("[IAP] Товары не получены: " + failure.FailureReason);
+
+        private void OnPurchaseFailed(FailedOrder order) => Finish(false, "Purchase failed");
+
+        private void OnPurchaseDeferred(DeferredOrder order) => Finish(false, "Purchase failed");
+
+        private void OnDisconnected(StoreConnectionFailureDescription failure) =>
+            Debug.LogWarning("[IAP] Магазин отключился: " + failure.message);
 
         private void OnProductsFetched(List<Product> products)
         {
@@ -136,10 +177,13 @@ namespace com.FortunePunch.Iap
                 return false;
             }
 
-            _balance.Add(product.currency, product.amount);
+            if (product.oneTime && !IsOwned(productId)) _receipts.owned.Add(productId);
             _receipts.processed.Add(receipt);
             if (_receipts.processed.Count > KeepReceipts) _receipts.processed.RemoveAt(0);
             _storage.Save(SaveKey, _receipts);
+            // после записи чека: начисление объявит об изменении, и витрина увидит товар уже купленным
+            _balance.Add(CurrencyType.Coins, product.amount);
+            Changed?.Invoke();
             return true;
         }
 

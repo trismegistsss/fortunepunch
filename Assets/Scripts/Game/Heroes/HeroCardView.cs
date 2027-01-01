@@ -1,5 +1,6 @@
 using System;
 using com.FortunePunch.Characters;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +12,7 @@ namespace com.FortunePunch.Heroes
     {
         public CharacterConfig Config;
         public HeroState State;
+        public bool Selected;
         public int Level;
         public int Rank;          // 3, 2 или 1
         public int Experience;
@@ -36,6 +38,10 @@ namespace com.FortunePunch.Heroes
         [SerializeField] private GameObject ribbon;
         [SerializeField] private GameObject infoButton;
 
+        [Header("Выбор")]
+        [SerializeField] private Button cardButton;         // нажатие по самой карточке
+        [SerializeField] private GameObject checkMark;      // стоит у выбранного героя
+
         [Header("Параметры")]
         [SerializeField] private GameObject infoPanel;
         [SerializeField] private TMP_Text rarityName;
@@ -52,11 +58,13 @@ namespace com.FortunePunch.Heroes
         private bool _layoutStored;
         private Vector2 _viewportMin, _viewportMax, _portraitMin, _portraitMax;
 
+        public event Action Clicked;
         public event Action BuyClicked;
         public event Action UpgradeClicked;
 
         private void Awake()
         {
+            cardButton.onClick.AddListener(() => Clicked?.Invoke());
             buyButton.onClick.AddListener(() => BuyClicked?.Invoke());
             upgradeButton.onClick.AddListener(() => UpgradeClicked?.Invoke());
         }
@@ -78,6 +86,8 @@ namespace com.FortunePunch.Heroes
             rankLabels[rarity].text = new string('I', data.Rank);
             ribbon.SetActive(false);               // спецпредложений пока нет
             infoButton.SetActive(!locked);
+            cardButton.interactable = owned;       // выбрать можно только открытого
+            ShowCheck(data.Selected);
             infoPanel.SetActive(!locked);
 
             rarityName.text = RarityNames[rarity];
@@ -99,6 +109,19 @@ namespace com.FortunePunch.Heroes
             else if (data.Experience < data.Upgrade.needExperience)
                 upgradeInfo.text = $"Опыт {data.Experience}/{data.Upgrade.needExperience}";
             else upgradeInfo.text = "Upgrade";
+        }
+
+        // галочка "выпрыгивает", когда герой только что стал выбранным
+        private void ShowCheck(bool selected)
+        {
+            var appeared = selected && !checkMark.activeSelf && _layoutStored && gameObject.activeInHierarchy;
+            checkMark.SetActive(selected);
+            if (!appeared) return;
+
+            var mark = checkMark.transform;
+            mark.DOKill();
+            mark.localScale = Vector3.zero;
+            mark.DOScale(1f, 0.3f).SetEase(Ease.OutBack).SetLink(checkMark);
         }
 
         // у недоступного героя портрет занимает всю карточку, иначе стоит как в префабе

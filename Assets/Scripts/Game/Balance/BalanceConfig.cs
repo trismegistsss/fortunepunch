@@ -8,12 +8,13 @@ namespace com.FortunePunch.Balance
     {
         [Header("Стартовые значения")]
         [Min(0)] public int startCoins = 500;
-        [Min(0)] public int startGems = 20;
 
         [Header("Энергия")]
         [Min(1)] public int maxEnergy = 30;
         [Tooltip("Секунд на восстановление одной единицы")]
         [Min(1)] public int secondsPerEnergy = 300;
+        [Tooltip("Сколько энергии стоит вход в бой (6 из 30 = одно деление на панели)")]
+        [Min(0)] public int energyPerBattle = 6;
 
         [Header("Уровни игрока")]
         [Tooltip("Опыт для перехода с уровня N на N+1 (элемент 0 = с 1-го на 2-й)")]
