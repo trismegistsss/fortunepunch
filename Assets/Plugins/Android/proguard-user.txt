@@ -1,0 +1,27 @@
+# Правила R8 для рекламных SDK (Appodeal и его адаптеры).
+# Эти классы упоминаются в адаптерах, но самих библиотек в проекте нет (Bidon убран, Meta использует только аннотации),
+# поэтому предупреждения R8 о них подавляем.
+-dontwarn org.bidon.sdk.**
+-dontwarn com.facebook.infer.annotation.**
+
+# Классы, к которым Unity-плагины обращаются из C# по имени (через AndroidJavaClass): R8 не видит этих обращений
+# и без правил мог бы удалить их из релизной сборки.
+-keep class com.google.games.bridge.** { *; }
+-keep class com.google.android.gms.games.** { *; }
+-keep class com.google.android.ump.** { *; }
+-keep class com.appodeal.** { *; }
+-keep class com.unity3d.player.** { *; }
+# Play In-App Review: StoreRating вызывает ReviewManagerFactory и Task через JNI, OnCompleteListener реализован в C# (AndroidJavaProxy)
+-keep class com.google.android.play.core.review.** { *; }
+-keep class com.google.android.gms.tasks.** { *; }
+# Play In-App Updates: PlayInAppUpdate вызывает AppUpdateManagerFactory, AppUpdateOptions и Task через JNI
+-keep class com.google.android.play.core.appupdate.** { *; }
+-keep class com.google.android.play.core.install.** { *; }
+-keep class com.google.android.play.core.common.** { *; }
+# Картинки профилей Play Games (content://): StoreImages грузит их через ImageManager по JNI, слушатель реализован в C#
+-keep class com.google.android.gms.common.images.** { *; }
+# Mobile Notifications: Unity вызывает эти классы по имени через JNI (локальные напоминания)
+-keep class com.unity.androidnotifications.** { *; }
+
+# Facebook SDK: Unity-обёртка вызывает классы по имени через JNI
+-keep class com.facebook.** { *; }

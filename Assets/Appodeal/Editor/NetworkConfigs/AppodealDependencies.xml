@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dependencies pluginVersion="4.4.0">
+    <iosPods>
+        <iosPod id="appodeal" name="Appodeal" version="4.4.0" minTargetSdk="15.0" />
+        <iosPod id="appodeal_admob" name="AppodealGoogleAdMobAdapter" version="13.5.0.0" minTargetSdk="12.0" />
+        <iosPod id="appodeal_applovin" name="AppodealAppLovinAdapter" version="13.6.3.0" minTargetSdk="12.0" />
+        <iosPod id="appodeal_bidmachine" name="AppodealBidMachineAdapter" version="3.7.1.0" minTargetSdk="12.0" />
+        <iosPod id="appodeal_iab" name="AppodealIABAdapter" version="4.4.0.0" minTargetSdk="15.0" />
+        <iosPod id="appodeal_ironsource" name="AppodealIronSourceAdapter" version="9.6.0.0.0" minTargetSdk="13.0" />
+        <iosPod id="appodeal_meta_audience_network" name="AppodealMetaAudienceNetworkAdapter" version="6.21.1.0" minTargetSdk="13.0" />
+        <iosPod id="appodeal_mintegral" name="AppodealMintegralAdapter" version="8.1.6.0" minTargetSdk="12.0" />
+        <iosPod id="appodeal_unity_ads" name="AppodealUnityAdapter" version="4.20.0.0" minTargetSdk="15.0" />
+        <sources>
+            <source>https://github.com/appodeal/CocoaPods.git</source>
+            <source>https://github.com/bidon-io/CocoaPods-Specs.git</source>
+        </sources>
+    </iosPods>
+    <androidPackages>
+        <androidPackage id="appodeal" spec="com.appodeal.ads.sdk:core:4.4.0" />
+        <androidPackage id="appodeal_admob" spec="com.appodeal.ads.sdk.adapters:admob:25.2.0.0" />
+        <androidPackage id="appodeal_applovin" spec="com.appodeal.ads.sdk.adapters:applovin:13.6.3.0" />
+        <androidPackage id="appodeal_bidmachine" spec="com.appodeal.ads.sdk.adapters:bidmachine:3.7.1.0" />
+        <androidPackage id="appodeal_iab" spec="com.appodeal.ads.sdk.adapters:iab:1.8.1.0" />
+        <androidPackage id="appodeal_ironsource" spec="com.appodeal.ads.sdk.adapters:ironsource:9.4.4.0" />
+        <androidPackage id="appodeal_meta_audience_network" spec="com.appodeal.ads.sdk.adapters:meta:6.21.0.0" />
+        <androidPackage id="appodeal_mintegral" spec="com.appodeal.ads.sdk.adapters:mintegral:17.1.61.0" />
+        <androidPackage id="appodeal_unity_ads" spec="com.appodeal.ads.sdk.adapters:unity_ads:4.17.0.0" />
+        <repositories>
+            <repository>https://artifactory.appodeal.com/appodeal</repository>
+            <repository>https://artifactory.appodeal.com/bidon</repository>
+            <repository>https://artifactory.bidon.org/bidon</repository>
+            <repository>https://repo1.maven.org/maven2</repository>
+        </repositories>
+    </androidPackages>
+</dependencies>

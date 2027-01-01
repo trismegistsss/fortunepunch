@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb7d434a05272ed4ca1d3d39c9214e4e, type: 3}
+  m_Name: LeaderboardConfig
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Leaderboards.LeaderboardConfig
+  recordsAndroidId: 
+  ratingAndroidId: 
+  fakeTopRecord: 5000
+  fakeTopRating: 2200

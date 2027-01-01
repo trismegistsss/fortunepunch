@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wi-Fi не обязателен: разрешение ACCESS_WIFI_STATE (его добавляют рекламные SDK) иначе заставило бы Google Play
+     считать, что игре нужен Wi-Fi, и скрыло бы её на телефонах без него. Игра работает и по мобильному интернету. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.g2d.wm.manifest">
+  <uses-feature android:name="android.hardware.wifi" android:required="false" />
+</manifest>

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06b69aaa63990c844be8ff2b722a228c, type: 3}
+  m_Name: AdsConfig
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Ads.AdsConfig
+  mode: 2
+  useEmulationInEditor: 1
+  appodealAndroidKey: 
+  appodealIosKey: 
+  appodealTestMode: 1
+  appodealForceEeaConsent: 0
+  appodealConsentTestDeviceIds: []
+  appodealShowDebugLog: 0
+  appodealVerboseLogging: 0
+  appodealUsePlacements: 0
+  showInterstitialOnGameOver: 1
+  firstLaunchAdExit: 2
+  laterLaunchAdExit: 1
+  adCooldown: 300
+  adEveryExits: 3
+  showBanner: 0
+  muteAudioDuringAd: 1
+  emulatedLoadTime: 1
+  emulatedFillRate: 1
+  emulatedInterstitialDuration: 5
+  emulatedInterstitialSkipAfter: 3
+  emulatedRewardedDuration: 10

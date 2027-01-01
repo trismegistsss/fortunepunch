@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -34,6 +35,17 @@ namespace com.FortunePunch.Core
         }
 
         public void Dispose() => Stop();
+
+        // разовая проверка (запуск игры)
+        public static IEnumerator CheckOnce(Action<bool> done, int timeoutSeconds = 5)
+        {
+            using (var request = UnityWebRequest.Head(Url))
+            {
+                request.timeout = timeoutSeconds;
+                yield return request.SendWebRequest();
+                done(request.result == UnityWebRequest.Result.Success);
+            }
+        }
 
         private async void Run(float interval, CancellationToken token)
         {

@@ -1,0 +1,82 @@
+apply plugin: 'com.android.library'
+apply from: '../shared/keepUnitySymbols.gradle'
+apply from: '../shared/common.gradle'
+**APPLY_PLUGINS**
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+// Android Resolver Dependencies Start
+    implementation 'com.appodeal.ads.sdk.adapters:admob:25.2.0.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:20
+    implementation 'com.appodeal.ads.sdk.adapters:applovin:13.6.3.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:21
+    implementation 'com.appodeal.ads.sdk.adapters:bidmachine:3.7.1.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:22
+    implementation 'com.appodeal.ads.sdk.adapters:iab:1.8.1.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:23
+    implementation 'com.appodeal.ads.sdk.adapters:ironsource:9.4.4.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:24
+    implementation 'com.appodeal.ads.sdk.adapters:meta:6.21.0.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:25
+    implementation 'com.appodeal.ads.sdk.adapters:mintegral:17.1.61.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:26
+    implementation 'com.appodeal.ads.sdk.adapters:unity_ads:4.17.0.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:27
+    implementation 'com.appodeal.ads.sdk:core:4.4.0' // Assets/Appodeal/Editor/NetworkConfigs/AppodealDependencies.xml:19
+    implementation 'com.facebook.android:facebook-applinks:[19.0.0,20)' // Assets/FacebookSDK/Plugins/Editor/Dependencies.xml:6
+    implementation 'com.facebook.android:facebook-core:[19.0.0,20)' // Assets/FacebookSDK/Plugins/Editor/Dependencies.xml:5
+    implementation 'com.facebook.android:facebook-gamingservices:[19.0.0,20)' // Assets/FacebookSDK/Plugins/Editor/Dependencies.xml:9
+    implementation 'com.facebook.android:facebook-login:[19.0.0,20)' // Assets/FacebookSDK/Plugins/Editor/Dependencies.xml:7
+    implementation 'com.facebook.android:facebook-share:[19.0.0,20)' // Assets/FacebookSDK/Plugins/Editor/Dependencies.xml:8
+    implementation 'com.google.android.gms:play-services-games-v2:22.1.0' // Packages/com.google.play.games/Editor/GooglePlayGamesPluginDependencies.xml:9
+    implementation 'com.google.android.gms:play-services-nearby:18.5.0' // Packages/com.google.play.games/Editor/GooglePlayGamesPluginDependencies.xml:14
+    implementation 'com.parse.bolts:bolts-android:1.4.0' // Assets/FacebookSDK/Plugins/Editor/Dependencies.xml:4
+// Android Resolver Dependencies End
+    // Play Console: androidx.fragment 1.1.0 (приходит транзитивно из SDK) помечена устаревшей - поднимаем версию явно.
+    // Строка вне блока Android Resolver: резолвер её не перезапишет.
+    implementation 'androidx.fragment:fragment:1.8.5'
+    // Google Play In-App Review: системное окно оценки в игре (StoreRating / PlayInAppReview, вызов через JNI)
+    implementation 'com.google.android.play:review:2.0.2'
+    // Google Play In-App Updates: проверка новой версии до начала игры (PlayInAppUpdate, вызов через JNI)
+    implementation 'com.google.android.play:app-update:2.1.0'
+**DEPS**}
+
+// Android Resolver Exclusions Start
+android {
+  packagingOptions {
+      exclude ('/lib/armeabi/*' + '*')
+      exclude ('/lib/armeabi-v7a/*' + '*')
+      exclude ('/lib/mips/*' + '*')
+      exclude ('/lib/mips64/*' + '*')
+      exclude ('/lib/x86/*' + '*')
+      exclude ('/lib/x86_64/*' + '*')
+  }
+}
+// Android Resolver Exclusions End
+android {
+    namespace "com.unity3d.player"
+    ndkPath "**NDKPATH**"
+    ndkVersion "**NDKVERSION**"
+    compileSdk **APIVERSION**
+    buildToolsVersion "**BUILDTOOLS**"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk **MINSDK**
+        targetSdk **TARGETSDK**
+        ndk {
+            abiFilters **ABIFILTERS**
+            debugSymbolLevel **DEBUGSYMBOLLEVEL**
+        }
+        consumerProguardFiles 'proguard-unity.txt'**USER_PROGUARD**
+**DEFAULT_CONFIG_SETUP**
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    androidResources {
+        noCompress = **BUILTIN_NOCOMPRESS** + unityStreamingAssets.tokenize(', ')
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }**PACKAGING**
+}
+**IL_CPP_BUILD_SETUP**
+**SOURCE_BUILD_SETUP**
+**EXTERNAL_SOURCES**
