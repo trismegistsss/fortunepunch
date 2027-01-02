@@ -5,6 +5,7 @@ using com.FortunePunch.Core;
 using com.FortunePunch.Heroes;
 using com.FortunePunch.Iap;
 using com.FortunePunch.Matchmaking;
+using com.FortunePunch.Progress;
 using com.FortunePunch.Shop;
 using com.FortunePunch.Skills;
 using com.FortunePunch.UI;
@@ -40,12 +41,23 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private PrepView prepWindow;
         [SerializeField] private SkillCatalog skillCatalog;
 
+        [Header("Награды и задания")]
+        [SerializeField] private TasksView tasksWindow;
+        [SerializeField] private DailyBonusView bonusWindow;
+        [SerializeField] private LevelUpView levelWindow;
+        [SerializeField] private TaskButton dayTasksButton;
+        [SerializeField] private TaskButton weekTasksButton;
+        [SerializeField] private RewardsController.Icons rewardIcons;
+
         private ISaveStorage _storage;
         private PlayerBalance _balance;
         private HeroRoster _roster;
         private IapService _iap;
         private WheelService _wheel;
         private SkillInventory _skills;
+        private ProgressStore _progress;
+        private TaskService _tasks;
+        private RewardService _rewards;
 
         protected override void SetManagers()
         {
@@ -58,6 +70,9 @@ namespace com.FortunePunch.MainMenu
             _iap = Container.Register(new IapService(purchases, _balance, _storage));
             _wheel = Container.Register(new WheelService(battleConfig.tables, _balance, _storage));
             _skills = Container.Register(new SkillInventory(skillCatalog, battleConfig.tables, _balance, _storage));
+            _progress = Container.Register(new ProgressStore(_storage));
+            _rewards = Container.Register(new RewardService(_balance, _roster));
+            _tasks = Container.Register(new TaskService(battleConfig.tables, _balance, _roster, _progress, _rewards));
         }
 
         protected override void SetControllers()
@@ -78,7 +93,12 @@ namespace com.FortunePunch.MainMenu
             Container.Register(new HeroPageController(heroPage, _roster, Bus, upgrade));
             Container.Register(new SelectedHeroController(selectedHero, _roster, Bus));
             Container.Register(new DailyGemsController(_balance, dailyNoticeWindow));
-            Container.Register(new WheelController(wheelWindow, wheelButton, _wheel));
+            Container.Register(new WheelController(wheelWindow, wheelButton, _wheel, _tasks));
+            Container.Register(new TasksController(tasksWindow, dayTasksButton, weekTasksButton, _tasks,
+                rewardIcons.coins, rewardIcons.gems));
+            Container.Register(new RewardsController(bonusWindow, levelWindow,
+                new DailyBonusService(battleConfig.tables, _progress, _rewards), _tasks, _balance, _progress,
+                rewardIcons));
         }
     }
 }

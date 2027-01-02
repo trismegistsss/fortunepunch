@@ -60,6 +60,7 @@ namespace com.FortunePunch.EditorTools
 
             EditorUtility.SetDirty(tables);
             ApplyStart(tables.playerStart);
+            ApplyLevels(tables.playerLevels);
             AssetDatabase.SaveAssets();
             Debug.Log("[Tables] Импорт завершён");
         }
@@ -89,6 +90,16 @@ namespace com.FortunePunch.EditorTools
             foreach (var row in data.dailyBonus) if (Gems(row.itemId)) row.amount *= k;
             foreach (var row in data.challenges) if (Gems(row.rewardId)) row.rewardAmount *= k;
             foreach (var row in data.playerStart) if (row.type == "gems") row.count = (int.Parse(row.count) * k).ToString();
+        }
+
+        // в Levels.csv опыт накопительный, в игре хранится шаг до следующего уровня
+        private static void ApplyLevels(List<PlayerLevelRow> levels)
+        {
+            var balance = AssetDatabase.LoadAssetAtPath<BalanceConfig>(BalancePath);
+            balance.experienceToNextLevel = new List<int>();
+            for (var i = 1; i < levels.Count; i++)
+                balance.experienceToNextLevel.Add(levels[i].totalExperience - levels[i - 1].totalExperience);
+            EditorUtility.SetDirty(balance);
         }
 
         private static void ApplyStart(List<PlayerStartRow> start)

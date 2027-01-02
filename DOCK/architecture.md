@@ -82,3 +82,8 @@ protected override void SetModels()
 | OpponentSearchWindow | OpponentSearchView |
 | ExitPopup | ExitView |
 | ResultPopup | ResultView |
+
+## Задания и бонус (2027-01-02)
+- `Progress`: `ProgressStore` (сохранение `progress.json`), `TaskService`, `DailyBonusService`, `RewardService` (выдача по id предмета).
+- Меню: `TasksController`, `RewardsController`; окна `TasksPopup`, `DailyBonusWindow`, `LevelUpWindow` — префабы, собраны из макетов `DailyTasksPopup` и `DailyBonusPopup`.
+- Прогресс заданий пишут `BattleController` и `WheelController` через `TaskService.Track`.

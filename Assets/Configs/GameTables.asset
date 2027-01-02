@@ -1338,6 +1338,14 @@ MonoBehaviour:
     itemId: heroGold
     amount: 3
     probability: 100
+  - day: day_7
+    itemId: coinMediumPack
+    amount: 1000
+    probability: 100
+  - day: day_7
+    itemId: potionRecovery
+    amount: 3
+    probability: 100
   heroTemplates:
   - id: chr_bronze_001
     curve: IronGuardBronze

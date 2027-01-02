@@ -1,6 +1,7 @@
 using com.FortunePunch.Balance;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
+using com.FortunePunch.Progress;
 using com.FortunePunch.Skills;
 using com.Modules.UIModule;
 using UnityEngine;
@@ -20,6 +21,7 @@ namespace com.FortunePunch.Battle
         private PlayerBalance _balance;
         private HeroRoster _roster;
         private SkillInventory _skills;
+        private TaskService _tasks;
 
         protected override void SetManagers()
         {
@@ -30,12 +32,15 @@ namespace com.FortunePunch.Battle
             _roster = Container.Register(new HeroRoster(characters, _balance, storage, Bus,
                 battleConfig.tables.heroRanks));
             _skills = Container.Register(new SkillInventory(skillCatalog, battleConfig.tables, _balance, storage));
+            var progress = Container.Register(new ProgressStore(storage));
+            var rewards = Container.Register(new RewardService(_balance, _roster));
+            _tasks = Container.Register(new TaskService(battleConfig.tables, _balance, _roster, progress, rewards));
         }
 
         protected override void Awake()
         {
             base.Awake();
-            controller.Construct(battleConfig, _balance, _roster, characters, _skills);
+            controller.Construct(battleConfig, _balance, _roster, characters, _skills, _tasks);
             arena.Show(_roster.Arena.battleBackground);
         }
     }

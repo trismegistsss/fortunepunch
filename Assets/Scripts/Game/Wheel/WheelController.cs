@@ -1,6 +1,7 @@
 using System;
 using com.FortunePunch.Core;
 using com.FortunePunch.Data;
+using com.FortunePunch.Progress;
 using com.FortunePunch.UI;
 using UnityEngine.UI;
 
@@ -16,8 +17,11 @@ namespace com.FortunePunch.Wheel
         private readonly Button _open;
         private readonly WheelService _wheel;
 
-        public WheelController(WheelView view, Button open, WheelService wheel)
+        private readonly TaskService _tasks;
+
+        public WheelController(WheelView view, Button open, WheelService wheel, TaskService tasks)
         {
+            _tasks = tasks;
             _window = new Window<WheelView>(view, window =>
             {
                 window.SpinClicked += Spin;
@@ -69,6 +73,7 @@ namespace com.FortunePunch.Wheel
             view.Spin(sector, () =>
             {
                 _wheel.Claim();
+                _tasks.Track(TaskMetric.WheelSpins);
                 view.ShowResult("Выигрыш: " + Describe(prize));
             });
         }

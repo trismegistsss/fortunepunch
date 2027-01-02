@@ -5,6 +5,7 @@ using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Data;
 using com.FortunePunch.Leaderboards;
+using com.FortunePunch.Progress;
 using com.FortunePunch.Skills;
 using com.FortunePunch.UI;
 using com.FortunePunch.Slot;
@@ -42,6 +43,7 @@ namespace com.FortunePunch.Battle
         private bool _paused;
         private bool _finished;
         private SkillInventory _skills;
+        private TaskService _tasks;
         private List<string> _perks;
         private readonly HashSet<string> _usedPerks = new();
         private string _targeting;          // ждём выбор барабана для этого умения
@@ -54,8 +56,9 @@ namespace com.FortunePunch.Battle
         public Fighter Enemy => _enemy;
 
         public void Construct(BattleConfig config, PlayerBalance balance, HeroRoster roster, CharacterDatabase characters,
-            SkillInventory skills)
+            SkillInventory skills, TaskService tasks)
         {
+            _tasks = tasks;
             _skills = skills;
             _perks = skills.Loadout();
             _config = config;
@@ -190,7 +193,9 @@ namespace com.FortunePunch.Battle
             {
                 _usedPerks.Add(id);
                 _skills.Consume(id);
+                _tasks.Track(TaskMetric.Perks);
             }
+            else _tasks.Track(TaskMetric.Boosters);
 
             var title = id == _player.Booster ? _skills.Catalog.Booster(id).title : _skills.Catalog.Perk(id).title;
             view.ShowHint(title);
@@ -323,6 +328,7 @@ namespace com.FortunePunch.Battle
                     roll.Altered ? _config.defaultBet : bet, _config.DamageCoefficient(spins) * roll.Power,
                     () => (float)_rng.NextDouble(), !roll.Altered);
                 side.Previous = line;
+                if (own) TrackSpin(result, line, outcome);
                 if (paid > 0)
                 {
                     if (own) _balance.Add(CurrencyType.Gems, paid);
@@ -487,6 +493,29 @@ namespace com.FortunePunch.Battle
             });
         }
 
+        // что из этого вращения идёт в задания
+        private void TrackSpin(SlotResult result, SlotSymbolConfig[] line, SpinOutcome outcome)
+        {
+            var own = 0;
+            var chips = 0;
+            foreach (var symbol in line)
+            {
+                if (symbol == _player.Hero.chip) own++;
+                if (symbol.id.StartsWith("chip_")) chips++;
+            }
+
+            _tasks.Track(TaskMetric.OwnChips, own);
+            _tasks.Track(TaskMetric.Chips, chips);
+            if (outcome.Crit && outcome.Attack) _tasks.Track(TaskMetric.Crits);
+            _tasks.Track(TaskMetric.Damage, outcome.Damage);
+            if (!result.IsWin) return;
+
+            _tasks.Track(TaskMetric.WinningSpins);
+            _tasks.Track(TaskMetric.Symbols, result.WinType == SlotWinType.Pair ? 2 : 3);
+            if (result.WinType == SlotWinType.Triple) _tasks.Track(TaskMetric.Triples);
+            if (result.WinType == SlotWinType.Mix) _tasks.Track(TaskMetric.Mixes);
+        }
+
         private BattleReward Grant(int result, int trophies, out System.TimeSpan rest, bool surrender = false)
         {
             var reward = result > 0 ? _config.victory : result < 0 ? _config.defeat : _config.draw;
@@ -501,6 +530,7 @@ namespace com.FortunePunch.Battle
             _roster.AddExperience(_player.Hero, reward.heroExperience);
             _roster.AddCards(_player.Hero, reward.heroCards);
             _balance.AddCups(trophies);
+            _tasks.TrackMatch(_player.Hero, result > 0, trophies, reward.coins);
             Leaderboard.Report(LeaderboardType.Rating, _balance.Cups);
             return reward;
         }
