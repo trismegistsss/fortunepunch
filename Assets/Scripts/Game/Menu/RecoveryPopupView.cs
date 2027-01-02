@@ -1,4 +1,5 @@
 using System;
+using com.FortunePunch.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,7 +7,7 @@ using UnityEngine.UI;
 namespace com.FortunePunch.MainMenu
 {
     // Окно «герой отдыхает»: таймер, лечение и выбор другого героя. Только отрисовка.
-    public sealed class RecoveryPopupView : MonoBehaviour
+    public sealed class RecoveryPopupView : GameWindow
     {
         [SerializeField] private TMP_Text status;
         [SerializeField] private Button heal;
@@ -17,16 +18,13 @@ namespace com.FortunePunch.MainMenu
         public event Action HeroesClicked;
         public event Action CloseClicked;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             heal.onClick.AddListener(() => HealClicked?.Invoke());
             heroes.onClick.AddListener(() => HeroesClicked?.Invoke());
             close.onClick.AddListener(() => CloseClicked?.Invoke());
         }
-
-        public bool IsOpen => gameObject.activeSelf;
-
-        public void SetOpen(bool open) => gameObject.SetActive(open);
 
         public void Show(string text, string healText, bool canHeal)
         {

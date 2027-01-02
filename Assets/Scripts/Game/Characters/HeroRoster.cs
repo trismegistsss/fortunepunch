@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using com.FortunePunch.Balance;
 using com.FortunePunch.Core;
+using com.FortunePunch.Data;
+using UnityEngine;
 
 namespace com.FortunePunch.Characters
 {
@@ -26,12 +28,22 @@ namespace com.FortunePunch.Characters
             public int level = 1;
             public int experience;    // опыт на текущем уровне
             public long restUntil;    // UTC ticks, до которых герой восстанавливается
+            public int stars = 1;
+        }
+
+        // карты копятся и на ещё не открытых героев, поэтому лежат отдельно
+        [Serializable]
+        private sealed class Cards
+        {
+            public string id;
+            public int count;
         }
 
         [Serializable]
         private sealed class Data
         {
             public List<Hero> owned = new();
+            public List<Cards> cards = new();
             public string selected;
             public string arena;      // герой, чья арена выбрана для боя
             public string defeatDay;  // день последнего поражения (UTC)
@@ -42,10 +54,13 @@ namespace com.FortunePunch.Characters
         private readonly ISaveStorage _storage;
         private readonly EventBus _bus;
         private readonly Func<DateTime> _utcNow;
+        private readonly List<HeroRankRow> _ranks;
         private Data _data;
 
-        public HeroRoster(CharacterDatabase database, PlayerBalance balance, ISaveStorage storage, EventBus bus, Func<DateTime> utcNow = null)
+        public HeroRoster(CharacterDatabase database, PlayerBalance balance, ISaveStorage storage, EventBus bus,
+            List<HeroRankRow> ranks, Func<DateTime> utcNow = null)
         {
+            _ranks = ranks;
             _utcNow = utcNow ?? (() => DateTime.UtcNow);
             _database = database;
             _balance = balance;
@@ -98,6 +113,64 @@ namespace com.FortunePunch.Characters
         public int Rank(CharacterConfig config) =>
             3 - Math.Min(2, (Level(config) - 1) * 3 / config.MaxLevel);
 
+        public int MaxStars => _ranks.Count;
+
+        public int Stars(CharacterConfig config) => Mathf.Clamp(Find(config.id)?.stars ?? 1, 1, MaxStars);
+
+        // выше этого уровня не пускает звёздность
+        public int LevelLimit(CharacterConfig config) =>
+            Math.Min(config.MaxLevel, _ranks[Stars(config) - 1].levelLimit);
+
+        public int CardCount(CharacterConfig config) => _data.cards.Find(c => c.id == config.id)?.count ?? 0;
+
+        // карт и кристаллов до следующей звезды; на последней звезде - нули
+        public int CardsForStar(CharacterConfig config) =>
+            Stars(config) < MaxStars ? _ranks[Stars(config)].needCards : 0;
+
+        public int GemsForStar(CharacterConfig config) =>
+            Stars(config) < MaxStars ? _ranks[Stars(config) - 1].needGems : 0;
+
+        public void AddCards(CharacterConfig config, int amount)
+        {
+            if (amount <= 0) return;
+            var stack = _data.cards.Find(c => c.id == config.id);
+            if (stack == null) _data.cards.Add(stack = new Cards { id = config.id });
+            stack.count += amount;
+            Commit();
+        }
+
+        public bool CanRankUp(CharacterConfig config) =>
+            IsOwned(config) && Stars(config) < MaxStars && CardCount(config) >= CardsForStar(config)
+            && _balance.Gems >= GemsForStar(config);
+
+        public bool TryRankUp(CharacterConfig config)
+        {
+            if (!CanRankUp(config)) return false;
+
+            var cards = CardsForStar(config);
+            var gems = GemsForStar(config);
+            var hero = Own(config);
+            if (cards > 0) _data.cards.Find(c => c.id == config.id).count -= cards;
+            hero.stars = Stars(config) + 1;
+            _balance.TrySpend(CurrencyType.Gems, gems);
+            Commit();
+            return true;
+        }
+
+        public CharacterStats Stats(CharacterConfig config) => Stats(config, Level(config), Stars(config));
+
+        // звёзды прибавляют проценты к здоровью, атаке и броне (Rank.csv)
+        public CharacterStats Stats(CharacterConfig config, int level, int stars)
+        {
+            var stats = config.GetStats(level);
+            if (stars <= 1) return stats;
+            var k = 1f + _ranks[Mathf.Min(stars, MaxStars) - 1].statsMultiplier / 100f;
+            stats.hp = Mathf.RoundToInt(stats.hp * k);
+            stats.attack = Mathf.RoundToInt(stats.attack * k);
+            stats.armor = Mathf.RoundToInt(stats.armor * k);
+            return stats;
+        }
+
         public HeroState State(CharacterConfig config)
         {
             if (IsOwned(config)) return HeroState.Owned;
@@ -124,7 +197,7 @@ namespace com.FortunePunch.Characters
         }
 
         public bool CanUpgrade(CharacterConfig config) =>
-            IsOwned(config) && config.TryGetUpgrade(Level(config), out var next)
+            IsOwned(config) && Level(config) < LevelLimit(config) && config.TryGetUpgrade(Level(config), out var next)
             && Experience(config) >= next.needExperience && _balance.Coins >= next.needCoins;
 
         public bool TryUpgrade(CharacterConfig config)

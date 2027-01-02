@@ -7,6 +7,8 @@ using com.FortunePunch.Iap;
 using com.FortunePunch.Matchmaking;
 using com.FortunePunch.Shop;
 using com.FortunePunch.Skills;
+using com.FortunePunch.UI;
+using com.Modules.UIModule;
 using com.FortunePunch.Wheel;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -20,6 +22,7 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private BalanceConfig balanceConfig;
         [SerializeField] private CharacterDatabase characters;
         [SerializeField] private HeroPageView heroPage;
+        [SerializeField] private HeroUpgradeView heroUpgrade;
         [SerializeField] private IapCatalog purchases;
         [SerializeField] private ShopPageView shopPage;
         [SerializeField] private SelectedHeroView[] selectedHero;  // фигура на главной и аватар
@@ -30,7 +33,7 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private BattleConfig battleConfig;
         [SerializeField] private MainMenuController menu;
         [SerializeField, FormerlySerializedAs("energyPopup")] private GemPopupView gemPopup;
-        [SerializeField] private GameObject dailyNotice;
+        [SerializeField] private NoticeView dailyNoticeWindow;
         [SerializeField] private RecoveryPopupView recoveryPopup;
         [SerializeField] private WheelView wheelWindow;
         [SerializeField] private Button wheelButton;
@@ -46,9 +49,12 @@ namespace com.FortunePunch.MainMenu
 
         protected override void SetManagers()
         {
+            UIManager.Instance.DestroyAllItems();    // менеджер живёт между сценами
+            UIManager.Instance.Reinstall();
             _storage = Container.Register<ISaveStorage>(new JsonFileStorage());
             _balance = Container.Register(new PlayerBalance(balanceConfig, _storage, Bus));
-            _roster = Container.Register(new HeroRoster(characters, _balance, _storage, Bus));
+            _roster = Container.Register(new HeroRoster(characters, _balance, _storage, Bus,
+                battleConfig.tables.heroRanks));
             _iap = Container.Register(new IapService(purchases, _balance, _storage));
             _wheel = Container.Register(new WheelService(battleConfig.tables, _balance, _storage));
             _skills = Container.Register(new SkillInventory(skillCatalog, battleConfig.tables, _balance, _storage));
@@ -67,9 +73,11 @@ namespace com.FortunePunch.MainMenu
             Container.Register(new BattleStartController(playButton, _balance, battleConfig, search, gems, _roster,
                 recovery, prep));
             Container.Register(new ShopPageController(shopPage, purchases, _iap));
-            Container.Register(new HeroPageController(heroPage, _roster, Bus));
+            var upgrade = Container.Register(new HeroUpgradeController(heroUpgrade, _roster, _balance, skillCatalog, menu,
+                Bus, heroPage.GetComponent<CanvasGroup>()));
+            Container.Register(new HeroPageController(heroPage, _roster, Bus, upgrade));
             Container.Register(new SelectedHeroController(selectedHero, _roster, Bus));
-            Container.Register(new DailyGemsController(_balance, dailyNotice));
+            Container.Register(new DailyGemsController(_balance, dailyNoticeWindow));
             Container.Register(new WheelController(wheelWindow, wheelButton, _wheel));
         }
     }

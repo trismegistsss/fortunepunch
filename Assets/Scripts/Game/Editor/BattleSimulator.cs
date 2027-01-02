@@ -25,13 +25,17 @@ namespace com.FortunePunch.EditorTools
 
             foreach (var playerLevel in new[] { 1, 4, 7 })
             foreach (var bet in new[] { 10, 50, 100 })
-                report.AppendLine(Series(config, slot, heroes, playerLevel, bet));
+                report.AppendLine(Series(config, slot, heroes, playerLevel, bet, 1));
+
+            // прокачанные герои: параметры из таблиц растут неравномерно, бои меняют длину
+            foreach (var heroLevel in new[] { 20, 60, 100 })
+                report.AppendLine(Series(config, slot, heroes, 4, 50, heroLevel));
 
             Debug.Log(report.ToString());
         }
 
         private static string Series(BattleConfig config, SlotConfig slot, CharacterDatabase heroes, int playerLevel,
-            int wanted)
+            int wanted, int heroLevel)
         {
             var rng = new System.Random(12345);
             var rule = config.Rule(playerLevel);
@@ -40,7 +44,7 @@ namespace com.FortunePunch.EditorTools
             for (var battle = 0; battle < Battles; battle++)
             {
                 var hero = heroes.characters[rng.Next(heroes.characters.Count)];
-                var sides = new[] { Create(config, hero), Create(config, hero) };
+                var sides = new[] { Create(config, hero, heroLevel), Create(config, hero, heroLevel) };
                 int round;
                 for (round = 1; round <= rule.rounds + 10; round++)
                 {
@@ -87,7 +91,7 @@ namespace com.FortunePunch.EditorTools
                 else if (final == 0) draws++;
             }
 
-            return $"уровень {playerLevel} ({rule.rounds}x{rule.spins}), ставка {wanted}: раундов {(double)rounds / Battles:0.00}, " +
+            return $"герой {heroLevel} ур., игрок {playerLevel} ({rule.rounds}x{rule.spins}), ставка {wanted}: раундов {(double)rounds / Battles:0.00}, " +
                    $"нокаутов {100.0 * knockouts / Battles:0}%, победы первого {100.0 * firstWins / Battles:0}%, " +
                    $"ничьих {100.0 * draws / Battles:0.0}%, вращений {(double)spinsDone / Battles / 2:0.0}, " +
                    $"возврат ставки {100.0 * paid / staked:0}%, " +
@@ -98,10 +102,10 @@ namespace com.FortunePunch.EditorTools
 
         private static SkillCatalog _catalog;
 
-        private static Fighter Create(BattleConfig config, CharacterConfig hero)
+        private static Fighter Create(BattleConfig config, CharacterConfig hero, int level)
         {
-            var stats = hero.GetStats(1);
-            var booster = _catalog.DefaultBooster(hero.id, 1);
+            var stats = hero.GetStats(level);
+            var booster = _catalog.DefaultBooster(hero.id, level);
             return new Fighter
             {
                 Hero = hero, Stats = stats, Hp = stats.hp, Gems = 1000, Booster = booster,

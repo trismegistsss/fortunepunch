@@ -1,4 +1,5 @@
 using System;
+using com.FortunePunch.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,7 +7,7 @@ using UnityEngine.UI;
 namespace com.FortunePunch.MainMenu
 {
     // Окно «подготовка к бою»: усилитель героя и два перка из коллекции. Только отрисовка.
-    public sealed class PrepView : MonoBehaviour
+    public sealed class PrepView : GameWindow
     {
         [Serializable]
         public sealed class Cell
@@ -30,8 +31,9 @@ namespace com.FortunePunch.MainMenu
         public event Action FightClicked;
         public event Action CloseClicked;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             for (var i = 0; i < boosters.Length; i++)
             {
                 var index = i;
@@ -50,8 +52,6 @@ namespace com.FortunePunch.MainMenu
         }
 
         public int PerkCells => perks.Length;
-
-        public void SetOpen(bool open) => gameObject.SetActive(open);
 
         public void ShowBooster(int index, Sprite icon, string label, bool open, bool selected) =>
             Show(boosters[index], icon, label, open, selected);

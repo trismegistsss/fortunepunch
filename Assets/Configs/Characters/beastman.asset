@@ -42,65 +42,785 @@ MonoBehaviour:
       critChance: 7.2
   - level: 3
     needExperience: 100
+    needCoins: 20
+    stats:
+      hp: 172
+      attack: 21
+      armor: 8
+      critChance: 7.3
+  - level: 4
+    needExperience: 110
     needCoins: 30
     stats:
-      hp: 173
+      hp: 178
       attack: 22
       armor: 9
-      critChance: 7.4
-  - level: 4
-    needExperience: 150
-    needCoins: 40
+      critChance: 7.5
+  - level: 5
+    needExperience: 120
+    needCoins: 30
     stats:
-      hp: 179
+      hp: 185
       attack: 22
       armor: 9
       critChance: 7.6
-  - level: 5
-    needExperience: 200
-    needCoins: 50
+  - level: 6
+    needExperience: 130
+    needCoins: 40
     stats:
-      hp: 186
-      attack: 23
+      hp: 191
+      attack: 22
       armor: 9
       critChance: 7.8
-  - level: 6
-    needExperience: 250
+  - level: 7
+    needExperience: 140
+    needCoins: 50
+    stats:
+      hp: 197
+      attack: 23
+      armor: 9
+      critChance: 7.9
+  - level: 8
+    needExperience: 150
+    needCoins: 50
+    stats:
+      hp: 203
+      attack: 24
+      armor: 9
+      critChance: 8.1
+  - level: 9
+    needExperience: 170
     needCoins: 60
     stats:
-      hp: 192
+      hp: 209
       attack: 24
       armor: 10
-      critChance: 8
-  - level: 7
-    needExperience: 300
-    needCoins: 70
-    stats:
-      hp: 198
-      attack: 25
-      armor: 10
       critChance: 8.2
-  - level: 8
-    needExperience: 350
+  - level: 10
+    needExperience: 190
     needCoins: 80
     stats:
-      hp: 205
-      attack: 26
+      hp: 215
+      attack: 25
       armor: 10
       critChance: 8.4
-  - level: 9
-    needExperience: 400
-    needCoins: 90
-    stats:
-      hp: 211
-      attack: 26
-      armor: 11
-      critChance: 8.6
-  - level: 10
-    needExperience: 450
+  - level: 11
+    needExperience: 210
     needCoins: 100
     stats:
-      hp: 218
+      hp: 222
+      attack: 26
+      armor: 10
+      critChance: 8.6
+  - level: 12
+    needExperience: 230
+    needCoins: 120
+    stats:
+      hp: 228
+      attack: 26
+      armor: 10
+      critChance: 8.7
+  - level: 13
+    needExperience: 250
+    needCoins: 150
+    stats:
+      hp: 234
+      attack: 26
+      armor: 10
+      critChance: 8.9
+  - level: 14
+    needExperience: 270
+    needCoins: 170
+    stats:
+      hp: 240
       attack: 27
       armor: 11
-      critChance: 8.8
+      critChance: 9
+  - level: 15
+    needExperience: 290
+    needCoins: 190
+    stats:
+      hp: 246
+      attack: 27
+      armor: 11
+      critChance: 9.2
+  - level: 16
+    needExperience: 320
+    needCoins: 210
+    stats:
+      hp: 252
+      attack: 28
+      armor: 11
+      critChance: 9.3
+  - level: 17
+    needExperience: 340
+    needCoins: 230
+    stats:
+      hp: 258
+      attack: 29
+      armor: 11
+      critChance: 9.5
+  - level: 18
+    needExperience: 370
+    needCoins: 260
+    stats:
+      hp: 270
+      attack: 30
+      armor: 11
+      critChance: 9.6
+  - level: 19
+    needExperience: 400
+    needCoins: 280
+    stats:
+      hp: 276
+      attack: 30
+      armor: 13
+      critChance: 9.8
+  - level: 20
+    needExperience: 470
+    needCoins: 460
+    stats:
+      hp: 288
+      attack: 32
+      armor: 13
+      critChance: 10.1
+  - level: 21
+    needExperience: 530
+    needCoins: 500
+    stats:
+      hp: 294
+      attack: 33
+      armor: 13
+      critChance: 10.3
+  - level: 22
+    needExperience: 570
+    needCoins: 550
+    stats:
+      hp: 300
+      attack: 33
+      armor: 13
+      critChance: 10.4
+  - level: 23
+    needExperience: 620
+    needCoins: 610
+    stats:
+      hp: 306
+      attack: 34
+      armor: 13
+      critChance: 10.6
+  - level: 24
+    needExperience: 670
+    needCoins: 670
+    stats:
+      hp: 313
+      attack: 34
+      armor: 14
+      critChance: 10.7
+  - level: 25
+    needExperience: 720
+    needCoins: 740
+    stats:
+      hp: 319
+      attack: 34
+      armor: 14
+      critChance: 10.9
+  - level: 26
+    needExperience: 780
+    needCoins: 810
+    stats:
+      hp: 325
+      attack: 35
+      armor: 14
+      critChance: 11
+  - level: 27
+    needExperience: 850
+    needCoins: 890
+    stats:
+      hp: 331
+      attack: 36
+      armor: 14
+      critChance: 11.2
+  - level: 28
+    needExperience: 910
+    needCoins: 980
+    stats:
+      hp: 337
+      attack: 36
+      armor: 14
+      critChance: 11.4
+  - level: 29
+    needExperience: 980
+    needCoins: 1070
+    stats:
+      hp: 343
+      attack: 37
+      armor: 15
+      critChance: 11.5
+  - level: 30
+    needExperience: 1060
+    needCoins: 1170
+    stats:
+      hp: 350
+      attack: 38
+      armor: 15
+      critChance: 11.7
+  - level: 31
+    needExperience: 1140
+    needCoins: 1280
+    stats:
+      hp: 356
+      attack: 38
+      armor: 15
+      critChance: 11.8
+  - level: 32
+    needExperience: 1230
+    needCoins: 1400
+    stats:
+      hp: 362
+      attack: 38
+      armor: 15
+      critChance: 12
+  - level: 33
+    needExperience: 1320
+    needCoins: 1530
+    stats:
+      hp: 368
+      attack: 39
+      armor: 15
+      critChance: 12.1
+  - level: 34
+    needExperience: 1410
+    needCoins: 1670
+    stats:
+      hp: 374
+      attack: 39
+      armor: 16
+      critChance: 12.3
+  - level: 35
+    needExperience: 1510
+    needCoins: 1820
+    stats:
+      hp: 380
+      attack: 40
+      armor: 16
+      critChance: 12.4
+  - level: 36
+    needExperience: 1620
+    needCoins: 1980
+    stats:
+      hp: 386
+      attack: 41
+      armor: 16
+      critChance: 12.6
+  - level: 37
+    needExperience: 1730
+    needCoins: 2150
+    stats:
+      hp: 398
+      attack: 42
+      armor: 16
+      critChance: 12.8
+  - level: 38
+    needExperience: 1840
+    needCoins: 2330
+    stats:
+      hp: 404
+      attack: 42
+      armor: 16
+      critChance: 12.9
+  - level: 39
+    needExperience: 1960
+    needCoins: 2520
+    stats:
+      hp: 410
+      attack: 43
+      armor: 17
+      critChance: 13.1
+  - level: 40
+    needExperience: 2730
+    needCoins: 3060
+    stats:
+      hp: 416
+      attack: 44
+      armor: 17
+      critChance: 13.2
+  - level: 41
+    needExperience: 2980
+    needCoins: 5000
+    stats:
+      hp: 422
+      attack: 45
+      armor: 17
+      critChance: 13.4
+  - level: 42
+    needExperience: 3250
+    needCoins: 5500
+    stats:
+      hp: 428
+      attack: 45
+      armor: 17
+      critChance: 13.5
+  - level: 43
+    needExperience: 3530
+    needCoins: 6050
+    stats:
+      hp: 434
+      attack: 46
+      armor: 17
+      critChance: 13.7
+  - level: 44
+    needExperience: 3830
+    needCoins: 6660
+    stats:
+      hp: 441
+      attack: 46
+      armor: 18
+      critChance: 13.8
+  - level: 45
+    needExperience: 4140
+    needCoins: 7320
+    stats:
+      hp: 447
+      attack: 46
+      armor: 18
+      critChance: 14
+  - level: 46
+    needExperience: 4470
+    needCoins: 8050
+    stats:
+      hp: 453
+      attack: 47
+      armor: 18
+      critChance: 14.2
+  - level: 47
+    needExperience: 4820
+    needCoins: 8850
+    stats:
+      hp: 459
+      attack: 48
+      armor: 18
+      critChance: 14.3
+  - level: 48
+    needExperience: 5190
+    needCoins: 9730
+    stats:
+      hp: 465
+      attack: 48
+      armor: 18
+      critChance: 14.5
+  - level: 49
+    needExperience: 5590
+    needCoins: 10680
+    stats:
+      hp: 471
+      attack: 49
+      armor: 19
+      critChance: 14.6
+  - level: 50
+    needExperience: 6010
+    needCoins: 11720
+    stats:
+      hp: 478
+      attack: 50
+      armor: 19
+      critChance: 14.8
+  - level: 51
+    needExperience: 6450
+    needCoins: 12840
+    stats:
+      hp: 484
+      attack: 50
+      armor: 19
+      critChance: 14.9
+  - level: 52
+    needExperience: 6920
+    needCoins: 14040
+    stats:
+      hp: 490
+      attack: 50
+      armor: 19
+      critChance: 15.1
+  - level: 53
+    needExperience: 7420
+    needCoins: 15330
+    stats:
+      hp: 496
+      attack: 51
+      armor: 19
+      critChance: 15.2
+  - level: 54
+    needExperience: 7950
+    needCoins: 16710
+    stats:
+      hp: 502
+      attack: 51
+      armor: 21
+      critChance: 15.4
+  - level: 55
+    needExperience: 8510
+    needCoins: 18180
+    stats:
+      hp: 508
+      attack: 52
+      armor: 21
+      critChance: 15.6
+  - level: 56
+    needExperience: 9100
+    needCoins: 19750
+    stats:
+      hp: 514
+      attack: 53
+      armor: 21
+      critChance: 15.7
+  - level: 57
+    needExperience: 9720
+    needCoins: 21420
+    stats:
+      hp: 521
+      attack: 54
+      armor: 21
+      critChance: 15.9
+  - level: 58
+    needExperience: 10370
+    needCoins: 23190
+    stats:
+      hp: 532
+      attack: 54
+      armor: 21
+      critChance: 16
+  - level: 59
+    needExperience: 11060
+    needCoins: 25060
+    stats:
+      hp: 538
+      attack: 55
+      armor: 22
+      critChance: 16.2
+  - level: 60
+    needExperience: 15540
+    needCoins: 21580
+    stats:
+      hp: 544
+      attack: 56
+      armor: 22
+      critChance: 16.3
+  - level: 61
+    needExperience: 16950
+    needCoins: 22000
+    stats:
+      hp: 550
+      attack: 57
+      armor: 22
+      critChance: 16.5
+  - level: 62
+    needExperience: 18430
+    needCoins: 22450
+    stats:
+      hp: 556
+      attack: 57
+      armor: 22
+      critChance: 16.6
+  - level: 63
+    needExperience: 19980
+    needCoins: 22900
+    stats:
+      hp: 562
+      attack: 58
+      armor: 22
+      critChance: 16.7
+  - level: 64
+    needExperience: 21610
+    needCoins: 23360
+    stats:
+      hp: 569
+      attack: 58
+      armor: 23
+      critChance: 16.8
+  - level: 65
+    needExperience: 23320
+    needCoins: 23830
+    stats:
+      hp: 575
+      attack: 58
+      armor: 23
+      critChance: 17
+  - level: 66
+    needExperience: 25110
+    needCoins: 24310
+    stats:
+      hp: 581
+      attack: 59
+      armor: 23
+      critChance: 17
+  - level: 67
+    needExperience: 26980
+    needCoins: 24800
+    stats:
+      hp: 587
+      attack: 60
+      armor: 23
+      critChance: 17.2
+  - level: 68
+    needExperience: 28940
+    needCoins: 25300
+    stats:
+      hp: 593
+      attack: 60
+      armor: 23
+      critChance: 17.3
+  - level: 69
+    needExperience: 30990
+    needCoins: 25810
+    stats:
+      hp: 599
+      attack: 61
+      armor: 24
+      critChance: 17.4
+  - level: 70
+    needExperience: 33130
+    needCoins: 26330
+    stats:
+      hp: 606
+      attack: 62
+      armor: 24
+      critChance: 17.5
+  - level: 71
+    needExperience: 35370
+    needCoins: 26860
+    stats:
+      hp: 612
+      attack: 62
+      armor: 24
+      critChance: 17.7
+  - level: 72
+    needExperience: 37700
+    needCoins: 27400
+    stats:
+      hp: 618
+      attack: 62
+      armor: 24
+      critChance: 17.7
+  - level: 73
+    needExperience: 40130
+    needCoins: 27950
+    stats:
+      hp: 624
+      attack: 63
+      armor: 24
+      critChance: 17.9
+  - level: 74
+    needExperience: 42660
+    needCoins: 28510
+    stats:
+      hp: 630
+      attack: 63
+      armor: 25
+      critChance: 18
+  - level: 75
+    needExperience: 45290
+    needCoins: 29080
+    stats:
+      hp: 636
+      attack: 64
+      armor: 25
+      critChance: 18.1
+  - level: 76
+    needExperience: 48030
+    needCoins: 29660
+    stats:
+      hp: 642
+      attack: 65
+      armor: 25
+      critChance: 18.2
+  - level: 77
+    needExperience: 50880
+    needCoins: 30250
+    stats:
+      hp: 649
+      attack: 66
+      armor: 25
+      critChance: 18.4
+  - level: 78
+    needExperience: 53850
+    needCoins: 30850
+    stats:
+      hp: 660
+      attack: 66
+      armor: 25
+      critChance: 18.4
+  - level: 79
+    needExperience: 56940
+    needCoins: 31460
+    stats:
+      hp: 666
+      attack: 67
+      armor: 26
+      critChance: 18.6
+  - level: 80
+    needExperience: 88530
+    needCoins: 32050
+    stats:
+      hp: 672
+      attack: 68
+      armor: 26
+      critChance: 18.7
+  - level: 81
+    needExperience: 96570
+    needCoins: 33000
+    stats:
+      hp: 678
+      attack: 69
+      armor: 26
+      critChance: 18.8
+  - level: 82
+    needExperience: 105740
+    needCoins: 33660
+    stats:
+      hp: 684
+      attack: 70
+      armor: 26
+      critChance: 18.9
+  - level: 83
+    needExperience: 115070
+    needCoins: 34340
+    stats:
+      hp: 690
+      attack: 70
+      armor: 27
+      critChance: 19.1
+  - level: 84
+    needExperience: 124570
+    needCoins: 35030
+    stats:
+      hp: 697
+      attack: 70
+      armor: 27
+      critChance: 19.1
+  - level: 85
+    needExperience: 134250
+    needCoins: 35730
+    stats:
+      hp: 703
+      attack: 71
+      armor: 27
+      critChance: 19.3
+  - level: 86
+    needExperience: 144120
+    needCoins: 36440
+    stats:
+      hp: 709
+      attack: 71
+      armor: 27
+      critChance: 19.4
+  - level: 87
+    needExperience: 154170
+    needCoins: 37160
+    stats:
+      hp: 715
+      attack: 72
+      armor: 29
+      critChance: 19.5
+  - level: 88
+    needExperience: 164420
+    needCoins: 37890
+    stats:
+      hp: 721
+      attack: 73
+      armor: 29
+      critChance: 19.6
+  - level: 89
+    needExperience: 174870
+    needCoins: 38630
+    stats:
+      hp: 727
+      attack: 73
+      armor: 29
+      critChance: 19.8
+  - level: 90
+    needExperience: 185520
+    needCoins: 39380
+    stats:
+      hp: 734
+      attack: 74
+      armor: 29
+      critChance: 19.8
+  - level: 91
+    needExperience: 196380
+    needCoins: 40140
+    stats:
+      hp: 740
+      attack: 74
+      armor: 30
+      critChance: 20
+  - level: 92
+    needExperience: 207450
+    needCoins: 40910
+    stats:
+      hp: 746
+      attack: 75
+      armor: 30
+      critChance: 20.1
+  - level: 93
+    needExperience: 218740
+    needCoins: 41690
+    stats:
+      hp: 752
+      attack: 76
+      armor: 30
+      critChance: 20.2
+  - level: 94
+    needExperience: 230250
+    needCoins: 42480
+    stats:
+      hp: 758
+      attack: 77
+      armor: 30
+      critChance: 20.3
+  - level: 95
+    needExperience: 241990
+    needCoins: 43280
+    stats:
+      hp: 764
+      attack: 77
+      armor: 31
+      critChance: 20.5
+  - level: 96
+    needExperience: 256120
+    needCoins: 44410
+    stats:
+      hp: 770
+      attack: 78
+      armor: 31
+      critChance: 20.5
+  - level: 97
+    needExperience: 271490
+    needCoins: 45300
+    stats:
+      hp: 782
+      attack: 78
+      armor: 31
+      critChance: 20.7
+  - level: 98
+    needExperience: 288030
+    needCoins: 46210
+    stats:
+      hp: 788
+      attack: 79
+      armor: 31
+      critChance: 20.8
+  - level: 99
+    needExperience: 306810
+    needCoins: 47130
+    stats:
+      hp: 794
+      attack: 79
+      armor: 32
+      critChance: 20.9
+  - level: 100
+    needExperience: 326850
+    needCoins: 48070
+    stats:
+      hp: 800
+      attack: 80
+      armor: 32
+      critChance: 21

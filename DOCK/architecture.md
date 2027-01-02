@@ -53,3 +53,32 @@ protected override void SetModels()
 
 - `Skills/SkillCatalog` (ассет), `Skills/SkillInventory` (сохранение `skills.json`), `Battle/SkillRules` (эффекты без сцены,
   ими пользуются бой и симулятор), `Menu/PrepView` и `PrepController`.
+
+## Прокачка героя (2027-01-02)
+
+- Уровни лежат в `CharacterConfig.upgrades` (генерируются из `GameTables.heroCurves`); параметры в бою считает
+  `HeroRoster.Stats` с учётом звёзд. Страница: `Heroes/HeroUpgradeView` и `HeroUpgradeController`.
+
+## Окна (2027-01-02)
+
+Все окна — префабы в `Assets/Prefabs/UI/FortunePunch/Windows/`, открываются и закрываются через `UIManager` из `Modules/UIModule`. В коде окна не собираются: частицы и эффекты тоже лежат в префабах выключенными.
+
+- База: `UI/GameWindow` (наследник `BasePopUp`) — затемнение и выезд окна, элементы из списка `appear` выпрыгивают по очереди, кнопки пружинят.
+- Контроллер держит `UI/Window<T>`: `Open()`, `Close()`, `View` (null, пока окно закрыто). Подписки на события вешаются в `bind` при каждом открытии.
+- Префаб: корень (`Canvas`, `GraphicRaycaster`, компонент окна) → `Content` → `Dim` + `Window`.
+- HUD — объект `UI` сцены. `MainInstaller` и `BattleInstaller` вызывают `DestroyAllItems()` и `Reinstall()`.
+- Итог боя — `UI/ResultView`: кадр героя (анимация `win` / `lose`), значок итога, награды всплывают по одной с подсчётом.
+- `UISubstrate` убрана из Main и Battle: `UIManager` при привязке включал её непрозрачной поверх экрана.
+- Внутри наследника `UIViewer` пишите `UnityEngine.Object.Destroy(x)`: просто `Destroy(x)` попадает в `UIViewer.Destroy(bool)` и закрывает окно.
+
+| Префаб | Компонент |
+|---|---|
+| GemPopup | GemPopupView |
+| RecoveryPopup | RecoveryPopupView |
+| WheelPopup | WheelView |
+| PrepPopup | PrepView |
+| HeroUpgradeSubPage | HeroUpgradeView |
+| DailyNotice | NoticeView |
+| OpponentSearchWindow | OpponentSearchView |
+| ExitPopup | ExitView |
+| ResultPopup | ResultView |

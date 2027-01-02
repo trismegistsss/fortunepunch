@@ -11,10 +11,12 @@ namespace com.FortunePunch.Heroes
         private readonly HeroPageView _view;
         private readonly HeroRoster _roster;
         private readonly EventBus _bus;
+        private readonly HeroUpgradeController _upgrade;
         private readonly DisposableBag _disposables = new();
 
-        public HeroPageController(HeroPageView view, HeroRoster roster, EventBus bus)
+        public HeroPageController(HeroPageView view, HeroRoster roster, EventBus bus, HeroUpgradeController upgrade)
         {
+            _upgrade = upgrade;
             _view = view;
             _roster = roster;
             _bus = bus;
@@ -29,7 +31,7 @@ namespace com.FortunePunch.Heroes
                 cards[i].name = "Hero_" + config.id;
                 cards[i].Clicked += () => _roster.Select(config);
                 cards[i].BuyClicked += () => _roster.TryBuy(config);
-                cards[i].UpgradeClicked += () => _roster.TryUpgrade(config);
+                cards[i].UpgradeClicked += () => _upgrade.Open(config);
             }
 
             _bus.Subscribe<BalanceChangedSignal>(_ => Refresh()).AddTo(_disposables);
@@ -53,6 +55,8 @@ namespace com.FortunePunch.Heroes
                     Selected = _roster.Selected == config,
                     Level = level,
                     Rank = _roster.Rank(config),
+                    Stars = _roster.Stars(config),
+                    AtLimit = hasUpgrade && level >= _roster.LevelLimit(config),
                     Experience = _roster.Experience(config),
                     HasUpgrade = hasUpgrade,
                     Upgrade = upgrade,

@@ -46,6 +46,8 @@ namespace com.FortunePunch.MainMenu
 
         public int Current { get; private set; } = -1;
 
+        public event Action PageChanged;
+
         private void Start()
         {
             _root = (RectTransform)transform;
@@ -187,6 +189,7 @@ namespace com.FortunePunch.MainMenu
 
             if (Current >= 0) AnimateIcon(Current, false, instant);
             Current = index;
+            PageChanged?.Invoke();
             AnimateIcon(index, true, instant);
 
             var button = (RectTransform)tabs[index].button.transform;

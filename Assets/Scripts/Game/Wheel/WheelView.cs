@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using com.FortunePunch.Data;
 using DG.Tweening;
+using com.FortunePunch.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,7 +10,7 @@ using UnityEngine.UI;
 namespace com.FortunePunch.Wheel
 {
     // Окно колеса: раскладывает призы по диску и крутит его. Только отрисовка.
-    public sealed class WheelView : MonoBehaviour
+    public sealed class WheelView : GameWindow
     {
         [SerializeField] private RectTransform disc;
         [SerializeField] private Image[] icons;          // по секторам, сверху по часовой стрелке
@@ -35,16 +36,15 @@ namespace com.FortunePunch.Wheel
         private float _angle;
         private Tween _tween;
 
-        public bool IsOpen => gameObject.activeSelf;
         public bool Spinning => _tween != null && _tween.IsActive();
+        protected override bool CloseOnBack => !Spinning;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             spin.onClick.AddListener(() => SpinClicked?.Invoke());
             close.onClick.AddListener(() => CloseClicked?.Invoke());
         }
-
-        public void SetOpen(bool open) => gameObject.SetActive(open);
 
         public void SetSectors(IReadOnlyList<WheelSector> sectors)
         {

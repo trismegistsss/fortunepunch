@@ -6,6 +6,7 @@ using com.FortunePunch.Core;
 using com.FortunePunch.Data;
 using com.FortunePunch.Leaderboards;
 using com.FortunePunch.Skills;
+using com.FortunePunch.UI;
 using com.FortunePunch.Slot;
 using DG.Tweening;
 using UnityEngine;
@@ -66,9 +67,11 @@ namespace com.FortunePunch.Battle
             var opponent = BattleSetup.HasOpponent ? BattleSetup.Opponent
                 : characters.characters[Random.Range(0, characters.characters.Count)];
 
-            _player = Create("ВЫ", balance.Cups, hero, level, balance.Gems);
+            var stars = roster.Stars(hero);     // соперник той же силы: уровень и звёзды ваши
+            _player = Create("ВЫ", balance.Cups, hero, roster.Stats(hero, level, stars), balance.Gems);
             _enemy = Create(BattleSetup.HasOpponent ? BattleSetup.OpponentName : Leaderboard.RandomFakeName(),
-                BattleSetup.HasOpponent ? BattleSetup.OpponentCups : balance.Cups, opponent, level, balance.Gems);
+                BattleSetup.HasOpponent ? BattleSetup.OpponentCups : balance.Cups, opponent,
+                roster.Stats(opponent, level, stars), balance.Gems);
             Equip(_player, skills.Booster(hero.id, level));
             Equip(_enemy, skills.Catalog.DefaultBooster(opponent.id, level));
             _bet = config.defaultBet;
@@ -82,9 +85,8 @@ namespace com.FortunePunch.Battle
             fighter.ChargeMax = _config.tables.boosters.Find(b => b.id == booster).charge;
         }
 
-        private static Fighter Create(string name, int cups, CharacterConfig hero, int level, int gems)
+        private static Fighter Create(string name, int cups, CharacterConfig hero, CharacterStats stats, int gems)
         {
-            var stats = hero.GetStats(level);
             return new Fighter { Name = name, Cups = cups, Hero = hero, Stats = stats, Hp = stats.hp, Gems = gems };
         }
 
@@ -468,14 +470,21 @@ namespace com.FortunePunch.Battle
             var reward = Grant(result, trophies, out var rest);
             _player.Gems = _balance.Gems;
             Redraw();
-            var title = result > 0 ? "ПОБЕДА" : result < 0 ? "ПОРАЖЕНИЕ" : "НИЧЬЯ";
             if (result != 0) yield return Show(result > 0 ? BattleBanner.Victory : BattleBanner.Defeat);
             else yield return new WaitForSeconds(0.8f);
 
-            var text = $"Кристаллы +{reward.gems}\nМонеты +{reward.coins}\nОпыт игрока +{reward.playerExperience}\n" +
-                       $"Опыт героя +{reward.heroExperience}\nКубки {trophies:+0;-0;0}";
-            if (rest > System.TimeSpan.Zero) text += $"\nГерой отдыхает {(int)rest.TotalMinutes} мин";
-            view.ShowResult(title, text);
+            view.ShowResult(new ResultData
+            {
+                Outcome = result,
+                Hero = _player.Hero,
+                Gems = reward.gems,
+                Coins = reward.coins,
+                PlayerExperience = reward.playerExperience,
+                HeroExperience = reward.heroExperience,
+                Cups = trophies,
+                Cards = reward.heroCards,
+                RestMinutes = (int)System.Math.Ceiling(rest.TotalMinutes)
+            });
         }
 
         private BattleReward Grant(int result, int trophies, out System.TimeSpan rest, bool surrender = false)
@@ -490,6 +499,7 @@ namespace com.FortunePunch.Battle
             _balance.Add(CurrencyType.Coins, reward.coins);
             _balance.AddExperience(reward.playerExperience);
             _roster.AddExperience(_player.Hero, reward.heroExperience);
+            _roster.AddCards(_player.Hero, reward.heroCards);
             _balance.AddCups(trophies);
             Leaderboard.Report(LeaderboardType.Rating, _balance.Cups);
             return reward;

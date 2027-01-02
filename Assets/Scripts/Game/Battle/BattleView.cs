@@ -1,4 +1,5 @@
 using System;
+using com.FortunePunch.UI;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -56,13 +57,11 @@ namespace com.FortunePunch.Battle
 
         [Header("Выход и итог")]
         [SerializeField] private Button menu;
-        [SerializeField] private GameObject exitPanel;
-        [SerializeField] private Button exitYes;
-        [SerializeField] private Button exitNo;
-        [SerializeField] private GameObject resultPanel;
-        [SerializeField] private TMP_Text resultTitle;
-        [SerializeField] private TMP_Text resultText;
-        [SerializeField] private Button resultContinue;
+        [SerializeField] private ExitView exitPrefab;
+        [SerializeField] private ResultView resultPrefab;
+
+        private Window<ExitView> _exit;
+        private Window<ResultView> _result;
 
         public event Action SpinClicked;
         public event Action BoosterClicked;
@@ -85,9 +84,12 @@ namespace com.FortunePunch.Battle
             betMax.onClick.AddListener(() => BetMaxClicked?.Invoke());
             betMin.onClick.AddListener(() => BetMinClicked?.Invoke());
             menu.onClick.AddListener(() => MenuClicked?.Invoke());
-            exitYes.onClick.AddListener(() => ExitConfirmed?.Invoke());
-            exitNo.onClick.AddListener(() => ExitCancelled?.Invoke());
-            resultContinue.onClick.AddListener(() => ContinueClicked?.Invoke());
+            _exit = new Window<ExitView>(exitPrefab, window =>
+            {
+                window.Confirmed += () => ExitConfirmed?.Invoke();
+                window.Cancelled += () => ExitCancelled?.Invoke();
+            });
+            _result = new Window<ResultView>(resultPrefab, window => window.ContinueClicked += () => ContinueClicked?.Invoke());
             booster.onClick.AddListener(() => BoosterClicked?.Invoke());
             for (var i = 0; i < perks.Length; i++)
             {
@@ -103,8 +105,6 @@ namespace com.FortunePunch.Battle
 
             ShowTargets(false);
             ShowHint("");
-            exitPanel.SetActive(false);
-            resultPanel.SetActive(false);
         }
 
         // armed - уже включено на ближайшее вращение
@@ -210,14 +210,16 @@ namespace com.FortunePunch.Battle
                 .SetLink(label.gameObject);
         }
 
-        public void ShowExit(bool visible) => exitPanel.SetActive(visible);
-
-        public void ShowResult(string title, string text)
+        public void ShowExit(bool visible)
         {
-            exitPanel.SetActive(false);
-            resultTitle.text = title;
-            resultText.text = text;
-            resultPanel.SetActive(true);
+            if (visible) _exit.Open();
+            else _exit.Close();
+        }
+
+        public void ShowResult(ResultData data)
+        {
+            _exit.Close();
+            _result.Open().Present(data);
         }
     }
 }

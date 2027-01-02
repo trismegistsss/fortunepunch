@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using com.FortunePunch.UI;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace com.FortunePunch.Matchmaking
 
     // Окно OpponentSearchWindow: только картинка и движение, решения принимает OpponentSearchController.
     // Порядок: Open (всё влетает, идёт поиск) -> Reveal (соперник открыт, две кнопки) -> PlayVersus (столкновение).
-    public sealed class OpponentSearchView : MonoBehaviour
+    public sealed class OpponentSearchView : GameWindow
     {
         [Header("Окно")]
         [SerializeField] private CanvasGroup content;
@@ -71,6 +72,7 @@ namespace com.FortunePunch.Matchmaking
 
         [Header("Эффекты")]
         [SerializeField] private Sprite circle;
+        [SerializeField] private Image[] effects;                  // заготовки колец и искр, выключены
         [SerializeField] private float readyLift = 75f;            // «В бой» встаёт чуть выше «Отмены»
         [SerializeField] private float cancelDrop = 90f;           // а «Отмена» уменьшается и уходит под неё
 
@@ -80,16 +82,19 @@ namespace com.FortunePunch.Matchmaking
         private readonly Dictionary<RectTransform, Vector2> _home = new();
         private readonly Dictionary<RectTransform, Vector3> _homeScale = new();
         private readonly Dictionary<RectTransform, Quaternion> _homeRotation = new();
-        private readonly List<GameObject> _effects = new();
         private bool _prepared;
 
         public event Action CancelClicked;
         public event Action ReadyClicked;
         public event Action<int> ArenaStepClicked;      // -1 назад, +1 вперёд
 
-        public void Open(FighterData player, int coinCount, int gemCount)
+        // анимацию появления окно делает само
+        protected override Type TransitionType => typeof(KeepTransition);
+        protected override bool CloseOnBack => false;
+        protected override bool PunchButtons => false;
+
+        public void Present(FighterData player, int coinCount, int gemCount)
         {
-            gameObject.SetActive(true);
             Prepare();
             ResetState();
 
@@ -187,12 +192,6 @@ namespace com.FortunePunch.Matchmaking
             backButton.interactable = cancelButton.interactable = readyButton.interactable = false;
             arenaPrevious.interactable = arenaNext.interactable = false;
             StartCoroutine(Versus(done));
-        }
-
-        public void Close()
-        {
-            Kill();
-            gameObject.SetActive(false);
         }
 
         private IEnumerator Versus(Action done)
@@ -342,9 +341,8 @@ namespace com.FortunePunch.Matchmaking
             StopAllCoroutines();
             DOTween.Kill(Searching);
             DOTween.Kill(this);
-            foreach (var effect in _effects)
-                if (effect != null) Destroy(effect);
-            _effects.Clear();
+            foreach (var effect in effects)
+                Release(effect);
         }
 
         private void OnDestroy()
@@ -365,31 +363,44 @@ namespace com.FortunePunch.Matchmaking
                 part.DOAnchorPosX(_home[part].x + offset, duration).SetEase(ease).SetId(this);
         }
 
+        // свободная заготовка из префаба переезжает к месту эффекта
         private Image Effect(Transform parent, RectTransform center, Sprite sprite, Color color, float size)
         {
-            var effect = new GameObject("Effect", typeof(RectTransform), typeof(Image));
-            var rect = (RectTransform)effect.transform;
-            rect.SetParent(parent, false);
-            rect.sizeDelta = Vector2.one * size;
-            rect.position = center.TransformPoint(center.rect.center);
+            foreach (var image in effects)
+            {
+                if (image.gameObject.activeSelf) continue;
 
-            var image = effect.GetComponent<Image>();
-            image.sprite = sprite;
-            image.color = color;
-            image.raycastTarget = false;
-            _effects.Add(effect);
-            return image;
+                var rect = image.rectTransform;
+                rect.SetParent(parent, false);
+                rect.sizeDelta = Vector2.one * size;
+                rect.position = center.TransformPoint(center.rect.center);
+                rect.localRotation = Quaternion.identity;
+                rect.localScale = Vector3.one;
+                image.sprite = sprite;
+                image.color = color;
+                image.gameObject.SetActive(true);
+                return image;
+            }
+
+            return null;
+        }
+
+        private void Release(Image image)
+        {
+            if (image == null) return;
+            image.gameObject.SetActive(false);
         }
 
         // круг расходится и тает
         private void Ring(RectTransform center, Color color, float size, float grow, float duration)
         {
             var image = Effect(center.parent, center, circle, color, size);
+            if (image == null) return;
             image.transform.localScale = Vector3.one * 0.5f;
             // под тем, от чего расходится: не закрывает портрет
             image.transform.SetSiblingIndex(center.GetSiblingIndex());
             image.transform.DOScale(grow, duration).SetEase(Ease.OutCubic).SetId(this);
-            image.DOFade(0f, duration).SetEase(Ease.InQuad).SetId(this).OnComplete(() => Destroy(image.gameObject));
+            image.DOFade(0f, duration).SetEase(Ease.InQuad).SetId(this).OnComplete(() => Release(image));
         }
 
         private void Burst(RectTransform center, int count, float near, float far)
@@ -397,12 +408,13 @@ namespace com.FortunePunch.Matchmaking
             for (var i = 0; i < count; i++)
             {
                 var image = Effect(content.transform, center, null, i % 3 == 0 ? Color.white : Gold, UnityEngine.Random.Range(16f, 38f));
+                if (image == null) return;
                 var rect = image.rectTransform;
                 rect.localRotation = Quaternion.Euler(0f, 0f, 45f);
                 var direction = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(near, far);
                 var duration = UnityEngine.Random.Range(0.45f, 0.8f);
                 rect.DOAnchorPos(rect.anchoredPosition + direction, duration).SetEase(Ease.OutCubic).SetId(this);
-                rect.DOScale(0f, duration).SetEase(Ease.InQuad).SetId(this).OnComplete(() => Destroy(rect.gameObject));
+                rect.DOScale(0f, duration).SetEase(Ease.InQuad).SetId(this).OnComplete(() => Release(image));
             }
         }
     }

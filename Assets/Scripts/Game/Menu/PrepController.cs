@@ -4,6 +4,7 @@ using com.FortunePunch.Balance;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Skills;
+using com.FortunePunch.UI;
 
 namespace com.FortunePunch.MainMenu
 {
@@ -13,7 +14,7 @@ namespace com.FortunePunch.MainMenu
         private static readonly string[] Leagues =
             { "Новичок", "Бронза", "Серебро", "Золото", "Платина", "Алмаз", "Мастер", "Чемпион" };
 
-        private readonly PrepView _view;
+        private readonly Window<PrepView> _window;
         private readonly SkillInventory _skills;
         private readonly HeroRoster _roster;
         private readonly PlayerBalance _balance;
@@ -23,7 +24,14 @@ namespace com.FortunePunch.MainMenu
 
         public PrepController(PrepView view, SkillInventory skills, HeroRoster roster, PlayerBalance balance)
         {
-            _view = view;
+            _window = new Window<PrepView>(view, window =>
+            {
+                window.BoosterClicked += ChooseBooster;
+                window.PerkClicked += ChoosePerk;
+                window.BuyClicked += Buy;
+                window.FightClicked += Fight;
+                window.CloseClicked += Close;
+            });
             _skills = skills;
             _roster = roster;
             _balance = balance;
@@ -33,30 +41,17 @@ namespace com.FortunePunch.MainMenu
         {
             foreach (var perk in _skills.Catalog.perks)
                 if (!SkillInventory.IsFree(perk.id)) _perks.Add(perk.id);
-
-            _view.BoosterClicked += ChooseBooster;
-            _view.PerkClicked += ChoosePerk;
-            _view.BuyClicked += Buy;
-            _view.FightClicked += Fight;
-            _view.CloseClicked += Close;
         }
 
-        public void Dispose()
-        {
-            _view.BoosterClicked -= ChooseBooster;
-            _view.PerkClicked -= ChoosePerk;
-            _view.BuyClicked -= Buy;
-            _view.FightClicked -= Fight;
-            _view.CloseClicked -= Close;
-        }
+        public void Dispose() { }
 
         public void Open(Action next)
         {
             _next = next;
             _focus = null;
             _skills.OpenCards();
-            _view.SetOpen(true);
-            _view.ShowInfo("Молот и перемешивание всегда с собой.\nВыберите ещё два перка.");
+            _window.Open();
+            _window.View.ShowInfo("Молот и перемешивание всегда с собой.\nВыберите ещё два перка.");
             Refresh();
         }
 
@@ -69,7 +64,7 @@ namespace com.FortunePunch.MainMenu
             var open = _roster.Level(hero) >= need;
             if (open) _skills.ChooseBooster(hero.id, id);
             _focus = null;
-            _view.ShowInfo($"{skill.title}: {skill.hint}" + (open ? "" : $"\nОткроется на {need} уровне героя"));
+            _window.View.ShowInfo($"{skill.title}: {skill.hint}" + (open ? "" : $"\nОткроется на {need} уровне героя"));
             Refresh();
         }
 
@@ -80,7 +75,7 @@ namespace com.FortunePunch.MainMenu
             var text = $"{skill.title}: {skill.hint}";
             if (!_skills.IsOpen(_focus)) text += $"\nОткроется с лиги «{Leagues[_skills.RequiredLeague(_focus)]}»";
             else if (_skills.Count(_focus) > 0) _skills.Toggle(_focus);
-            _view.ShowInfo(text);
+            _window.View.ShowInfo(text);
             Refresh();
         }
 
@@ -94,11 +89,11 @@ namespace com.FortunePunch.MainMenu
 
         private void Fight()
         {
-            _view.SetOpen(false);
+            _window.Close();
             _next?.Invoke();
         }
 
-        private void Close() => _view.SetOpen(false);
+        private void Close() => _window.Close();
 
         private static bool Contains(IReadOnlyList<string> list, string value)
         {
@@ -117,21 +112,21 @@ namespace com.FortunePunch.MainMenu
             {
                 var skill = _skills.Catalog.Booster(boosters[i]);
                 var need = SkillCatalog.BoosterLevels[i];
-                _view.ShowBooster(i, skill.icon, level >= need ? skill.title : $"ур. {need}", level >= need,
+                _window.View.ShowBooster(i, skill.icon, level >= need ? skill.title : $"ур. {need}", level >= need,
                     boosters[i] == chosen);
             }
 
-            for (var i = 0; i < _view.PerkCells && i < _perks.Count; i++)
+            for (var i = 0; i < _window.View.PerkCells && i < _perks.Count; i++)
             {
                 var id = _perks[i];
                 var open = _skills.IsOpen(id);
                 var count = _skills.Count(id);
-                _view.ShowPerk(i, _skills.Catalog.Perk(id).icon, open ? $"x{count}" : Leagues[_skills.RequiredLeague(id)],
+                _window.View.ShowPerk(i, _skills.Catalog.Perk(id).icon, open ? $"x{count}" : Leagues[_skills.RequiredLeague(id)],
                     open && count > 0, Contains(_skills.Selected, id));
             }
 
             var canBuy = _focus != null && _skills.IsOpen(_focus);
-            _view.ShowBuy(canBuy ? $"КУПИТЬ: {_skills.Price(_focus)}" : "",
+            _window.View.ShowBuy(canBuy ? $"КУПИТЬ: {_skills.Price(_focus)}" : "",
                 canBuy && _balance.Gems >= _skills.Price(_focus));
         }
     }

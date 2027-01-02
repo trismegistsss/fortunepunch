@@ -2,6 +2,7 @@ using System;
 using com.FortunePunch.Ads;
 using com.FortunePunch.Balance;
 using com.FortunePunch.Core;
+using com.FortunePunch.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +18,7 @@ namespace com.FortunePunch.MainMenu
         private static int _watched;
         private static float _lastWatch = -MinInterval;
 
-        private readonly GemPopupView _view;
+        private readonly Window<GemPopupView> _window;
         private readonly Button _openButton;
         private readonly PlayerBalance _balance;
         private readonly BalanceConfig _config;
@@ -34,7 +35,12 @@ namespace com.FortunePunch.MainMenu
         public GemPopupController(GemPopupView view, Button openButton, PlayerBalance balance, BalanceConfig config,
             EventBus bus)
         {
-            _view = view;
+            _window = new Window<GemPopupView>(view, window =>
+            {
+                window.WatchClicked += Watch;
+                window.CloseClicked += Close;
+                window.ExchangeClicked += Exchange;
+            });
             _openButton = openButton;
             _balance = balance;
             _config = config;
@@ -43,31 +49,26 @@ namespace com.FortunePunch.MainMenu
 
         public void Initialize()
         {
-            _view.WatchClicked += Watch;
-            _view.CloseClicked += Close;
-            _view.ExchangeClicked += Exchange;
             _openButton.onClick.AddListener(Open);
             _bus.Subscribe<BalanceChangedSignal>(_ => Tick()).AddTo(_disposables);
         }
 
         public void Dispose()
         {
-            _view.WatchClicked -= Watch;
-            _view.CloseClicked -= Close;
-            _view.ExchangeClicked -= Exchange;
             if (_openButton != null) _openButton.onClick.RemoveListener(Open);
             _disposables.Dispose();
         }
 
         public void Open()
         {
-            _view.SetOpen(true);
+            _window.Open();
             Tick();
         }
 
         public void Tick()
         {
-            if (_view == null || !_view.IsOpen) return;
+            var view = _window.View;
+            if (view == null) return;
 
             var wait = _lastWatch + MinInterval - Time.realtimeSinceStartup;
             var limit = _watched >= MaxPerLaunch;
@@ -78,12 +79,12 @@ namespace com.FortunePunch.MainMenu
                 : "Кристаллы нужны для ставок в бою";
             text += left > 0 ? $"\nОбменов на сегодня: {left}" : "\nОбмен будет доступен завтра";
 
-            _view.Show(text, $"+{_config.rewardedGems} ЗА РЕКЛАМУ", !limit && wait <= 0f);
-            for (var i = 0; i < _view.ExchangeCount; i++)
+            view.Show(text, $"+{_config.rewardedGems} ЗА РЕКЛАМУ", !limit && wait <= 0f);
+            for (var i = 0; i < view.ExchangeCount; i++)
             {
                 var shown = i < _config.exchange.Count;
                 var offer = shown ? _config.exchange[i] : default;
-                _view.ShowExchange(i, shown ? $"{offer.coins} МОНЕТ  →  {offer.gems}" : null,
+                view.ShowExchange(i, shown ? $"{offer.coins} МОНЕТ  →  {offer.gems}" : null,
                     left > 0 && _balance.Coins >= offer.coins);
             }
         }
@@ -105,9 +106,6 @@ namespace com.FortunePunch.MainMenu
             if (index < _config.exchange.Count) _balance.TryExchange(_config.exchange[index]);
         }
 
-        private void Close()
-        {
-            if (_view != null) _view.SetOpen(false);
-        }
+        private void Close() => _window.Close();
     }
 }

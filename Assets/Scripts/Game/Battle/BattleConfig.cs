@@ -71,5 +71,6 @@ namespace com.FortunePunch.Battle
         public int coins;
         public int playerExperience;
         public int heroExperience;
+        public int heroCards;      // карты героя, которым играли: пока единственный источник до сундуков
     }
 }

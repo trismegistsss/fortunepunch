@@ -15,10 +15,12 @@ namespace com.FortunePunch.Heroes
         public bool Selected;
         public int Level;
         public int Rank;          // 3, 2 или 1
+        public int Stars;
         public int Experience;
         public bool HasUpgrade;
         public CharacterUpgrade Upgrade;
         public bool CanUpgrade;
+        public bool AtLimit;      // уровень упёрся в звёздность
     }
 
     // Карточка HeroBuyCardItem: открытый герой, доступный к покупке или силуэт под замком.
@@ -60,13 +62,15 @@ namespace com.FortunePunch.Heroes
 
         public event Action Clicked;
         public event Action BuyClicked;
-        public event Action UpgradeClicked;
+        public event Action UpgradeClicked;     // открыть страницу прокачки
 
         private void Awake()
         {
             cardButton.onClick.AddListener(() => Clicked?.Invoke());
             buyButton.onClick.AddListener(() => BuyClicked?.Invoke());
             upgradeButton.onClick.AddListener(() => UpgradeClicked?.Invoke());
+            if (!infoButton.TryGetComponent(out Button info)) info = infoButton.AddComponent<Button>();
+            info.onClick.AddListener(() => UpgradeClicked?.Invoke());
         }
 
         public void Show(HeroCardData data)
@@ -85,7 +89,7 @@ namespace com.FortunePunch.Heroes
             for (var i = 0; i < rarityBadges.Length; i++) rarityBadges[i].SetActive(owned && i == rarity);
             rankLabels[rarity].text = new string('I', data.Rank);
             ribbon.SetActive(false);               // спецпредложений пока нет
-            infoButton.SetActive(!locked);
+            infoButton.SetActive(owned);
             cardButton.interactable = owned;       // выбрать можно только открытого
             ShowCheck(data.Selected);
             infoPanel.SetActive(!locked);
@@ -93,22 +97,21 @@ namespace com.FortunePunch.Heroes
             rarityName.text = RarityNames[rarity];
             heroName.text = data.Config.displayName.ToUpperInvariant();
 
-            // 5 звёзд на все уровни героя: при 10 уровнях по звезде за два
-            var filled = owned ? Mathf.CeilToInt(data.Level * stars.Length / (float)data.Config.MaxLevel) : 0;
+            var filled = owned ? data.Stars : 0;
             for (var i = 0; i < stars.Length; i++) stars[i].SetActive(i < filled);
 
             buyButton.gameObject.SetActive(data.State == HeroState.Available);
             buyPrice.text = data.Config.unlockPrice.ToString();
 
-            upgradeButton.gameObject.SetActive(owned && data.HasUpgrade);
-            upgradeButton.interactable = data.CanUpgrade;
-            upgradePrice.text = data.Upgrade.needCoins.ToString();
+            upgradeButton.gameObject.SetActive(owned);
+            upgradePrice.text = data.HasUpgrade ? data.Upgrade.needCoins.ToString() : "ГЕРОЙ";
 
             upgradeInfo.gameObject.SetActive(owned);
             if (!data.HasUpgrade) upgradeInfo.text = "Макс. уровень";
+            else if (data.AtLimit) upgradeInfo.text = $"Ур. {data.Level}: нужна звезда";
             else if (data.Experience < data.Upgrade.needExperience)
-                upgradeInfo.text = $"Опыт {data.Experience}/{data.Upgrade.needExperience}";
-            else upgradeInfo.text = "Upgrade";
+                upgradeInfo.text = $"Ур. {data.Level} · опыт {data.Experience}/{data.Upgrade.needExperience}";
+            else upgradeInfo.text = data.CanUpgrade ? $"Ур. {data.Level}: повысить!" : $"Ур. {data.Level}";
         }
 
         // галочка "выпрыгивает", когда герой только что стал выбранным

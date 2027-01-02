@@ -2,13 +2,14 @@ using System;
 using com.FortunePunch.Balance;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
+using com.FortunePunch.UI;
 
 namespace com.FortunePunch.MainMenu
 {
     // Выбранный герой восстанавливается: ждать, вылечить зельем или кристаллами, либо взять другого.
     public sealed class RecoveryPopupController : IInitializable, ITickable, IDisposable
     {
-        private readonly RecoveryPopupView _view;
+        private readonly Window<RecoveryPopupView> _window;
         private readonly HeroRoster _roster;
         private readonly PlayerBalance _balance;
         private readonly BalanceConfig _config;
@@ -17,7 +18,12 @@ namespace com.FortunePunch.MainMenu
         public RecoveryPopupController(RecoveryPopupView view, HeroRoster roster, PlayerBalance balance,
             BalanceConfig config, Action openHeroes)
         {
-            _view = view;
+            _window = new Window<RecoveryPopupView>(view, window =>
+            {
+                window.HealClicked += Heal;
+                window.HeroesClicked += Heroes;
+                window.CloseClicked += Close;
+            });
             _roster = roster;
             _balance = balance;
             _config = config;
@@ -26,29 +32,20 @@ namespace com.FortunePunch.MainMenu
 
         private int Price => _config.recoveryPrice[(int)_roster.Selected.rarity];
 
-        public void Initialize()
-        {
-            _view.HealClicked += Heal;
-            _view.HeroesClicked += Heroes;
-            _view.CloseClicked += Close;
-        }
+        public void Initialize() { }
 
-        public void Dispose()
-        {
-            _view.HealClicked -= Heal;
-            _view.HeroesClicked -= Heroes;
-            _view.CloseClicked -= Close;
-        }
+        public void Dispose() { }
 
         public void Open()
         {
-            _view.SetOpen(true);
+            _window.Open();
             Tick();
         }
 
         public void Tick()
         {
-            if (_view == null || !_view.IsOpen) return;
+            var view = _window.View;
+            if (view == null) return;
 
             var left = _roster.RecoveryLeft(_roster.Selected);
             if (left <= TimeSpan.Zero)
@@ -62,7 +59,7 @@ namespace com.FortunePunch.MainMenu
                 ? $"{seconds / 3600}:{seconds / 60 % 60:00}:{seconds % 60:00}"
                 : $"{seconds / 60}:{seconds % 60:00}";
             var potion = _balance.Potions > 0;
-            _view.Show($"{_roster.Selected.displayName} восстанавливается\n{time}",
+            view.Show($"{_roster.Selected.displayName} восстанавливается\n{time}",
                 potion ? $"ЗЕЛЬЕ ({_balance.Potions})" : $"ЛЕЧИТЬ: {Price}",
                 potion || _balance.Gems >= Price);
         }
@@ -81,9 +78,6 @@ namespace com.FortunePunch.MainMenu
             _openHeroes();
         }
 
-        private void Close()
-        {
-            if (_view != null) _view.SetOpen(false);
-        }
+        private void Close() => _window.Close();
     }
 }

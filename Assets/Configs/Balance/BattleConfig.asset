@@ -22,20 +22,24 @@ MonoBehaviour:
   critMultiplier: 1.5
   ownChipBonus: 1.2
   turnSeconds: 60
-  freeSpinCharges: 2
+  chargePerChip: 2
+  rerollSeconds: 3
   tables: {fileID: 11400000, guid: 9a998b2398a1a6049892196a0deaa666, type: 2}
   victory:
     gems: 50
     coins: 50
     playerExperience: 25
     heroExperience: 25
+    heroCards: 1
   defeat:
     gems: 20
     coins: 15
     playerExperience: 10
     heroExperience: 10
+    heroCards: 0
   draw:
     gems: 20
     coins: 15
     playerExperience: 10
     heroExperience: 10
+    heroCards: 0

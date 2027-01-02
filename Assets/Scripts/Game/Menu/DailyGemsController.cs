@@ -1,8 +1,7 @@
 using com.FortunePunch.Balance;
 using com.FortunePunch.Core;
+using com.FortunePunch.UI;
 using DG.Tweening;
-using TMPro;
-using UnityEngine;
 
 namespace com.FortunePunch.MainMenu
 {
@@ -10,12 +9,12 @@ namespace com.FortunePunch.MainMenu
     public sealed class DailyGemsController : IInitializable
     {
         private readonly PlayerBalance _balance;
-        private readonly GameObject _notice;
+        private readonly Window<NoticeView> _window;
 
-        public DailyGemsController(PlayerBalance balance, GameObject notice)
+        public DailyGemsController(PlayerBalance balance, NoticeView notice)
         {
             _balance = balance;
-            _notice = notice;
+            _window = new Window<NoticeView>(notice);
         }
 
         public void Initialize()
@@ -23,15 +22,9 @@ namespace com.FortunePunch.MainMenu
             var gems = _balance.ClaimDailyGems();
             if (gems <= 0) return;
 
-            _notice.SetActive(true);
-            _notice.transform.Find("Title").GetComponent<TMP_Text>().text = $"+{gems} КРИСТАЛЛОВ";
-            _notice.transform.localScale = Vector3.zero;
-            DOTween.Sequence()
-                .Append(_notice.transform.DOScale(1f, 0.3f).SetEase(Ease.OutBack))
-                .AppendInterval(1.6f)
-                .Append(_notice.transform.DOScale(0f, 0.2f))
-                .OnComplete(() => _notice.SetActive(false))
-                .SetLink(_notice);
+            var view = _window.Open();
+            view.SetText($"+{gems} КРИСТАЛЛОВ");
+            DOVirtual.DelayedCall(2.4f, _window.Close).SetLink(view.gameObject);
         }
     }
 }

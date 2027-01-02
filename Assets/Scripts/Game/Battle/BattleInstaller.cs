@@ -2,6 +2,7 @@ using com.FortunePunch.Balance;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Skills;
+using com.Modules.UIModule;
 using UnityEngine;
 
 namespace com.FortunePunch.Battle
@@ -22,9 +23,12 @@ namespace com.FortunePunch.Battle
 
         protected override void SetManagers()
         {
+            UIManager.Instance.DestroyAllItems();    // менеджер живёт между сценами
+            UIManager.Instance.Reinstall();
             var storage = Container.Register<ISaveStorage>(new JsonFileStorage());
             _balance = Container.Register(new PlayerBalance(balanceConfig, storage, Bus));
-            _roster = Container.Register(new HeroRoster(characters, _balance, storage, Bus));
+            _roster = Container.Register(new HeroRoster(characters, _balance, storage, Bus,
+                battleConfig.tables.heroRanks));
             _skills = Container.Register(new SkillInventory(skillCatalog, battleConfig.tables, _balance, storage));
         }
 

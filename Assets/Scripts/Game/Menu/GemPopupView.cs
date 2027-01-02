@@ -1,4 +1,5 @@
 using System;
+using com.FortunePunch.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,7 +7,7 @@ using UnityEngine.UI;
 namespace com.FortunePunch.MainMenu
 {
     // Окно «кристаллы»: реклама с наградой и обмен монет. Только отрисовка.
-    public sealed class GemPopupView : MonoBehaviour
+    public sealed class GemPopupView : GameWindow
     {
         [SerializeField] private TMP_Text status;
         [SerializeField] private Button watch;
@@ -17,8 +18,9 @@ namespace com.FortunePunch.MainMenu
         public event Action CloseClicked;
         public event Action<int> ExchangeClicked;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             watch.onClick.AddListener(() => WatchClicked?.Invoke());
             close.onClick.AddListener(() => CloseClicked?.Invoke());
             for (var i = 0; i < exchange.Length; i++)
@@ -28,10 +30,7 @@ namespace com.FortunePunch.MainMenu
             }
         }
 
-        public bool IsOpen => gameObject.activeSelf;
         public int ExchangeCount => exchange.Length;
-
-        public void SetOpen(bool open) => gameObject.SetActive(open);
 
         public void Show(string text, string watchText, bool canWatch)
         {

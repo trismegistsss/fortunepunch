@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using com.FortunePunch.UI;
 using com.FortunePunch.Balance;
 using com.FortunePunch.Battle;
 using com.FortunePunch.Characters;
@@ -26,7 +27,8 @@ namespace com.FortunePunch.Matchmaking
             { "БРОНЗОВАЯ ЛИГА", "СЕРЕБРЯНАЯ ЛИГА", "ЗОЛОТАЯ ЛИГА", "АЛМАЗНАЯ ЛИГА", "ЛЕГЕНДАРНАЯ ЛИГА" };
         private static readonly string[] Divisions = { "III", "II", "I" };
 
-        private readonly OpponentSearchView _view;
+        private readonly Window<OpponentSearchView> _window;
+        private OpponentSearchView _view => _window.View;
         private readonly HeroRoster _roster;
         private readonly CharacterDatabase _characters;
         private readonly PlayerBalance _balance;
@@ -44,7 +46,12 @@ namespace com.FortunePunch.Matchmaking
         public OpponentSearchController(OpponentSearchView view, HeroRoster roster, CharacterDatabase characters,
             PlayerBalance balance, BattleConfig battle)
         {
-            _view = view;
+            _window = new Window<OpponentSearchView>(view, window =>
+            {
+                window.CancelClicked += Cancel;
+                window.ReadyClicked += Fight;
+                window.ArenaStepClicked += ChangeArena;
+            });
             _roster = roster;
             _characters = characters;
             _balance = balance;
@@ -53,18 +60,9 @@ namespace com.FortunePunch.Matchmaking
 
         public void Initialize()
         {
-            _view.CancelClicked += Cancel;
-            _view.ReadyClicked += Fight;
-            _view.ArenaStepClicked += ChangeArena;
         }
 
-        public void Dispose()
-        {
-            _view.CancelClicked -= Cancel;
-            _view.ReadyClicked -= Fight;
-            _view.ArenaStepClicked -= ChangeArena;
-            _session++;
-        }
+        public void Dispose() => _session++;
 
         public void Open(Action enterBattle)
         {
@@ -76,7 +74,7 @@ namespace com.FortunePunch.Matchmaking
             var session = ++_session;
 
             _player = new FighterData { Name = "ВЫ", Portrait = _roster.Selected.icon, Trophies = _balance.Cups };
-            _view.Open(_player, _balance.Coins, _balance.Gems);
+            _window.Open().Present(_player, _balance.Coins, _balance.Gems);
             ShowLeague(_player.Trophies);
             ShowArena();
 
@@ -168,7 +166,7 @@ namespace com.FortunePunch.Matchmaking
         {
             _session++;
             _searching = false;
-            _view.Close();
+            _window.Close();
         }
     }
 }

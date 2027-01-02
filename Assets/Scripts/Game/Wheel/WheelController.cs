@@ -1,6 +1,7 @@
 using System;
 using com.FortunePunch.Core;
 using com.FortunePunch.Data;
+using com.FortunePunch.UI;
 using UnityEngine.UI;
 
 namespace com.FortunePunch.Wheel
@@ -11,13 +12,19 @@ namespace com.FortunePunch.Wheel
     {
         private static readonly string[] PerkNames = { "обычный", "редкий", "эпический", "легендарный" };
 
-        private readonly WheelView _view;
+        private readonly Window<WheelView> _window;
         private readonly Button _open;
         private readonly WheelService _wheel;
 
         public WheelController(WheelView view, Button open, WheelService wheel)
         {
-            _view = view;
+            _window = new Window<WheelView>(view, window =>
+            {
+                window.SpinClicked += Spin;
+                window.CloseClicked += Close;
+                window.SetSectors(_wheel.Sectors);
+                window.ShowResult("");
+            });
             _open = open;
             _wheel = wheel;
         }
@@ -25,49 +32,44 @@ namespace com.FortunePunch.Wheel
         public void Initialize()
         {
             _open.onClick.AddListener(Open);
-            _view.SpinClicked += Spin;
-            _view.CloseClicked += Close;
-            _view.SetSectors(_wheel.Sectors);
             _open.gameObject.SetActive(_wheel.HasFreeSpins);
         }
 
         public void Dispose()
         {
             if (_open != null) _open.onClick.RemoveListener(Open);
-            _view.SpinClicked -= Spin;
-            _view.CloseClicked -= Close;
         }
 
         public void Tick()
         {
-            if (_open == null || _view == null) return;
+            if (_open == null) return;
 
             if (_open.gameObject.activeSelf != _wheel.HasFreeSpins) _open.gameObject.SetActive(_wheel.HasFreeSpins);
-            if (_view.IsOpen) Refresh();
+            if (_window.IsOpen) Refresh();
         }
 
         private void Open()
         {
-            _view.ShowResult("");
-            _view.SetOpen(true);
+            _window.Open();
             Refresh();
         }
 
         private void Close()
         {
-            if (!_view.Spinning) _view.SetOpen(false);
+            if (!_window.View.Spinning) _window.Close();
         }
 
         private void Spin()
         {
-            if (_view.Spinning || !_wheel.TrySpin(out var sector)) return;
+            var view = _window.View;
+            if (view == null || view.Spinning || !_wheel.TrySpin(out var sector)) return;
 
             var prize = _wheel.Sectors[sector];
-            _view.ShowResult("");
-            _view.Spin(sector, () =>
+            view.ShowResult("");
+            view.Spin(sector, () =>
             {
                 _wheel.Claim();
-                _view.ShowResult("Выигрыш: " + Describe(prize));
+                view.ShowResult("Выигрыш: " + Describe(prize));
             });
         }
 
@@ -77,7 +79,7 @@ namespace com.FortunePunch.Wheel
             var status = _wheel.FreeAvailable ? "Бесплатное вращение!"
                 : _wheel.Tickets > 0 ? $"Билетов: {_wheel.Tickets}"
                 : $"Бесплатное через {(int)left.TotalHours}:{left.Minutes:00}:{left.Seconds:00}";
-            _view.Show(status, _wheel.HasFreeSpins ? "КРУТИТЬ" : $"КРУТИТЬ: {_wheel.Price}", _wheel.CanSpin);
+            _window.View.Show(status, _wheel.HasFreeSpins ? "КРУТИТЬ" : $"КРУТИТЬ: {_wheel.Price}", _wheel.CanSpin);
         }
 
         private static string Describe(WheelSector prize)

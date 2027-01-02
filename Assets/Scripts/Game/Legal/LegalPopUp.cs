@@ -39,7 +39,7 @@ namespace com.FortunePunch.Legal
             if (_managed) AdPrivacy.ShowOptionsIfRequired();
 
             if (_managed) UIManager.Instance.DestroyItem(this);
-            else Destroy(gameObject);
+            else UnityEngine.Object.Destroy(gameObject);   // просто Destroy здесь попал бы в UIViewer.Destroy(bool)
         }
     }
 }

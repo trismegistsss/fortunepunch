@@ -116,27 +116,10 @@ namespace com.FortunePunch.EditorTools
                     c.unlockPrice = row.price;
                     c.defaultStats = new CharacterStats
                         { hp = row.hp, attack = row.attack, armor = row.armor, critChance = row.crit };
-
-                    for (var level = 2; level <= 10; level++)
-                    {
-                        var step = level - 1;
-                        c.upgrades.Add(new CharacterUpgrade
-                        {
-                            level = level,
-                            needExperience = 50 * step,
-                            needCoins = 20 + 10 * (step - 1),
-                            stats = new CharacterStats
-                            {
-                                hp = row.hp + Mathf.RoundToInt(row.hp * 0.04f * step),
-                                attack = row.attack + Mathf.RoundToInt(row.attack * 0.04f * step),
-                                armor = row.armor + Mathf.RoundToInt(row.armor * 0.04f * step),
-                                critChance = row.crit + 0.2f * step
-                            }
-                        });
-                    }
                 }));
 
             Asset<CharacterDatabase>($"{Root}/Characters/CharacterDatabase.asset", db => db.characters.AddRange(result));
+            HeroLevelGenerator.Generate();
             return result;
         }
 
