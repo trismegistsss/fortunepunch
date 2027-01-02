@@ -1,0 +1,1212 @@
+[
+  {
+    "file": "gems/gem-icon.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      46,
+      74,
+      434,
+      378
+    ]
+  },
+  {
+    "file": "gems/gem-pack-2.png",
+    "exists": true,
+    "width": 768,
+    "height": 768,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      66,
+      99,
+      635,
+      581
+    ]
+  },
+  {
+    "file": "gems/gem-pack-4.png",
+    "exists": true,
+    "width": 768,
+    "height": 768,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      99,
+      31,
+      593,
+      700
+    ]
+  },
+  {
+    "file": "gems/gem-pack-1.png",
+    "exists": true,
+    "width": 768,
+    "height": 768,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      88,
+      50,
+      599,
+      648
+    ]
+  },
+  {
+    "file": "gems/gem-pack-3.png",
+    "exists": true,
+    "width": 768,
+    "height": 768,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      80,
+      72,
+      601,
+      645
+    ]
+  },
+  {
+    "file": "gems/gem-pack-6.png",
+    "exists": true,
+    "width": 768,
+    "height": 768,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      47,
+      57,
+      684,
+      664
+    ]
+  },
+  {
+    "file": "gems/gem-pack-5.png",
+    "exists": true,
+    "width": 768,
+    "height": 768,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      74,
+      38,
+      656,
+      678
+    ]
+  },
+  {
+    "file": "gems/gem-exchange.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      50,
+      49,
+      403,
+      418
+    ]
+  },
+  {
+    "file": "gems/gem-ad-reward.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      118,
+      27,
+      290,
+      460
+    ]
+  },
+  {
+    "file": "recovery/instant-heal.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      69,
+      35,
+      377,
+      448
+    ]
+  },
+  {
+    "file": "recovery/ring-fill.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      48,
+      32,
+      442,
+      435
+    ]
+  },
+  {
+    "file": "boosters/multiplier.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      38,
+      29,
+      429,
+      459
+    ]
+  },
+  {
+    "file": "recovery/tired-badge.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      42,
+      51,
+      441,
+      413
+    ]
+  },
+  {
+    "file": "boosters/teleport.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      39,
+      24,
+      452,
+      467
+    ]
+  },
+  {
+    "file": "boosters/precision-strike.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      45,
+      32,
+      421,
+      438
+    ]
+  },
+  {
+    "file": "recovery/ring-empty.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      33,
+      39,
+      437,
+      435
+    ]
+  },
+  {
+    "file": "boosters/power-crystal.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      37,
+      32,
+      447,
+      455
+    ]
+  },
+  {
+    "file": "boosters/chaos-sweep.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      40,
+      22,
+      428,
+      464
+    ]
+  },
+  {
+    "file": "boosters/shockwave.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      22,
+      29,
+      468,
+      462
+    ]
+  },
+  {
+    "file": "boosters/hummer-down.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      39,
+      21,
+      440,
+      467
+    ]
+  },
+  {
+    "file": "boosters/color-cascade.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      31,
+      32,
+      445,
+      449
+    ]
+  },
+  {
+    "file": "boosters/lightning-strike.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      22,
+      21,
+      452,
+      454
+    ]
+  },
+  {
+    "file": "boosters/gem-forge.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      38,
+      21,
+      443,
+      461
+    ]
+  },
+  {
+    "file": "recovery/potion-bundle.png",
+    "exists": true,
+    "width": 768,
+    "height": 768,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      72,
+      131,
+      650,
+      530
+    ]
+  },
+  {
+    "file": "boosters/twin-blast.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      43,
+      40,
+      425,
+      448
+    ]
+  },
+  {
+    "file": "boosters/power-spark.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      42,
+      37,
+      430,
+      432
+    ]
+  },
+  {
+    "file": "boosters/meter-fill.png",
+    "exists": true,
+    "width": 1024,
+    "height": 256,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      67,
+      70,
+      915,
+      121
+    ]
+  },
+  {
+    "file": "boosters/activate-button-on.png",
+    "exists": true,
+    "width": 1024,
+    "height": 256,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      69,
+      38,
+      887,
+      181
+    ]
+  },
+  {
+    "file": "boosters/activate-button-off.png",
+    "exists": true,
+    "width": 1024,
+    "height": 256,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      42,
+      33,
+      940,
+      192
+    ]
+  },
+  {
+    "file": "boosters/meter-empty.png",
+    "exists": true,
+    "width": 1024,
+    "height": 256,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      48,
+      37,
+      933,
+      146
+    ]
+  },
+  {
+    "file": "perks/shuffle.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      36,
+      33,
+      446,
+      452
+    ]
+  },
+  {
+    "file": "perks/strength-boost.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      45,
+      45,
+      446,
+      437
+    ]
+  },
+  {
+    "file": "perks/hammer.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      47,
+      45,
+      442,
+      424
+    ]
+  },
+  {
+    "file": "perks/lucky-strike.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      37,
+      21,
+      453,
+      456
+    ]
+  },
+  {
+    "file": "perks/double-damage.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      44,
+      45,
+      427,
+      428
+    ]
+  },
+  {
+    "file": "perks/power-surge.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      46,
+      39,
+      430,
+      432
+    ]
+  },
+  {
+    "file": "perks/shield.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      41,
+      38,
+      440,
+      442
+    ]
+  },
+  {
+    "file": "perks/color-merge.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      50,
+      48,
+      419,
+      425
+    ]
+  },
+  {
+    "file": "perks/hold-reel.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      43,
+      43,
+      431,
+      436
+    ]
+  },
+  {
+    "file": "perks/card-epic.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      82,
+      32,
+      351,
+      452
+    ]
+  },
+  {
+    "file": "perks/instant-recharge.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      43,
+      46,
+      426,
+      426
+    ]
+  },
+  {
+    "file": "perks/card-common.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      83,
+      26,
+      354,
+      455
+    ]
+  },
+  {
+    "file": "perks/card-rare.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      90,
+      29,
+      332,
+      456
+    ]
+  },
+  {
+    "file": "perks/slot-locked.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      35,
+      44,
+      452,
+      436
+    ]
+  },
+  {
+    "file": "reels/reel-hold-overlay.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      143,
+      22,
+      238,
+      468
+    ]
+  },
+  {
+    "file": "perks/card-legendary.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      96,
+      23,
+      334,
+      465
+    ]
+  },
+  {
+    "file": "perks/slot-empty.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      48,
+      47,
+      422,
+      416
+    ]
+  },
+  {
+    "file": "reels/reel-target-highlight.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      55,
+      57,
+      410,
+      391
+    ]
+  },
+  {
+    "file": "stats/trophy-delta-up.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      45,
+      74,
+      441,
+      391
+    ]
+  },
+  {
+    "file": "stats/trophy-delta-down.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      23,
+      40,
+      454,
+      422
+    ]
+  },
+  {
+    "file": "reels/reroll-arrow.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      41,
+      48,
+      422,
+      423
+    ]
+  },
+  {
+    "file": "stats/armor.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      30,
+      47,
+      461,
+      431
+    ]
+  },
+  {
+    "file": "stats/crit.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      63,
+      25,
+      398,
+      453
+    ]
+  },
+  {
+    "file": "reels/reel-wild-glow.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      38,
+      31,
+      443,
+      444
+    ]
+  },
+  {
+    "file": "stats/attack.png",
+    "exists": true,
+    "width": 512,
+    "height": 512,
+    "size_ok": true,
+    "corners_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparent_corners": true,
+    "nonempty": true,
+    "edge_pixels": 0,
+    "bounds": [
+      62,
+      35,
+      406,
+      449
+    ]
+  }
+]
