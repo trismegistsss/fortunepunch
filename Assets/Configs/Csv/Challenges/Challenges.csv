@@ -1,0 +1,26 @@
+type,challeng_type,difficulty_type,need_count,need_min_level,need_max_level,probability,description,reward_id,reward_value
+winMatches,Performance,day,3,1,100,100,Win matches,coinSmalPack,30
+matchBlueTiles,Action,day,15,1,100,100,Match blue star tiles,coinSmalPack,35
+dealDamage,Performance,day,300,1,100,100,Deal damage to opponents,coinSmalPack,40
+spinTheWheel,Action,day,2,1,100,100,Create arrow special tiles,coinSmalPack,15
+spinTheWheel,Action,day,1,1,100,100,Spin Wheel of Fortune,coinSmalPack,10
+useHeroBooster,Action,day,3,1,100,100,Activate hero boosters,coinSmalPack,25
+earnTrophies,Performance,day,30,1,100,100,Earn trophies,coinSmalPack,25
+matchTiles,Action,day,100,1,100,100,Match any tiles,coinSmalPack,30
+createBombs,Action,day,1,1,100,100,Create bomb special tiles,coinSmalPack,15
+usePerks,Action,day,5,1,100,100,Use perks in matches,coinSmalPack,25
+playMatches,Performance,day,5,1,100,100,Play matches,coinMediumPack,25
+winMatches,Performance,week,20,1,100,100,Win matches,gemSmalPack,20
+earnCoins,Collection,week,1000,1,100,100,Earn coins,coinMediumPack,100
+matchColorTiles,Action,week,500,1,100,100,Match tiles of any color,coinMediumPack,130
+createSpecials,Action,week,25,1,100,100,Create any special tiles,coinMediumPack,90
+dealDamage,Performance,week,2000,1,100,100,Deal damage to opponents,coinMediumPack,220
+criticalHits,Performance,week,15,1,100,100,Land critical hits,coinMediumPack,90
+perfectMatches,Action,week,10,1,100,100,Make 5+ tile matches,coinMediumPack,100
+useGoldHero,Collection,week,5,1,100,100,Use Gold rarity heroes,gemSmalPack,110
+winStreak,Performance,week,5,1,100,100,Win consecutive matches,coinMediumPack,10
+chainReactions,Action,week,30,1,100,100,Create cascade combos,coinMediumPack,200
+createLightning,Action,week,3,1,100,100,Create lightning special tiles,coinMediumPack,70
+useDifferentHeroes,Collection,week,4,1,100,100,Use different heroes,gemSmalPack,120
+-,-,day_reward,0,1,100,100,-,gemSmalPack,20
+-,-,weekly_reward,0,1,100,100,-,gemSmalPack,25

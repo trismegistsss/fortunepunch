@@ -1,0 +1,5 @@
+id,parameters_data,name,rarity,icon,image,animation,booster_base,booster_base_status,booster_base_select,booster_mid,booster_mid_status,booster_mid_select,booster_high,booster_high_status,booster_high_select,character_color,stars,level,ready,status,selected,description
+chr_bronze_001,IronGuardBronze,Knight,bronze,knight_icon,knight,knight,booster_hummer_down,open,on,booster_precision_strike,close,off,booster_shockwave,close,off,green,1,1,yes,close,off,Bronze Knight
+chr_bronze_002,PaladinBronze,Paladin,bronze,paladin_icon,paladin,paladin,booster_teleport,open,on,booster_multipler,close,off,booster_twin_blast,close,off,purple,1,1,yes,close,off,Silver Paladin
+chr_gold_001,WizardGold,Wizard,gold,wizard_icon,wizard,wizard,booster_chaos_sweep,open,on,booster_lighting_strike,close,off,booster_color_cascade,close,off,yellow,1,1,yes,close,off,Gold Wizard
+chr_silver_001,BarbarianSilver,Barbarian,silver,barbarian_icon,barbarian,barbarian,booster_power_spark,open,on,booster_gem_forge,close,off,booster_power_crystal,close,off,purple,1,1,yes,close,off,Silver Barbarian

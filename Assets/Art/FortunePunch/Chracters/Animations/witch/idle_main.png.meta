@@ -551,6 +551,12 @@ TextureImporter:
     nameFileIdTable:
       idle_main_0: 8793639957104055765
       idle_main_1: 6084859605308855041
+      idle_main_10: -7581320191843935427
+      idle_main_11: 1736632252638991155
+      idle_main_12: -386949933223365156
+      idle_main_13: -3899503759338545580
+      idle_main_14: 6055591391895739196
+      idle_main_15: 7583474196753754755
       idle_main_2: 8603369663158992956
       idle_main_3: -5906421172241655209
       idle_main_4: 5704420531145803721
@@ -559,12 +565,6 @@ TextureImporter:
       idle_main_7: 833825803821033404
       idle_main_8: -48150255871503090
       idle_main_9: 8937323943183551539
-      idle_main_10: -7581320191843935427
-      idle_main_11: 1736632252638991155
-      idle_main_12: -386949933223365156
-      idle_main_13: -3899503759338545580
-      idle_main_14: 6055591391895739196
-      idle_main_15: 7583474196753754755
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

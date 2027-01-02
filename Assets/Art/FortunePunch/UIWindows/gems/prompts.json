@@ -1,0 +1,110 @@
+{
+  "provider": "built-in image_gen",
+  "transparent_background": true,
+  "reference_images": [
+    "../daily/owl.png",
+    "../shop/royal-coin-chest.png"
+  ],
+  "export": "Trim transparent bounds, resize to required canvas with 4 percent padding; normalize circular/square/paired-strip bounds.",
+  "items": [
+    {
+      "name": "gem-ad-reward",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: One large purple crystal with a small parchment video screen badge bearing only one triangular play pictogram. No other marks. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-exchange",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: One honey gold coin embossed with a star beside one purple crystal, surrounded by two thick circular gold exchange arrows. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-icon",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. Create ONE standalone game currency icon for FortunePunch: a single chunky purple faceted gemstone, large simple diamond silhouette, readable at 48 px. Style references: attached owl and royal coin chest define the thick dark-brown ink contours, diagonal hand hatching, matte paper grain and saturated flat hand-painted storybook comic style. Match their illustration style; do not depict the owl or chest. Violet and lavender crystal faces, pale parchment painted highlights upper left, deep purple hatched shadow lower right. No glossy 3D, no neon, no photorealism. Center the complete gemstone in a square canvas with 4 percent clear padding on all sides. Genuine transparent alpha background, no ground shadow, no plate or circular frame. No text, letters, digits, logos or watermark. Intended final asset gems/gem-icon.png, 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-pack-1",
+      "size": [
+        768,
+        768
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: A small handful of three loose chunky faceted purple crystals. No container. One asset only. Intended final canvas 768x768.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-pack-2",
+      "size": [
+        768,
+        768
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: A small heaped pile of eight chunky faceted purple crystals. No container. One asset only. Intended final canvas 768x768.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-pack-3",
+      "size": [
+        768,
+        768
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: An open dark plum cloth drawstring pouch overflowing with chunky purple crystals, several crystals beside it. Three-quarter view showing front and right side. One asset only. Intended final canvas 768x768.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-pack-4",
+      "size": [
+        768,
+        768
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: A small open dark wooden jewelry box with honey gold hinges overflowing with purple crystals. Three-quarter view showing front and right side. One asset only. Intended final canvas 768x768.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-pack-5",
+      "size": [
+        768,
+        768
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: An open purple wooden treasure chest with honey gold braces overflowing with purple crystals. Three-quarter view showing front and right side. One asset only. Intended final canvas 768x768.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-pack-6",
+      "size": [
+        768,
+        768
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: A large mountain of chunky purple faceted crystals, broad pyramid silhouette, no container. One asset only. Intended final canvas 768x768.",
+      "refs": null,
+      "previous_prompt": null
+    }
+  ]
+}

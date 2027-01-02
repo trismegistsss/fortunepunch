@@ -1,0 +1,68 @@
+{
+  "provider": "built-in image_gen",
+  "transparent_background": true,
+  "reference_images": [
+    "../daily/owl.png",
+    "../shop/royal-coin-chest.png"
+  ],
+  "export": "Trim transparent bounds, resize to required canvas with 4 percent padding; normalize circular/square/paired-strip bounds.",
+  "items": [
+    {
+      "name": "instant-heal",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: A corked round green healing potion in cream glass, a gold spark and small purple crystal beside it. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "potion-bundle",
+      "size": [
+        768,
+        768
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: Three matching small round green healing potions in cream glass with corks and gold collars. One asset only. Intended final canvas 768x768.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "ring-empty",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: Front-facing circular hollow recovery gauge, uniform thick honey gold outer rim, inner dark desaturated purple ring, completely transparent round center. No clasps, ticks, ornaments, symbols. Exact concentric circles. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "ring-fill",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Edit target: the attached empty recovery gauge. Change ONLY the purple inner ring band into vibrant LIME GREEN for filled recovery state. Preserve EXACT pixel geometry: outside circular silhouette, central transparent hole, both ring widths, gold rim, outline positions, hatching positions, highlights, shading, overall size and placement. Do NOT redraw, change perspective or add ornaments. Keep matte hand-painted inked storybook style. No text, numbers, letters, symbols, backdrop or shadow. Genuine transparent alpha outside and in central hole.",
+      "refs": [
+        "../recovery/ring-empty.png"
+      ],
+      "previous_prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: Front-facing circular hollow recovery gauge, uniform thick honey gold outer rim, inner vibrant lime ring, completely transparent round center. No clasps, ticks, ornaments, symbols. Exact concentric circles. Same proportions as empty gauge. One asset only. Intended final canvas 512x512."
+    },
+    {
+      "name": "tired-badge",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: Sleeping purple nightcap resting on a cream pillow, closed-eyelid moon emblem, no Z letters. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    }
+  ]
+}

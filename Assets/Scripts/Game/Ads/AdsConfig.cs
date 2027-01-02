@@ -25,7 +25,7 @@ namespace com.FortunePunch.Ads
         public const string GameOver = "game_over";
         public const string Continue = "continue";
         public const string NewGame = "new_game";
-        public const string Energy = "energy";   // реклама с наградой за энергию
+        public const string Gems = "gems";       // реклама с наградой за кристаллы
         public const string Exit = "exit";       // выход в меню, рематч, выход из поиска соперника
     }
 

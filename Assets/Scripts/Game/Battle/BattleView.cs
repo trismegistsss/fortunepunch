@@ -23,6 +23,14 @@ namespace com.FortunePunch.Battle
         [SerializeField] private RectTransform timeFill;
         [SerializeField] private TMP_Text time;
 
+        [Header("Вращения хода")]
+        [SerializeField] private Image[] playerSteps;       // от первого к третьему
+        [SerializeField] private Image[] enemySteps;
+        [SerializeField] private Sprite playerStepOn;
+        [SerializeField] private Sprite playerStepOff;
+        [SerializeField] private Sprite enemyStepOn;
+        [SerializeField] private Sprite enemyStepOff;
+
         [Header("Ставка и барабан")]
         [SerializeField] private TMP_Text bet;
         [SerializeField] private Button betUp;
@@ -96,6 +104,18 @@ namespace com.FortunePunch.Battle
                 roundIcons[i].sprite = i < current ? roundPast : i == current ? roundCurrent : roundFuture;
                 var label = roundIcons[i].GetComponentInChildren<TMP_Text>(true);
                 if (label != null) label.text = (i == current ? round : i + 1).ToString();
+            }
+        }
+
+        public void ShowSteps(bool onPlayer, int left, int total)
+        {
+            var steps = onPlayer ? playerSteps : enemySteps;
+            for (var i = 0; i < steps.Length; i++)
+            {
+                steps[i].gameObject.SetActive(i < total);
+                steps[i].sprite = i < left
+                    ? onPlayer ? playerStepOn : enemyStepOn
+                    : onPlayer ? playerStepOff : enemyStepOff;
             }
         }
 

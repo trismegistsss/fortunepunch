@@ -1,0 +1,17 @@
+offer_id,item_id,value
+welcomPack,gemSmalPack,200
+welcomPack,heroGold,1
+newPlayerBundle,gemSmalPack,500
+newPlayerBundle,potionRecovery,3
+newPlayerBundle,energyRefill,2
+bronzeLeagueBundle,chestHero,2
+bronzeLeagueBundle,gemSmalPack,500
+silverLeagueBundle,chestGladiator,1
+silverLeagueBundle,gemMediumPack,800
+silverLeagueBundle,potionRecovery,3
+goldLeagueBundle,chestChampion,1
+goldLeagueBundle,gemLargePack,1500
+goldLeagueBundle,potionRecovery,5
+platinumLeagueBundle,chestChampion,2
+platinumLeagueBundle,coinXLPack,3000
+platinumLeagueBundle,potionRecovery,10

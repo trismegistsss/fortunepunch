@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace com.FortunePunch.Matchmaking
@@ -25,7 +26,7 @@ namespace com.FortunePunch.Matchmaking
         [SerializeField] private CanvasGroup content;
         [SerializeField] private Button backButton;
         [SerializeField] private TMP_Text coins;
-        [SerializeField] private TMP_Text energy;
+        [SerializeField, FormerlySerializedAs("energy")] private TMP_Text gems;
         [SerializeField] private RectTransform titleBanner;
         [SerializeField] private RectTransform matchup;
 
@@ -62,6 +63,12 @@ namespace com.FortunePunch.Matchmaking
         [SerializeField] private Button readyButton;
         [SerializeField] private TMP_Text hint;
 
+        [Header("Арена боя")]
+        [SerializeField] private Image arenaPreview;
+        [SerializeField] private TMP_Text arenaName;
+        [SerializeField] private Button arenaPrevious;
+        [SerializeField] private Button arenaNext;
+
         [Header("Эффекты")]
         [SerializeField] private Sprite circle;
         [SerializeField] private float readyLift = 75f;            // «В бой» встаёт чуть выше «Отмены»
@@ -78,15 +85,16 @@ namespace com.FortunePunch.Matchmaking
 
         public event Action CancelClicked;
         public event Action ReadyClicked;
+        public event Action<int> ArenaStepClicked;      // -1 назад, +1 вперёд
 
-        public void Open(FighterData player, int coinCount, int energyCount, int maxEnergy)
+        public void Open(FighterData player, int coinCount, int gemCount)
         {
             gameObject.SetActive(true);
             Prepare();
             ResetState();
 
             coins.text = coinCount.ToString("#,0").Replace(',', ' ');
-            energy.text = $"{energyCount}/{maxEnergy}";
+            gems.text = gemCount.ToString("#,0").Replace(',', ' ');
             ShowPlayer(player);
 
             opponentName.text = "СОПЕРНИК";
@@ -97,6 +105,18 @@ namespace com.FortunePunch.Matchmaking
 
             PlayIntro();
             PlaySearch();
+        }
+
+        // canChange: открытых арен больше одной
+        public void ShowArena(Sprite sprite, string label, bool canChange)
+        {
+            arenaPreview.sprite = sprite;
+            var fitter = arenaPreview.GetComponent<AspectRatioFitter>();
+            if (sprite != null && fitter != null) fitter.aspectRatio = sprite.rect.width / sprite.rect.height;
+            arenaName.text = label;
+            arenaPrevious.gameObject.SetActive(canChange);
+            arenaNext.gameObject.SetActive(canChange);
+            arenaPrevious.interactable = arenaNext.interactable = true;
         }
 
         // имя и кубки игрока приходят из таблицы не сразу
@@ -165,6 +185,7 @@ namespace com.FortunePunch.Matchmaking
         public void PlayVersus(Action done)
         {
             backButton.interactable = cancelButton.interactable = readyButton.interactable = false;
+            arenaPrevious.interactable = arenaNext.interactable = false;
             StartCoroutine(Versus(done));
         }
 
@@ -292,6 +313,8 @@ namespace com.FortunePunch.Matchmaking
             backButton.onClick.AddListener(() => CancelClicked?.Invoke());
             cancelButton.onClick.AddListener(() => CancelClicked?.Invoke());
             readyButton.onClick.AddListener(() => ReadyClicked?.Invoke());
+            arenaPrevious.onClick.AddListener(() => ArenaStepClicked?.Invoke(-1));
+            arenaNext.onClick.AddListener(() => ArenaStepClicked?.Invoke(1));
         }
 
         // окно открывают повторно: всё возвращается на места

@@ -1,0 +1,189 @@
+{
+  "provider": "built-in image_gen",
+  "transparent_background": true,
+  "reference_images": [
+    "../daily/owl.png",
+    "../shop/royal-coin-chest.png"
+  ],
+  "export": "Trim transparent bounds, resize to required canvas with 4 percent padding; normalize circular/square/paired-strip bounds.",
+  "items": [
+    {
+      "name": "card-common",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE empty upright portrait perk card FRAME, proportion 3:4 within square canvas, thick clipped-corner border, simple curved corner ornaments, muted parchment and gray bronze rarity colors. Completely TRANSPARENT central window for game content. No illustration or symbols in center. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "card-epic",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE empty upright portrait perk card FRAME, proportion 3:4 within square canvas, thick clipped-corner border, simple curved corner ornaments, purple and honey gold rarity colors. Completely TRANSPARENT central window for game content. No illustration or symbols in center. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "card-legendary",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE empty upright portrait perk card FRAME, proportion 3:4 within square canvas, thick clipped-corner border, simple curved corner ornaments, amber gold with subtle red gems rarity colors. Completely TRANSPARENT central window for game content. No illustration or symbols in center. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "card-rare",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Edit target: this single blue and silver empty perk card frame. Remove the extraneous pale gray smoky haze and halo ABOVE AND OUTSIDE the frame completely. Keep only the clean inked blue/silver solid frame and transparent outside and center. No glow, no shadow of any kind, no semitransparent aura. Preserve the actual frame shape, silver curled corners, blue hatched border, transparent central opening and matte comic texture. Complete uncropped frame, centered with at least four percent clear padding. No letters, numbers, symbols or backdrop.",
+      "refs": [
+        "C:/Users/bould/.codex/generated_images/01a2d643-347f-7942-acc9-ab74431b9aaa/exec-bf7eabd7-0729-48f4-b260-1eb071dc1508.png"
+      ],
+      "previous_prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE empty upright portrait perk card FRAME, proportion 3:4 within square canvas, thick clipped-corner border, simple curved corner ornaments, blue and silver rarity colors. Completely TRANSPARENT central window for game content. No illustration or symbols in center. One asset only. Intended final canvas 512x512."
+    },
+    {
+      "name": "color-merge",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: three purple lime and amber droplets converging at one gold center. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "double-damage",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: two crossed silver swords over a red impact spark. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "hammer",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: a chunky gold-headed hammer with wooden handle. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "hold-reel",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: a wooden slot reel secured by a gold clamp. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "instant-recharge",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: a green potion encircled by a single gold circular arrow. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "lucky-strike",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: a lime four-leaf clover behind a silver dagger. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "power-surge",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: a lime lightning bolt inside a gold energy flare. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "shield",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: a silver shield with a honey-gold rim. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "shuffle",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: two broad crossing curved gold arrows. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "slot-empty",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE empty clipped-corner square selection slot, thick dark wood and muted gold border, deep purple inset face, entirely blank. Front-facing. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "slot-locked",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE clipped-corner square selection slot, thick dark wood and muted gold border, deep purple inset face, large gold padlock centered. Front-facing. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "strength-boost",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE square perk icon with clipped corners, uniform honey-gold border, dark purple face; central large simple pictogram: a muscular clenched fist with a small gold upward arrow. Front-facing, all art stays within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    }
+  ]
+}

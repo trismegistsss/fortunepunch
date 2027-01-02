@@ -1,0 +1,55 @@
+{
+  "provider": "built-in image_gen",
+  "transparent_background": true,
+  "reference_images": [
+    "../daily/owl.png",
+    "../shop/royal-coin-chest.png"
+  ],
+  "export": "Trim transparent bounds, resize to required canvas with 4 percent padding; normalize circular/square/paired-strip bounds.",
+  "items": [
+    {
+      "name": "reel-hold-overlay",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: A tall narrow front-facing gold clamp-frame overlay for one slot-machine reel, transparent rectangular center, gold horizontal bands top and bottom, a small padlock on top band. Outline only, no reel symbols. All within square. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "reel-target-highlight",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: A front-facing square targeting overlay: four separated honey gold inward-facing bracket corners with lime tips around a fully transparent center. No background or central symbol. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "reel-wild-glow",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: A bold hand-drawn purple and lime magical aura outline around a transparent square center, four gold corner sparks, flat inked comic burst, no gradients into background, no letters. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "reroll-arrow",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: One broad honey-gold clockwise circular arrow, purple inner bevel, completely transparent center, no circular background. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    }
+  ]
+}

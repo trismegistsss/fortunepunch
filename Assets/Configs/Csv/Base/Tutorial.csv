@@ -1,0 +1,30 @@
+step,group,show_mode,skip,next,next_action,background_type,intensive_back,dialog,complete
+1,start,finger,no,no,close,singlequadmask,"0,5",Touch to Start,no
+1,initbattle,dialog,no,yes,,def,"0,3",Welcome to Match Arena! I'm Matchy!,no
+2,initbattle,dialog,no,auto,,def,"0,3",What should I call you?,no
+3,initbattle,entername,no,no,outentername,def,"0,3",,no
+4,initbattle,dialog,no,yes,outdialog,def,"0,3",Knock out your opponent! Reduce their HP to zero!,no
+5,initbattle,finger,no,no,close,singlequadmask,"0,5",,no
+1,match3,dialog,yes,yes,outdialog,m3def,"0,3",Match 3+ tiles for attack!,no
+2,match3,movefinger,yes,no,close,m3def,"0,3",,no
+1,match4,dialog,yes,yes,,m3def,"0,3",Matching 4+ tiles creates a special tile and gives you an extra move,no
+2,match4,dialog,yes,yes,outdialog,m3def,"0,3",Try this one,no
+3,match4,movefinger,yes,no,close,m3def,"0,3",,no
+1,special,dialog,yes,yes,outdialog,m3def,"0,3",Match the special tile to activate it!,no
+2,special,movefinger,yes,no,close,m3def,"0,3",,no
+1,enemy,dialog,yes,yes,close,m3def,"0,3",Now it's the opponent's turn!,no
+1,player,dialog,yes,yes,outdialog,m3def,"0,3",There is opportunity for a better match. Try using Hammer Perk,no
+2,player,finger,yes,no,close,none,"0,1",,no
+1,bluegems,dialog,yes,yes,close,m3def,"0,3",Blue tiles charge your booster!,no
+1,booster,dialog,yes,yes,outdialog,m3def,"0,3","Booster is ready, activate it!",no
+2,booster,finger,yes,no,close,none,"0,1",,no
+1,shuffle,dialog,yes,yes,outdialog,m3def,"0,3",Looks like there are no good matches available. Try the Shuffle Perk,no
+2,shuffle,finger,yes,no,close,none,"0,1",,no
+1,win,dialog,yes,yes,,m3def,"0,3",VICTORY,no
+2,win,dialog,yes,yes,close,m3def,"0,3",Achievement: First Win!,no
+1,lobby,dialog,yes,yes,outdialog,def,"0,3","Play matches, collect heroes, join events!",no
+2,lobby,finger,yes,no,outfinger,atlasmask,"0,5",,no
+3,lobby,dialog,yes,yes,outdialog,def,"0,3",Visit the shop to unlock more perks!,no
+4,lobby,finger,yes,no,outfinger,atlasmask,"0,5",,no
+5,lobby,dialog,yes,yes,,def,"0,3",Your journey begins!,no
+6,lobby,dialog,yes,yes,close,def,"0,3",Tutorial complete! Daily quests unlocked!,no

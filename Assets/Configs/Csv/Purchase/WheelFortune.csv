@@ -1,0 +1,13 @@
+item_id,value,probability
+coinSmalPack,250,25
+coinMediumPack,500,18
+coinLargePack,1000,8
+powerCommon,1,15
+powerRare,1,8
+powerEpic,1,3
+powerLegendary,1,1
+gemSmalPack,10,10
+gemSmalPack,25,5
+gemMediumPack,50,2
+energyRefill,10,3
+potionRecovery,1,2

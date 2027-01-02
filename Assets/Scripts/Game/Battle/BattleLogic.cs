@@ -1,5 +1,6 @@
 using System;
 using com.FortunePunch.Characters;
+using com.FortunePunch.Data;
 using com.FortunePunch.Slot;
 using UnityEngine;
 
@@ -14,7 +15,7 @@ namespace com.FortunePunch.Battle
         public int Hp;
         public int Shield;
         public int Charges;      // прогресс до фриспина
-        public int Coins;        // у игрока - его счёт, у бота - запас на бой
+        public int Gems;         // у игрока - его счёт, у бота - запас на бой
     }
 
     public struct SpinOutcome
@@ -40,7 +41,7 @@ namespace com.FortunePunch.Battle
         private const string BattleSet = "battle_set";
 
         public static SpinOutcome Resolve(BattleConfig config, Fighter attacker, Fighter defender, SlotResult result,
-            SlotSymbolConfig[] line, int bet, Func<float> random01)
+            SlotSymbolConfig[] line, int bet, float coefficient, Func<float> random01)
         {
             var outcome = new SpinOutcome();
             var chip = attacker.Hero.chip;
@@ -48,7 +49,7 @@ namespace com.FortunePunch.Battle
             if (!result.IsWin) return outcome;
 
             outcome.Payout = bet * result.Multiplier;
-            var power = attacker.Stats.attack * result.Multiplier * (0.5f + bet / 200f) * config.damageCoefficient;
+            var power = attacker.Stats.attack * result.Multiplier * (0.5f + bet / 100f) * coefficient;
             var symbol = result.Symbol != null ? result.Symbol.id : null;
 
             if (result.WinType == SlotWinType.Mix && result.MixId == BattleSet)
@@ -72,6 +73,35 @@ namespace com.FortunePunch.Battle
             }
 
             return outcome;
+        }
+
+        // номер лиги по порядку в трофейной дороге (Malstones.csv)
+        public static int League(GameTables tables, int trophies)
+        {
+            var league = -1;
+            var reached = 0;
+            string name = null;
+            foreach (var step in tables.trophyRoad)
+            {
+                if (step.league != name)
+                {
+                    name = step.league;
+                    league++;
+                }
+
+                if (trophies >= step.trophies) reached = league;
+            }
+
+            return reached;
+        }
+
+        // result: > 0 победа, < 0 поражение, 0 ничья (трофеи не меняются)
+        public static int TrophyDelta(GameTables tables, int result, int playerTrophies, int enemyTrophies)
+        {
+            if (result == 0) return 0;
+            var difference = Mathf.Clamp(League(tables, enemyTrophies) - League(tables, playerTrophies), -2, 2);
+            var key = result > 0 ? "win" : "lose";
+            return tables.trophies.Find(r => r.result == key && r.enemyLeague == difference).trophy;
         }
 
         // каждый символ цвета героя на линии - деление, даже без выигрыша

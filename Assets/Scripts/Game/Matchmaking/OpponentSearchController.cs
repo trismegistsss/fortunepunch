@@ -13,13 +13,14 @@ using Random = UnityEngine.Random;
 namespace com.FortunePunch.Matchmaking
 {
     // Процесс поиска соперника (имитация, по образцу MatchmakingScreen из Sixseventris). Соперник берётся из таблицы
-    // рейтинга, героя получает случайного. Энергия списывается только при входе в бой - отмена бесплатна.
+    // рейтинга, героя получает случайного. За сам поиск ничего не списывается.
     public sealed class OpponentSearchController : IInitializable, ITickable, IDisposable
     {
         private const float MinSearch = 2f;        // из них около секунды окно только собирается
         private const float MaxSearch = 4f;
         private const int TrophiesPerDivision = 200;
         private const int ClosestOpponents = 3;
+        private const int TrophyRange = 150;
 
         private static readonly string[] Leagues =
             { "БРОНЗОВАЯ ЛИГА", "СЕРЕБРЯНАЯ ЛИГА", "ЗОЛОТАЯ ЛИГА", "АЛМАЗНАЯ ЛИГА", "ЛЕГЕНДАРНАЯ ЛИГА" };
@@ -29,7 +30,7 @@ namespace com.FortunePunch.Matchmaking
         private readonly HeroRoster _roster;
         private readonly CharacterDatabase _characters;
         private readonly PlayerBalance _balance;
-        private readonly int _cost;
+        private readonly BattleConfig _battle;
 
         private Action _enterBattle;
         private List<LeaderboardEntry> _entries;
@@ -41,25 +42,27 @@ namespace com.FortunePunch.Matchmaking
         private int _session;        // ответы таблицы от закрытого окна не должны попадать в новое
 
         public OpponentSearchController(OpponentSearchView view, HeroRoster roster, CharacterDatabase characters,
-            PlayerBalance balance, int cost)
+            PlayerBalance balance, BattleConfig battle)
         {
             _view = view;
             _roster = roster;
             _characters = characters;
             _balance = balance;
-            _cost = cost;
+            _battle = battle;
         }
 
         public void Initialize()
         {
             _view.CancelClicked += Cancel;
             _view.ReadyClicked += Fight;
+            _view.ArenaStepClicked += ChangeArena;
         }
 
         public void Dispose()
         {
             _view.CancelClicked -= Cancel;
             _view.ReadyClicked -= Fight;
+            _view.ArenaStepClicked -= ChangeArena;
             _session++;
         }
 
@@ -73,8 +76,9 @@ namespace com.FortunePunch.Matchmaking
             var session = ++_session;
 
             _player = new FighterData { Name = "ВЫ", Portrait = _roster.Selected.icon, Trophies = _balance.Cups };
-            _view.Open(_player, _balance.Coins, _balance.Energy, _balance.MaxEnergy);
+            _view.Open(_player, _balance.Coins, _balance.Gems);
             ShowLeague(_player.Trophies);
+            ShowArena();
 
             Leaderboard.LoadProfiles(list =>
             {
@@ -105,7 +109,7 @@ namespace com.FortunePunch.Matchmaking
             var opponent = new FighterData { Portrait = hero.icon, Hero = hero };
 
             // «игрока вашего уровня»: один из ближайших по кубкам
-            var close = _entries?.Where(e => !e.isPlayer)
+            var close = _entries?.Where(e => !e.isPlayer && Mathf.Abs(e.score - _player.Trophies) <= TrophyRange)
                 .OrderBy(e => Mathf.Abs(e.score - _player.Trophies)).Take(ClosestOpponents).ToList();
             if (close != null && close.Count > 0)
             {
@@ -118,7 +122,7 @@ namespace com.FortunePunch.Matchmaking
             if (string.IsNullOrEmpty(opponent.Name))
             {
                 opponent.Name = Leaderboard.RandomFakeName();
-                opponent.Trophies = Mathf.Max(0, _player.Trophies + Random.Range(-50, 51));
+                opponent.Trophies = Mathf.Max(0, _player.Trophies + Random.Range(-TrophyRange, TrophyRange + 1));
             }
 
             return opponent;
@@ -131,13 +135,25 @@ namespace com.FortunePunch.Matchmaking
             _view.ShowLeague(league, Leagues[league], Divisions[step % Divisions.Length]);
         }
 
+        private void ChangeArena(int step)
+        {
+            _roster.ChangeArena(step);
+            ShowArena();
+        }
+
+        private void ShowArena()
+        {
+            var arena = _roster.Arena;
+            _view.ShowArena(arena.battleBackground, "АРЕНА: " + arena.displayName.ToUpper(), _roster.ArenaCount > 1);
+        }
+
         private void Fight()
         {
             var session = _session;
             _view.PlayVersus(() =>
             {
                 if (session != _session) return;
-                if (!_balance.TrySpendEnergy(_cost))
+                if (_balance.Gems < _battle.EntryGems(_balance.Level))
                 {
                     Cancel();
                     return;

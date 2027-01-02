@@ -1,0 +1,39 @@
+id,action_type,item_rarity,name,param_type,param1,param2,count,status,selected,image,icon,ready,description
+powerup_hammer,target,common,Hummer,special,0,0,1,open,yes,PowerUp_Hummer,PowerUp_Hummer_Icon,yes,Destroys a selected piece on the board.
+powerup_shuffle,auto,common,Shuffle,special,0,0,1,open,yes,PowerUp_Shuffle,PowerUp_Shuffle_Icon,yes,Randomly rearranges all pieces on the board.
+powerup_swap,target,common,Swap,special,0,0,0,close,no,,,no,Swaps positions of two adjustant pieces on the board without using a move.
+powerup_dynamite,target,common,Dynamite,count,8,0,0,close,no,,,no,Clears the selected piece and its adjacent pieces.
+powerup_strength_boost,auto,common,Strength Boost,special,1,0,0,close,no,PowerUp_Strength,PowerUp_Strength_Icon,yes,Your next move deals +1 damage per piece matched.
+powerup_time_extension,auto,common,Time Extension,count,5,0,0,close,no,PowerUp_Time_Extension,PowerUp_Time_Extension_Icon,yes,Adds 5 seconds to your turn timer.
+powerup_lucky_strike,auto,common,Lucky Strike,count,3,0,0,close,no,,,no,Removes 3 random pieces from the board.
+powerup_color_convert,target,common,Color Convert,special,0,0,0,close,no,,,no,Changes a selected piece to your hero's color.
+powerup_column_blast,target,common,Column Blast,special,0,0,0,close,no,,,no,Clears an entire column from the board.
+powerup_quick_recovery,auto,common,Quick Recovery,count,30,0,0,close,no,,,no,Reduces your hero's recovery time by 30% after the match.
+powerup_color_splash,auto,common,Color Splash,count,3,0,0,close,no,,,no,Turns 3 random pieces into your hero's color.
+powerup_remove_cross,target,rare,Remove Cross,special,0,0,0,close,no,PowerUp_Remove_Cross,PowerUp_Remove_Cross_Icon,yes,Clears the entire row and column through a selected piece.
+powerup_shield,auto,rare,Shield,count,50,0,0,close,no,PowerUp_Shield,PowerUp_Shield_Icon,yes,Reduces the damage from the next enemy move by 50%.
+powerup_detonate,target,rare,Detonate,,0,0,0,close,no,,,no,Activates a selected bomb or special piece on the board without using a move.
+powerup_time_freeze,auto,rare,Time Freeze,,0,0,1,close,no,,,no,Pauses the turn timer for 10 seconds.
+powerup_power_surge,auto,rare,Power Surge,,0,0,1,close,no,,,no,Adds 3 blue stars to your booster meter.
+powerup_double_damage,auto,rare,Double Damage,,0,0,1,close,no,,,no,Your next move deals double damage.
+powerup_antidote,auto,rare,Antidote,,0,0,1,close,no,,,no,Removes all negative status effects from your hero.
+powerup_row_blast,target,rare,Row Blast,,0,0,1,close,no,,,no,Clears an entire row from the board.
+powerup_wild_card,target,rare,Wild Card,,0,0,1,close,no,,,no,Transforms a selected piece into a wild piece that can match with any color.
+powerup_healing_potion,auto,rare,Healing Potion,,0,0,1,close,no,,,no,Restores 15% of your hero's base health.
+powerup_triple_strike,target,epic,Triple Strike,,0,0,1,close,no,,,no,Destroys three selected pieces on the board.
+powerup_color_merge,target,epic,Color Merge,,0,0,1,close,no,,,no,Changes all pieces of one selected color into your hero's color.
+powerup_immunity,auto,epic,Immunity,,0,0,1,close,no,,,no,Halven damage from the next enemy move.
+powerup_starfall,auto,epic,Starfall,,0,0,1,close,no,,,no,Adds 3 blue star pieces to the board.
+powerup_chain_reaction,auto,epic,Chain Reaction,,0,0,1,close,no,,,no,Activates all special pieces on the board simultaneously.
+powerup_mega_bomb,target,epic,Mega Bomb,,0,0,1,close,no,,,no,Clears a 3x3 area of your choice on the board.
+powerup_wildfire,random,epic,Wildfire,,0,0,1,close,no,,,no,Removes 8 random pieces from the board.
+powerup_color_blast,target,epic,Color Blast,,0,0,1,close,no,,,no,Clears all pieces of a selected color from the board.
+powerup_healing_wave,auto,epic,Healing Wave,,0,0,1,close,no,,,no,Restores 33% of your hero's base health.
+powerup_instant_recharge,auto,epic,Instant Recharge,,0,0,1,close,no,,,no,Fills your hero's booster meter to full.
+powerup_safety_net,auto,epic,Safety Net,,0,0,1,close,no,,,no,Prevents your health from dropping below 10% for one attack.
+powerup_tile_magnet,target,epic,Tile Magnet,,0,0,1,close,no,,,no,Pulls all tiles of a selected color to the bottom of the board.
+powerup_cascade_trigger,auto,epic,Cascade Trigger,,0,0,1,close,no,,,no,Forces a board reshuffle that guarantees at least 3 cascading matches.
+powerup_stun_strike,auto,legendary,Stun Strike,,0,0,1,close,no,,,no,Reduces opponent's damage by 35% for their next turn.
+powerup_mirror_image,auto,legendary,Mirror Image,,0,0,1,close,no,,,no,Creates a duplicate of your current board layout that you can preview potential moves on.
+powerup_perfect_match,auto,legendary,Perfect Match,,0,0,1,close,no,,,no,Creates a guaranteed match of 5 tiles in a line.
+powerup_gem_crusher,auto,legendary,Gem Crusher,,0,0,1,close,no,,,no,Destroys all special tiles on the board and deals 5 damage for each.

@@ -11,7 +11,13 @@ SpriteAtlasAsset:
   m_MasterAtlas: {fileID: 0}
   m_ImporterData:
     packables:
-    - {fileID: 2800000, guid: dd3bed7708fe7b041861a3f0b5aa2edd, type: 3}
-    - {fileID: 2800000, guid: db7913d4ab5555b44b77dd2a16f4033c, type: 3}
+    - {fileID: 2800000, guid: 7bac5e95afe5685478a2d45a474df6b5, type: 3}
+    - {fileID: 2800000, guid: 07d2c58b70c551d4f9ed3509da3c5989, type: 3}
+    - {fileID: 2800000, guid: 65ee58933d2c5134b88929b0a977942f, type: 3}
+    - {fileID: 2800000, guid: 76bea0aa73e2e9e469f108b0bb06fe75, type: 3}
+    - {fileID: 2800000, guid: 5c037ab7918f8454e8e7d6d5920501bb, type: 3}
+    - {fileID: 2800000, guid: 5c211f2637f03ec48bad81490b45ed83, type: 3}
+    - {fileID: 2800000, guid: fd05d15bdd4f9d34e99e52ecf79e8445, type: 3}
+    - {fileID: 2800000, guid: 3a75a1c61ada9ac4aba85db127d47eca, type: 3}
   m_IsVariant: 0
   m_ScriptablePacker: {fileID: 0}

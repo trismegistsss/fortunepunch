@@ -28,8 +28,7 @@ namespace com.FortunePunch.Battle
         {
             base.Awake();
             controller.Construct(battleConfig, _balance, _roster, characters);
-            var background = _roster.Selected.battleBackground;
-            if (background != null) arena.GetComponent<UnityEngine.UI.Image>().sprite = background;
+            arena.Show(_roster.Arena.battleBackground);
         }
     }
 }

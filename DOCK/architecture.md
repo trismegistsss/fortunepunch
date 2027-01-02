@@ -15,7 +15,9 @@
 Также: `AppModel`, сигналы приложения, `BaseSceneController`, `BaseStateController`, `CheckInternetService`, `ISaveStorage` / `JsonFileStorage`.
 
 ## Системы
-- `Balance`: `BalanceConfig`, `PlayerBalance` (монеты, энергия с восстановлением, уровень игрока).
+- `Balance`: `BalanceConfig`, `PlayerBalance` (монеты, кристаллы, ежедневная выдача, обмен, уровень игрока).
+- `Data`: `GameTables` — таблицы из `Assets/Configs/Csv` (перенесены из PuzzleArena). После правки CSV: меню
+  `FortunePunch > Import Game Tables`; кристальные суммы импорт умножает на 10. Бой и прогрессия читают таблицы с этапа 2.
 - `Slot`: `SlotSymbolConfig`, `SlotConfig` (веса, тройки, смешанные комбинации, пара), `SlotEvaluator`, `ReelView`, `SlotMachine`.
   Префаб: `Assets/Prefabs/Slot/SlotMachine.prefab`. Запуск: `machine.Spin(result => ...)`.
 - `Characters`: `CharacterConfig`, `CharacterDatabase`. Открыты Рыцарь и Ведьма.
@@ -40,3 +42,9 @@ protected override void SetModels()
 ## Ассеты
 Меню `FortunePunch > Generate Default Configs` создаёт только недостающие ассеты и префаб, существующие не перезаписывает.
 Цены, параметры, выплаты и пороги достижений стартовые, их нужно настроить под геймдизайн.
+
+## Колесо и арена (2027-01-02)
+
+- `Wheel/`: `WheelService` (сохранение `wheel.json`, выбор и выдача приза), `WheelView`, `WheelController`.
+  Приз выбирается при нажатии, выдаётся после анимации; незабранный выдаётся при следующем запуске.
+- Арена боя: `HeroRoster.Arena`, выбор стрелками в поиске соперника, показывает `BattleInstaller`.

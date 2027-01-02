@@ -14,28 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Battle.BattleConfig
   minBet: 10
   maxBet: 100
-  defaultBet: 100
+  defaultBet: 50
   betStep: 10
   botBets: 0a0000003200000064000000
-  damageCoefficient: 4
+  damageTwoSpins: 1
+  damageThreeSpins: 0.65
   critMultiplier: 1.5
   ownChipBonus: 1.2
-  turnSeconds: 10
+  turnSeconds: 60
   freeSpinCharges: 2
-  roundsFromLevel: 010000000400000007000000
-  rounds: 030000000400000005000000
+  tables: {fileID: 11400000, guid: 9a998b2398a1a6049892196a0deaa666, type: 2}
   victory:
+    gems: 50
     coins: 50
-    playerExperience: 20
-    heroExperience: 20
-    cups: 30
+    playerExperience: 25
+    heroExperience: 25
   defeat:
+    gems: 20
     coins: 15
-    playerExperience: 8
-    heroExperience: 8
-    cups: -20
+    playerExperience: 10
+    heroExperience: 10
   draw:
+    gems: 20
     coins: 15
-    playerExperience: 8
-    heroExperience: 8
-    cups: 0
+    playerExperience: 10
+    heroExperience: 10

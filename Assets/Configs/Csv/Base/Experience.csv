@@ -1,0 +1,11 @@
+type,value
+standard_match_victory,25
+standard_match_lost,10
+special_event_completion,60
+achiev_novice,20
+achiev_advanced,40
+achiev_expert,80
+achiev_master,180
+daily_mission,20
+weekly_mission,60
+all_daily,60

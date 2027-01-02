@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using com.FortunePunch.Iap;
 using UnityEditor;
 using UnityEngine;
@@ -38,7 +37,7 @@ namespace com.FortunePunch.EditorTools
             var lines = File.ReadAllLines(CsvPath);
             for (var i = 1; i < lines.Length; i++)       // первая строка - названия колонок
             {
-                var cell = Split(lines[i]);
+                var cell = CsvReader.Split(lines[i]);
                 if (cell.Count < 7 || string.IsNullOrEmpty(cell[0])) continue;
 
                 int.TryParse(cell[2], out var value);
@@ -69,27 +68,6 @@ namespace com.FortunePunch.EditorTools
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
             Debug.Log($"[Purchases] Импортировано строк: {catalog.products.Count}");
-        }
-
-        // запятая внутри кавычек ("2,99") не разделяет колонки
-        private static List<string> Split(string line)
-        {
-            var cells = new List<string>();
-            var cell = new StringBuilder();
-            var quoted = false;
-            foreach (var c in line)
-            {
-                if (c == '"') quoted = !quoted;
-                else if (c == ',' && !quoted)
-                {
-                    cells.Add(cell.ToString().Trim());
-                    cell.Clear();
-                }
-                else cell.Append(c);
-            }
-
-            cells.Add(cell.ToString().Trim());
-            return cells;
         }
     }
 }

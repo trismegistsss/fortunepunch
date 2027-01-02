@@ -12,8 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9aa92e1158938264eaeaec041fa1591a, type: 3}
   m_Name: BalanceConfig
   m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Balance.BalanceConfig
-  startCoins: 500
-  maxEnergy: 30
-  secondsPerEnergy: 200
-  energyPerBattle: 6
+  startCoins: 1000
+  startGems: 1000
+  dailyGems: 300
+  rewardedGems: 200
+  exchange:
+  - coins: 500
+    gems: 100
+  - coins: 2000
+    gems: 450
+  - coins: 5000
+    gems: 1200
+  exchangesPerDay: 3
+  recoveryPrice: 64000000c80000005e010000f4010000ee020000
   experienceToNextLevel: 64000000c80000005e01000026020000200300004c040000aa0500003a070000fc080000

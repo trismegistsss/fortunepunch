@@ -1,0 +1,187 @@
+{
+  "provider": "built-in image_gen",
+  "transparent_background": true,
+  "reference_images": [
+    "../daily/owl.png",
+    "../shop/royal-coin-chest.png"
+  ],
+  "export": "Trim transparent bounds, resize to required canvas with 4 percent padding; normalize circular/square/paired-strip bounds.",
+  "items": [
+    {
+      "name": "activate-button-off",
+      "size": [
+        1024,
+        256
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: Wide blank activation button, clipped corners, muted honey-gold rim, desaturated gray-purple inset face, disabled state, front-facing, no symbols. Width to height 4:1. One asset only. Intended final canvas 1024x256.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "activate-button-on",
+      "size": [
+        1024,
+        256
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: Wide blank activation button, clipped corners, honey-gold rim, bright lime inset face, enabled state, front-facing, no symbols. Width to height 4:1, same proportions as disabled button. One asset only. Intended final canvas 1024x256.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "chaos-sweep",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: A sweeping purple vortex carrying three colored small shards. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "color-cascade",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: Three falling cascading faceted crystals in purple lime and amber. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "gem-forge",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: A gold-trimmed iron anvil and small hammer forging a purple crystal. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "hummer-down",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: A heavy downward-swinging warhammer with a gold impact wedge below. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "lightning-strike",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: One large jagged honey gold lightning bolt striking downward. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "meter-empty",
+      "size": [
+        1024,
+        256
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: Wide horizontal recovery meter track, clipped corners, honey gold thin frame, dark plum empty interior, no symbols, front-facing. Width to height 4:1. One asset only. Intended final canvas 1024x256.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "meter-fill",
+      "size": [
+        1024,
+        256
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: Wide horizontal recovery meter, clipped corners, honey gold thin frame, vibrant lime completely filled interior, no symbols, front-facing. Width to height 4:1, same proportions as empty meter. One asset only. Intended final canvas 1024x256.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "multiplier",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: Three ascending gold starbursts suggesting multiplied power, no mathematical signs. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "power-crystal",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: A vertical large purple crystal encircled by two lime energy arcs. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "power-spark",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: One large lime four-point energy spark with a tiny gold core. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "precision-strike",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: A pointed silver spearhead piercing a simple red bullseye. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "shockwave",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: A fist striking concentric expanding lime shockwave rings. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "teleport",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: Two purple portal doorways linked by one curved gold arrow. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    },
+    {
+      "name": "twin-blast",
+      "size": [
+        512,
+        512
+      ],
+      "priority": 1,
+      "prompt": "Use case: illustration-story. FortunePunch mobile game standalone UI sprite. Match the attached reference images: hand-painted fairy-tale comic, thick dark brown ink outline, diagonal hatching, matte paper grain, honey-gold accents, purple/lime/parchment/dark wood palette. Large simple readable shapes, lighting upper left, no glossy 3D, no neon, no photorealism. Genuine transparent alpha background, complete centered object with about 4 percent clear padding, no floor or ground shadow. Absolutely no text, letters, digits, logos or watermark. Subject: ONE circular booster medallion. Uniform front-facing round honey-gold rim and deep-purple face. Central pictogram: Two symmetrical orange explosive starbursts. Keep everything within circular rim, simple bold shape. One asset only. Intended final canvas 512x512.",
+      "refs": null,
+      "previous_prompt": null
+    }
+  ]
+}

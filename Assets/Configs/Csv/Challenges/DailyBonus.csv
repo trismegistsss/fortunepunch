@@ -1,0 +1,8 @@
+day,item_id,value,probability
+day_1,heroGold,1,100
+day_2,coinMediumPack,150,100
+day_3,heroGold,2,100
+day_4,xpAdvanced,150,100
+day_5,coinMediumPack,200,100
+day_6,xpAdvanced,150,100
+day_7,heroGold,3,100

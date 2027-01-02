@@ -3,21 +3,13 @@ using UnityEngine.UI;
 
 namespace com.FortunePunch.Characters
 {
-    // Main передаёт выбранного героя; при прямом запуске Battle остаётся фон сцены.
+    // Площадка боя. Какую арену показать, решает BattleInstaller по выбору игрока в поиске соперника.
     [RequireComponent(typeof(Image))]
     public sealed class CharacterArenaBackground : MonoBehaviour
     {
-        private static CharacterConfig _selected;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetSelection() => _selected = null;
-
-        public static void Select(CharacterConfig character) => _selected = character;
-
-        private void OnEnable()
+        public void Show(Sprite sprite)
         {
-            if (_selected != null && _selected.battleBackground != null)
-                GetComponent<Image>().sprite = _selected.battleBackground;
+            if (sprite != null) GetComponent<Image>().sprite = sprite;
         }
     }
 }

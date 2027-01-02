@@ -22,6 +22,7 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private int startTab = 2;
         [SerializeField] private Button[] homeButtons;       // "назад" на страницах
         [SerializeField] private int shopTab;
+        [SerializeField] private int heroesTab = 1;
         [SerializeField] private Button[] shopButtons;       // "+" у монет
         [SerializeField] private RectTransform topPanel;     // видна только на главной (startTab)
 
@@ -87,6 +88,7 @@ namespace com.FortunePunch.MainMenu
         private void OnDestroy() => _pageTween?.Kill();
 
         public void OpenShop() => Open(shopTab);
+        public void OpenHeroes() => Open(heroesTab);
 
         public void Open(int index, bool instant = false)
         {

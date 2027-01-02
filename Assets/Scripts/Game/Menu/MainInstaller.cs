@@ -6,7 +6,9 @@ using com.FortunePunch.Heroes;
 using com.FortunePunch.Iap;
 using com.FortunePunch.Matchmaking;
 using com.FortunePunch.Shop;
+using com.FortunePunch.Wheel;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace com.FortunePunch.MainMenu
@@ -26,13 +28,17 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private OpponentSearchView opponentSearch;
         [SerializeField] private BattleConfig battleConfig;
         [SerializeField] private MainMenuController menu;
-        [SerializeField] private EnergyPopupView energyPopup;
+        [SerializeField, FormerlySerializedAs("energyPopup")] private GemPopupView gemPopup;
         [SerializeField] private GameObject dailyNotice;
+        [SerializeField] private RecoveryPopupView recoveryPopup;
+        [SerializeField] private WheelView wheelWindow;
+        [SerializeField] private Button wheelButton;
 
         private ISaveStorage _storage;
         private PlayerBalance _balance;
         private HeroRoster _roster;
         private IapService _iap;
+        private WheelService _wheel;
 
         protected override void SetManagers()
         {
@@ -40,21 +46,25 @@ namespace com.FortunePunch.MainMenu
             _balance = Container.Register(new PlayerBalance(balanceConfig, _storage, Bus));
             _roster = Container.Register(new HeroRoster(characters, _balance, _storage, Bus));
             _iap = Container.Register(new IapService(purchases, _balance, _storage));
+            _wheel = Container.Register(new WheelService(battleConfig.tables, _balance, _storage));
         }
 
         protected override void SetControllers()
         {
             Container.Register(new TopPanelController(topPanel, _balance, Bus));
             var search = Container.Register(new OpponentSearchController(opponentSearch, _roster, characters, _balance,
-                balanceConfig.energyPerBattle));
-            var energy = Container.Register(new EnergyPopupController(energyPopup, _balance, balanceConfig.energyPerBattle,
-                balanceConfig.secondsPerEnergy));
-            Container.Register(new BattleStartController(playButton, topPanel, _balance, balanceConfig.energyPerBattle,
-                battleConfig.minBet, search, energy, menu));
+                battleConfig));
+            var gems = Container.Register(new GemPopupController(gemPopup, topPanel.AddGemsButton, _balance, balanceConfig,
+                Bus));
+            var recovery = Container.Register(new RecoveryPopupController(recoveryPopup, _roster, _balance, balanceConfig,
+                menu.OpenHeroes));
+            Container.Register(new BattleStartController(playButton, _balance, battleConfig, search, gems, _roster,
+                recovery));
             Container.Register(new ShopPageController(shopPage, purchases, _iap));
             Container.Register(new HeroPageController(heroPage, _roster, Bus));
             Container.Register(new SelectedHeroController(selectedHero, _roster, Bus));
-            Container.Register(new DailyCoinsController(_balance, dailyNotice));
+            Container.Register(new DailyGemsController(_balance, dailyNotice));
+            Container.Register(new WheelController(wheelWindow, wheelButton, _wheel));
         }
     }
 }

@@ -1,5 +1,7 @@
 using System;
 using com.FortunePunch.Balance;
+using com.FortunePunch.Battle;
+using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Matchmaking;
 using UnityEngine.SceneManagement;
@@ -7,32 +9,32 @@ using UnityEngine.UI;
 
 namespace com.FortunePunch.MainMenu
 {
-    // Кнопка START: открывает поиск соперника. Не хватает энергии - окно пополнения, монет на ставку - магазин.
+    // Кнопка START: открывает поиск соперника. Герой отдыхает - окно восстановления,
+    // не хватает кристаллов на ставки - окно пополнения.
     public sealed class BattleStartController : IInitializable, IDisposable
     {
         private const string BattleScene = "Battle";
 
         private readonly Button _play;
-        private readonly TopPanelView _topPanel;
         private readonly PlayerBalance _balance;
-        private readonly int _cost;
-        private readonly int _minBet;
+        private readonly BattleConfig _battle;
         private readonly OpponentSearchController _search;
-        private readonly EnergyPopupController _energy;
-        private readonly MainMenuController _menu;
+        private readonly GemPopupController _gems;
+        private readonly HeroRoster _roster;
+        private readonly RecoveryPopupController _recovery;
         private bool _loading;
 
-        public BattleStartController(Button play, TopPanelView topPanel, PlayerBalance balance, int cost, int minBet,
-            OpponentSearchController search, EnergyPopupController energy, MainMenuController menu)
+        public BattleStartController(Button play, PlayerBalance balance, BattleConfig battle,
+            OpponentSearchController search, GemPopupController gems,
+            HeroRoster roster, RecoveryPopupController recovery)
         {
             _play = play;
-            _topPanel = topPanel;
             _balance = balance;
-            _cost = cost;
-            _minBet = minBet;
+            _battle = battle;
             _search = search;
-            _energy = energy;
-            _menu = menu;
+            _gems = gems;
+            _roster = roster;
+            _recovery = recovery;
         }
 
         public void Initialize() => _play.onClick.AddListener(OnPlay);
@@ -45,23 +47,21 @@ namespace com.FortunePunch.MainMenu
         private void OnPlay()
         {
             if (_loading) return;
-            if (_balance.Energy < _cost)
+            if (_roster.RecoveryLeft(_roster.Selected) > TimeSpan.Zero)
             {
-                _topPanel.ShakeEnergy();
-                _energy.Open();
+                _recovery.Open();
                 return;
             }
 
-            if (_balance.Coins < _minBet)
+            if (_balance.Gems < _battle.EntryGems(_balance.Level))
             {
-                _menu.OpenShop();
+                _gems.Open();
                 return;
             }
 
             _search.Open(EnterBattle);
         }
 
-        // энергию уже списал поиск соперника
         private void EnterBattle()
         {
             _loading = true;

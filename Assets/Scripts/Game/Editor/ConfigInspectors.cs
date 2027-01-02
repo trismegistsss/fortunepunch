@@ -442,8 +442,7 @@ namespace com.FortunePunch.EditorTools
         {
             var config = (BalanceConfig)target;
             serializedObject.Update();
-            var full = System.TimeSpan.FromSeconds((double)config.maxEnergy * config.secondsPerEnergy);
-            ConfigGui.Header("Баланс", $"Уровней: {config.MaxLevel} · полная энергия за {(int)full.TotalHours} ч {full.Minutes} мин");
+            ConfigGui.Header("Баланс", $"Уровней: {config.MaxLevel} · кристаллов в сутки бесплатно: {config.dailyGems}");
 
             using (new EditorGUILayout.VerticalScope(ConfigGui.Box))
             {
@@ -452,9 +451,11 @@ namespace com.FortunePunch.EditorTools
 
             using (new EditorGUILayout.VerticalScope(ConfigGui.Box))
             {
-                ConfigGui.Field(serializedObject, "maxEnergy", "Максимум");
-                ConfigGui.Field(serializedObject, "secondsPerEnergy", "Секунд на единицу");
-                ConfigGui.Field(serializedObject, "energyPerBattle", "Вход в бой");
+                ConfigGui.Field(serializedObject, "startGems", "Кристаллы на старте");
+                ConfigGui.Field(serializedObject, "dailyGems", "Раз в сутки");
+                ConfigGui.Field(serializedObject, "rewardedGems", "За рекламу");
+                ConfigGui.Field(serializedObject, "exchangesPerDay", "Обменов в сутки");
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("exchange"), new GUIContent("Обмен монет"), true);
             }
 
             using (new EditorGUILayout.VerticalScope(ConfigGui.Box))

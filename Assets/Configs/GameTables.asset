@@ -1,0 +1,6469 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 734a71d9b049b3741861fe63ea8253cb, type: 3}
+  m_Name: GameTables
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Data.GameTables
+  playerStart:
+  - type: coins
+    count: 1000
+    value: '-'
+  - type: gems
+    count: 1000
+    value: '-'
+  - type: level
+    count: 1
+    value: '-'
+  - type: energy
+    count: 100
+    value: '-'
+  - type: fullrecovery
+    count: 6300
+    value: '-'
+  - type: league
+    count: 1
+    value: rooke
+  playerLevels:
+  - level: 1
+    totalExperience: 0
+    unlock: 
+  - level: 2
+    totalExperience: 100
+    unlock: achievement_tracking
+  - level: 3
+    totalExperience: 210
+    unlock: daily_missions
+  - level: 4
+    totalExperience: 330
+    unlock: 
+  - level: 5
+    totalExperience: 460
+    unlock: weekly_missions
+  - level: 6
+    totalExperience: 600
+    unlock: 
+  - level: 7
+    totalExperience: 750
+    unlock: 
+  - level: 8
+    totalExperience: 920
+    unlock: 
+  - level: 9
+    totalExperience: 1110
+    unlock: 
+  - level: 10
+    totalExperience: 1310
+    unlock: 
+  - level: 11
+    totalExperience: 1530
+    unlock: 
+  - level: 12
+    totalExperience: 1760
+    unlock: 
+  - level: 13
+    totalExperience: 2020
+    unlock: 
+  - level: 14
+    totalExperience: 2310
+    unlock: 
+  - level: 15
+    totalExperience: 2620
+    unlock: 
+  - level: 16
+    totalExperience: 2960
+    unlock: 
+  - level: 17
+    totalExperience: 3330
+    unlock: 
+  - level: 18
+    totalExperience: 3730
+    unlock: 
+  - level: 19
+    totalExperience: 4170
+    unlock: 
+  - level: 20
+    totalExperience: 4640
+    unlock: 
+  - level: 21
+    totalExperience: 5170
+    unlock: 
+  - level: 22
+    totalExperience: 5740
+    unlock: 
+  - level: 23
+    totalExperience: 6360
+    unlock: 
+  - level: 24
+    totalExperience: 7040
+    unlock: 
+  - level: 25
+    totalExperience: 7780
+    unlock: 
+  - level: 26
+    totalExperience: 8580
+    unlock: 
+  - level: 27
+    totalExperience: 9460
+    unlock: 
+  - level: 28
+    totalExperience: 10420
+    unlock: 
+  - level: 29
+    totalExperience: 11470
+    unlock: 
+  - level: 30
+    totalExperience: 12610
+    unlock: 
+  - level: 31
+    totalExperience: 13860
+    unlock: 
+  - level: 32
+    totalExperience: 15220
+    unlock: 
+  - level: 33
+    totalExperience: 16700
+    unlock: 
+  - level: 34
+    totalExperience: 18320
+    unlock: 
+  - level: 35
+    totalExperience: 20090
+    unlock: 
+  - level: 36
+    totalExperience: 22010
+    unlock: 
+  - level: 37
+    totalExperience: 24110
+    unlock: 
+  - level: 38
+    totalExperience: 26400
+    unlock: 
+  - level: 39
+    totalExperience: 28900
+    unlock: 
+  - level: 40
+    totalExperience: 31630
+    unlock: 
+  - level: 41
+    totalExperience: 34610
+    unlock: 
+  - level: 42
+    totalExperience: 37850
+    unlock: 
+  - level: 43
+    totalExperience: 41390
+    unlock: 
+  - level: 44
+    totalExperience: 45250
+    unlock: 
+  - level: 45
+    totalExperience: 49470
+    unlock: 
+  - level: 46
+    totalExperience: 54060
+    unlock: 
+  - level: 47
+    totalExperience: 59080
+    unlock: 
+  - level: 48
+    totalExperience: 64550
+    unlock: 
+  - level: 49
+    totalExperience: 70520
+    unlock: 
+  - level: 50
+    totalExperience: 77030
+    unlock: 
+  experience:
+  - type: standard_match_victory
+    value: 25
+  - type: standard_match_lost
+    value: 10
+  - type: special_event_completion
+    value: 60
+  - type: achiev_novice
+    value: 20
+  - type: achiev_advanced
+    value: 40
+  - type: achiev_expert
+    value: 80
+  - type: achiev_master
+    value: 180
+  - type: daily_mission
+    value: 20
+  - type: weekly_mission
+    value: 60
+  - type: all_daily
+    value: 60
+  battles:
+  - level: 1
+    turnSeconds: 60
+    rounds: 3
+    spins: 2
+  - level: 4
+    turnSeconds: 50
+    rounds: 4
+    spins: 3
+  - level: 7
+    turnSeconds: 30
+    rounds: 5
+    spins: 3
+  trophies:
+  - result: win
+    enemyLeague: 2
+    trophy: 30
+  - result: win
+    enemyLeague: 1
+    trophy: 28
+  - result: win
+    enemyLeague: 0
+    trophy: 25
+  - result: win
+    enemyLeague: -1
+    trophy: 15
+  - result: win
+    enemyLeague: -2
+    trophy: 10
+  - result: lose
+    enemyLeague: 2
+    trophy: -12
+  - result: lose
+    enemyLeague: 1
+    trophy: -14
+  - result: lose
+    enemyLeague: 0
+    trophy: -20
+  - result: lose
+    enemyLeague: -1
+    trophy: -25
+  - result: lose
+    enemyLeague: -2
+    trophy: -30
+  trophyRoad:
+  - league: rookie
+    division: 1
+    trophies: 0
+    levelUp: 0
+    itemId: 
+    amount: 0
+  - league: rookie
+    division: 2
+    trophies: 150
+    levelUp: 1
+    itemId: 
+    amount: 0
+  - league: rookie
+    division: 2
+    trophies: 200
+    levelUp: 0
+    itemId: coinSmalPack
+    amount: 200
+  - league: rookie
+    division: 3
+    trophies: 300
+    levelUp: 1
+    itemId: 
+    amount: 0
+  - league: rookie
+    division: 3
+    trophies: 400
+    levelUp: 0
+    itemId: heroBronze
+    amount: 1
+  - league: bronze
+    division: 1
+    trophies: 500
+    levelUp: 1
+    itemId: chestHero
+    amount: 1
+  - league: bronze
+    division: 1
+    trophies: 600
+    levelUp: 0
+    itemId: chestHero
+    amount: 1
+  - league: bronze
+    division: 2
+    trophies: 800
+    levelUp: 1
+    itemId: gemSmalPack
+    amount: 300
+  - league: bronze
+    division: 2
+    trophies: 1000
+    levelUp: 0
+    itemId: heroSilver
+    amount: 1
+  - league: bronze
+    division: 3
+    trophies: 1100
+    levelUp: 1
+    itemId: 
+    amount: 0
+  - league: bronze
+    division: 3
+    trophies: 1200
+    levelUp: 0
+    itemId: gemSmalPack
+    amount: 500
+  - league: bronze
+    division: 3
+    trophies: 1400
+    levelUp: 0
+    itemId: coinMediumPack
+    amount: 750
+  - league: silver
+    division: 1
+    trophies: 1500
+    levelUp: 1
+    itemId: chestHero
+    amount: 1
+  - league: silver
+    division: 1
+    trophies: 1600
+    levelUp: 0
+    itemId: heroSilver
+    amount: 2
+  - league: silver
+    division: 1
+    trophies: 1800
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: silver
+    division: 2
+    trophies: 2000
+    levelUp: 1
+    itemId: gemSmalPack
+    amount: 600
+  - league: silver
+    division: 2
+    trophies: 2200
+    levelUp: 0
+    itemId: potionRecovery
+    amount: 1
+  - league: silver
+    division: 2
+    trophies: 2400
+    levelUp: 0
+    itemId: gemSmalPack
+    amount: 750
+  - league: silver
+    division: 3
+    trophies: 2500
+    levelUp: 1
+    itemId: 
+    amount: 0
+  - league: silver
+    division: 3
+    trophies: 2600
+    levelUp: 0
+    itemId: coinMediumPack
+    amount: 1000
+  - league: silver
+    division: 3
+    trophies: 2800
+    levelUp: 0
+    itemId: heroGold
+    amount: 1
+  - league: gold
+    division: 1
+    trophies: 3000
+    levelUp: 1
+    itemId: chestGladiator
+    amount: 1
+  - league: gold
+    division: 1
+    trophies: 3200
+    levelUp: 0
+    itemId: gemMediumPack
+    amount: 800
+  - league: gold
+    division: 1
+    trophies: 3400
+    levelUp: 0
+    itemId: heroGold
+    amount: 2
+  - league: gold
+    division: 1
+    trophies: 3600
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: gold
+    division: 2
+    trophies: 3800
+    levelUp: 1
+    itemId: coinLargePack
+    amount: 1200
+  - league: gold
+    division: 2
+    trophies: 4000
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 1
+  - league: gold
+    division: 2
+    trophies: 4200
+    levelUp: 0
+    itemId: gemLargePack
+    amount: 1000
+  - league: gold
+    division: 2
+    trophies: 4400
+    levelUp: 0
+    itemId: heroGold
+    amount: 3
+  - league: gold
+    division: 2
+    trophies: 4600
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: gold
+    division: 3
+    trophies: 4800
+    levelUp: 1
+    itemId: fortuneWheel
+    amount: 1
+  - league: gold
+    division: 3
+    trophies: 5000
+    levelUp: 0
+    itemId: gemLargePack
+    amount: 1200
+  - league: gold
+    division: 3
+    trophies: 5200
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 2
+  - league: gold
+    division: 3
+    trophies: 5400
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 1400
+  - league: gold
+    division: 3
+    trophies: 5600
+    levelUp: 0
+    itemId: coinLargePack
+    amount: 1500
+  - league: gold
+    division: 3
+    trophies: 5800
+    levelUp: 0
+    itemId: potionRecovery
+    amount: 2
+  - league: platinum
+    division: 1
+    trophies: 6000
+    levelUp: 1
+    itemId: chestChampion
+    amount: 1
+  - league: platinum
+    division: 1
+    trophies: 6200
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 1500
+  - league: platinum
+    division: 1
+    trophies: 6400
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 3
+  - league: platinum
+    division: 1
+    trophies: 6600
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: platinum
+    division: 1
+    trophies: 6800
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 1
+  - league: platinum
+    division: 1
+    trophies: 7000
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 1700
+  - league: platinum
+    division: 2
+    trophies: 7200
+    levelUp: 1
+    itemId: gemXLPack
+    amount: 1900
+  - league: platinum
+    division: 2
+    trophies: 7400
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: platinum
+    division: 2
+    trophies: 7600
+    levelUp: 0
+    itemId: chestChampionFragment1
+    amount: 1
+  - league: platinum
+    division: 2
+    trophies: 7800
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: platinum
+    division: 2
+    trophies: 8000
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 2000
+  - league: platinum
+    division: 2
+    trophies: 8200
+    levelUp: 0
+    itemId: chestChampionFragment2
+    amount: 1
+  - league: platinum
+    division: 2
+    trophies: 8400
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 2200
+  - league: platinum
+    division: 3
+    trophies: 8500
+    levelUp: 1
+    itemId: 
+    amount: 0
+  - league: platinum
+    division: 3
+    trophies: 8600
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 2
+  - league: platinum
+    division: 3
+    trophies: 8800
+    levelUp: 0
+    itemId: chestChampionFragment3
+    amount: 3
+  - league: platinum
+    division: 3
+    trophies: 9000
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: platinum
+    division: 3
+    trophies: 9200
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: platinum
+    division: 3
+    trophies: 9400
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 2500
+  - league: platinum
+    division: 3
+    trophies: 9600
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 2750
+  - league: platinum
+    division: 3
+    trophies: 9800
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 3
+  - league: master
+    division: 1
+    trophies: 10000
+    levelUp: 1
+    itemId: chestChampion
+    amount: 1
+  - league: master
+    division: 1
+    trophies: 10200
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 2000
+  - league: master
+    division: 1
+    trophies: 10400
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: master
+    division: 1
+    trophies: 10600
+    levelUp: 0
+    itemId: chestChampionFragment1
+    amount: 1
+  - league: master
+    division: 1
+    trophies: 10800
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 2250
+  - league: master
+    division: 1
+    trophies: 11000
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 2
+  - league: master
+    division: 1
+    trophies: 11200
+    levelUp: 0
+    itemId: gemXLPack
+    amount: 2500
+  - league: master
+    division: 1
+    trophies: 11400
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: master
+    division: 1
+    trophies: 11600
+    levelUp: 0
+    itemId: chestChampionFragment2
+    amount: 1
+  - league: master
+    division: 1
+    trophies: 11800
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: master
+    division: 1
+    trophies: 12000
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 2750
+  - league: master
+    division: 1
+    trophies: 12200
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 3
+  - league: master
+    division: 1
+    trophies: 12400
+    levelUp: 0
+    itemId: chestChampionFragment3
+    amount: 1
+  - league: master
+    division: 2
+    trophies: 12500
+    levelUp: 1
+    itemId: fortuneWheel
+    amount: 1
+  - league: master
+    division: 2
+    trophies: 12600
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 3000
+  - league: master
+    division: 2
+    trophies: 12800
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: master
+    division: 2
+    trophies: 13000
+    levelUp: 0
+    itemId: chestChampion
+    amount: 1
+  - league: master
+    division: 2
+    trophies: 13200
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: master
+    division: 2
+    trophies: 13400
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 2250
+  - league: master
+    division: 2
+    trophies: 13600
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 2
+  - league: master
+    division: 2
+    trophies: 13800
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 2500
+  - league: master
+    division: 2
+    trophies: 14000
+    levelUp: 0
+    itemId: chestChampionFragment1
+    amount: 1
+  - league: master
+    division: 2
+    trophies: 14200
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: master
+    division: 2
+    trophies: 14400
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: master
+    division: 3
+    trophies: 14500
+    levelUp: 1
+    itemId: gemXXLPack
+    amount: 2750
+  - league: master
+    division: 3
+    trophies: 14600
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 2500
+  - league: master
+    division: 3
+    trophies: 14800
+    levelUp: 0
+    itemId: chestChampionFragment2
+    amount: 1
+  - league: master
+    division: 3
+    trophies: 15000
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 3000
+  - league: master
+    division: 3
+    trophies: 15200
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: master
+    division: 3
+    trophies: 15400
+    levelUp: 0
+    itemId: chestChampionFragment3
+    amount: 1
+  - league: master
+    division: 3
+    trophies: 15600
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: master
+    division: 3
+    trophies: 15800
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 3
+  - league: master
+    division: 3
+    trophies: 16000
+    levelUp: 0
+    itemId: chestChampionFragment1
+    amount: 1
+  - league: master
+    division: 3
+    trophies: 16200
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 3250
+  - league: master
+    division: 3
+    trophies: 16400
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 2
+  - league: master
+    division: 3
+    trophies: 16600
+    levelUp: 0
+    itemId: chestChampionFragment2
+    amount: 1
+  - league: master
+    division: 3
+    trophies: 16800
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: legendary
+    division: 1
+    trophies: 17000
+    levelUp: 1
+    itemId: chestChampion
+    amount: 2
+  - league: legendary
+    division: 1
+    trophies: 17200
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 3000
+  - league: legendary
+    division: 1
+    trophies: 17400
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 3500
+  - league: legendary
+    division: 1
+    trophies: 17600
+    levelUp: 0
+    itemId: chestChampionFragment3
+    amount: 1
+  - league: legendary
+    division: 1
+    trophies: 17800
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 1
+  - league: legendary
+    division: 1
+    trophies: 18000
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: legendary
+    division: 1
+    trophies: 18200
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 3
+  - league: legendary
+    division: 1
+    trophies: 18400
+    levelUp: 0
+    itemId: chestChampionFragment1
+    amount: 1
+  - league: legendary
+    division: 1
+    trophies: 18600
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 3500
+  - league: legendary
+    division: 1
+    trophies: 18800
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 2
+  - league: legendary
+    division: 1
+    trophies: 19000
+    levelUp: 0
+    itemId: chestChampionFragment2
+    amount: 1
+  - league: legendary
+    division: 1
+    trophies: 19200
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: legendary
+    division: 2
+    trophies: 19500
+    levelUp: 1
+    itemId: gemXXLPack
+    amount: 3750
+  - league: legendary
+    division: 2
+    trophies: 19600
+    levelUp: 0
+    itemId: chestChampion
+    amount: 1
+  - league: legendary
+    division: 2
+    trophies: 19800
+    levelUp: 0
+    itemId: gemMegaPack
+    amount: 4000
+  - league: legendary
+    division: 2
+    trophies: 20000
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 2
+  - league: legendary
+    division: 2
+    trophies: 20200
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 4
+  - league: legendary
+    division: 2
+    trophies: 20400
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: legendary
+    division: 2
+    trophies: 20600
+    levelUp: 0
+    itemId: chestChampionFragment3
+    amount: 1
+  - league: legendary
+    division: 2
+    trophies: 20800
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 3250
+  - league: legendary
+    division: 2
+    trophies: 21000
+    levelUp: 0
+    itemId: gemMegaPack
+    amount: 4250
+  - league: legendary
+    division: 2
+    trophies: 21200
+    levelUp: 0
+    itemId: chestChampionFragment1
+    amount: 1
+  - league: legendary
+    division: 2
+    trophies: 21400
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 2
+  - league: legendary
+    division: 2
+    trophies: 21600
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: legendary
+    division: 2
+    trophies: 21800
+    levelUp: 0
+    itemId: chestChampionFragment2
+    amount: 1
+  - league: legendary
+    division: 3
+    trophies: 22000
+    levelUp: 1
+    itemId: gemMegaPack
+    amount: 4500
+  - league: legendary
+    division: 3
+    trophies: 22200
+    levelUp: 0
+    itemId: chestChampionFragment3
+    amount: 1
+  - league: legendary
+    division: 3
+    trophies: 22400
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 4
+  - league: legendary
+    division: 3
+    trophies: 22600
+    levelUp: 0
+    itemId: gemMegaPack
+    amount: 4750
+  - league: legendary
+    division: 3
+    trophies: 22800
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 3
+  - league: legendary
+    division: 3
+    trophies: 23000
+    levelUp: 0
+    itemId: chestChampionFragment1
+    amount: 1
+  - league: legendary
+    division: 3
+    trophies: 23200
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: legendary
+    division: 3
+    trophies: 23400
+    levelUp: 0
+    itemId: gemXXLPack
+    amount: 4000
+  - league: legendary
+    division: 3
+    trophies: 23600
+    levelUp: 0
+    itemId: chestChampionFragment2
+    amount: 1
+  - league: legendary
+    division: 3
+    trophies: 23800
+    levelUp: 0
+    itemId: gemMegaPack
+    amount: 5000
+  - league: legendary
+    division: 3
+    trophies: 24000
+    levelUp: 0
+    itemId: heroLegendary
+    amount: 3
+  - league: legendary
+    division: 3
+    trophies: 24200
+    levelUp: 0
+    itemId: heroDiamond
+    amount: 5
+  - league: legendary
+    division: 3
+    trophies: 24400
+    levelUp: 0
+    itemId: fortuneWheel
+    amount: 1
+  - league: legendary
+    division: 3
+    trophies: 24600
+    levelUp: 0
+    itemId: gemMegaPack
+    amount: 5000
+  - league: legendary
+    division: 3
+    trophies: 24800
+    levelUp: 0
+    itemId: chestChampionFragment3
+    amount: 1
+  - league: champion
+    division: 1
+    trophies: 25000
+    levelUp: 1
+    itemId: chestChampion
+    amount: 3
+  challenges:
+  - type: winMatches
+    category: Performance
+    period: day
+    needCount: 3
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Win matches
+    rewardId: coinSmalPack
+    rewardAmount: 30
+  - type: matchBlueTiles
+    category: Action
+    period: day
+    needCount: 15
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Match blue star tiles
+    rewardId: coinSmalPack
+    rewardAmount: 35
+  - type: dealDamage
+    category: Performance
+    period: day
+    needCount: 300
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Deal damage to opponents
+    rewardId: coinSmalPack
+    rewardAmount: 40
+  - type: spinTheWheel
+    category: Action
+    period: day
+    needCount: 2
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Create arrow special tiles
+    rewardId: coinSmalPack
+    rewardAmount: 15
+  - type: spinTheWheel
+    category: Action
+    period: day
+    needCount: 1
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Spin Wheel of Fortune
+    rewardId: coinSmalPack
+    rewardAmount: 10
+  - type: useHeroBooster
+    category: Action
+    period: day
+    needCount: 3
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Activate hero boosters
+    rewardId: coinSmalPack
+    rewardAmount: 25
+  - type: earnTrophies
+    category: Performance
+    period: day
+    needCount: 30
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Earn trophies
+    rewardId: coinSmalPack
+    rewardAmount: 25
+  - type: matchTiles
+    category: Action
+    period: day
+    needCount: 100
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Match any tiles
+    rewardId: coinSmalPack
+    rewardAmount: 30
+  - type: createBombs
+    category: Action
+    period: day
+    needCount: 1
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Create bomb special tiles
+    rewardId: coinSmalPack
+    rewardAmount: 15
+  - type: usePerks
+    category: Action
+    period: day
+    needCount: 5
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Use perks in matches
+    rewardId: coinSmalPack
+    rewardAmount: 25
+  - type: playMatches
+    category: Performance
+    period: day
+    needCount: 5
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Play matches
+    rewardId: coinMediumPack
+    rewardAmount: 25
+  - type: winMatches
+    category: Performance
+    period: week
+    needCount: 20
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Win matches
+    rewardId: gemSmalPack
+    rewardAmount: 200
+  - type: earnCoins
+    category: Collection
+    period: week
+    needCount: 1000
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Earn coins
+    rewardId: coinMediumPack
+    rewardAmount: 100
+  - type: matchColorTiles
+    category: Action
+    period: week
+    needCount: 500
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Match tiles of any color
+    rewardId: coinMediumPack
+    rewardAmount: 130
+  - type: createSpecials
+    category: Action
+    period: week
+    needCount: 25
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Create any special tiles
+    rewardId: coinMediumPack
+    rewardAmount: 90
+  - type: dealDamage
+    category: Performance
+    period: week
+    needCount: 2000
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Deal damage to opponents
+    rewardId: coinMediumPack
+    rewardAmount: 220
+  - type: criticalHits
+    category: Performance
+    period: week
+    needCount: 15
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Land critical hits
+    rewardId: coinMediumPack
+    rewardAmount: 90
+  - type: perfectMatches
+    category: Action
+    period: week
+    needCount: 10
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Make 5+ tile matches
+    rewardId: coinMediumPack
+    rewardAmount: 100
+  - type: useGoldHero
+    category: Collection
+    period: week
+    needCount: 5
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Use Gold rarity heroes
+    rewardId: gemSmalPack
+    rewardAmount: 1100
+  - type: winStreak
+    category: Performance
+    period: week
+    needCount: 5
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Win consecutive matches
+    rewardId: coinMediumPack
+    rewardAmount: 10
+  - type: chainReactions
+    category: Action
+    period: week
+    needCount: 30
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Create cascade combos
+    rewardId: coinMediumPack
+    rewardAmount: 200
+  - type: createLightning
+    category: Action
+    period: week
+    needCount: 3
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Create lightning special tiles
+    rewardId: coinMediumPack
+    rewardAmount: 70
+  - type: useDifferentHeroes
+    category: Collection
+    period: week
+    needCount: 4
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: Use different heroes
+    rewardId: gemSmalPack
+    rewardAmount: 1200
+  - type: '-'
+    category: '-'
+    period: day_reward
+    needCount: 0
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: '-'
+    rewardId: gemSmalPack
+    rewardAmount: 200
+  - type: '-'
+    category: '-'
+    period: weekly_reward
+    needCount: 0
+    minLevel: 1
+    maxLevel: 100
+    probability: 100
+    description: '-'
+    rewardId: gemSmalPack
+    rewardAmount: 250
+  dailyBonus:
+  - day: day_1
+    itemId: heroGold
+    amount: 1
+    probability: 100
+  - day: day_2
+    itemId: coinMediumPack
+    amount: 150
+    probability: 100
+  - day: day_3
+    itemId: heroGold
+    amount: 2
+    probability: 100
+  - day: day_4
+    itemId: xpAdvanced
+    amount: 150
+    probability: 100
+  - day: day_5
+    itemId: coinMediumPack
+    amount: 200
+    probability: 100
+  - day: day_6
+    itemId: xpAdvanced
+    amount: 150
+    probability: 100
+  - day: day_7
+    itemId: heroGold
+    amount: 3
+    probability: 100
+  heroTemplates:
+  - id: chr_bronze_001
+    curve: IronGuardBronze
+    name: Knight
+    rarity: bronze
+    boosterBase: booster_hummer_down
+    boosterMid: booster_precision_strike
+    boosterHigh: booster_shockwave
+    color: green
+  - id: chr_bronze_002
+    curve: PaladinBronze
+    name: Paladin
+    rarity: bronze
+    boosterBase: booster_teleport
+    boosterMid: booster_multipler
+    boosterHigh: booster_twin_blast
+    color: purple
+  - id: chr_gold_001
+    curve: WizardGold
+    name: Wizard
+    rarity: gold
+    boosterBase: booster_chaos_sweep
+    boosterMid: booster_lighting_strike
+    boosterHigh: booster_color_cascade
+    color: yellow
+  - id: chr_silver_001
+    curve: BarbarianSilver
+    name: Barbarian
+    rarity: silver
+    boosterBase: booster_power_spark
+    boosterMid: booster_gem_forge
+    boosterHigh: booster_power_crystal
+    color: purple
+  heroCurves:
+  - id: IronGuardBronze
+    levels:
+    - level: 1
+      needExperience: 0
+      needCoins: 0
+      unlock: booster_base_open
+      hp: 120
+      attack: 8
+      armor: 6
+      critChance: 3
+    - level: 2
+      needExperience: 50
+      needCoins: 20
+      unlock: 
+      hp: 125
+      attack: 8
+      armor: 6
+      critChance: 3.1
+    - level: 3
+      needExperience: 105
+      needCoins: 20
+      unlock: 
+      hp: 130
+      attack: 8
+      armor: 7
+      critChance: 3.1
+    - level: 4
+      needExperience: 110
+      needCoins: 30
+      unlock: 
+      hp: 135
+      attack: 9
+      armor: 7
+      critChance: 3.2
+    - level: 5
+      needExperience: 120
+      needCoins: 30
+      unlock: 
+      hp: 140
+      attack: 9
+      armor: 7
+      critChance: 3.2
+    - level: 6
+      needExperience: 130
+      needCoins: 40
+      unlock: 
+      hp: 145
+      attack: 9
+      armor: 8
+      critChance: 3.3
+    - level: 7
+      needExperience: 140
+      needCoins: 50
+      unlock: 
+      hp: 150
+      attack: 9
+      armor: 8
+      critChance: 3.3
+    - level: 8
+      needExperience: 150
+      needCoins: 50
+      unlock: 
+      hp: 155
+      attack: 10
+      armor: 8
+      critChance: 3.4
+    - level: 9
+      needExperience: 170
+      needCoins: 60
+      unlock: 
+      hp: 160
+      attack: 10
+      armor: 9
+      critChance: 3.4
+    - level: 10
+      needExperience: 190
+      needCoins: 80
+      unlock: 
+      hp: 165
+      attack: 10
+      armor: 9
+      critChance: 3.5
+    - level: 11
+      needExperience: 210
+      needCoins: 100
+      unlock: 
+      hp: 170
+      attack: 10
+      armor: 9
+      critChance: 3.5
+    - level: 12
+      needExperience: 230
+      needCoins: 120
+      unlock: 
+      hp: 175
+      attack: 11
+      armor: 9
+      critChance: 3.6
+    - level: 13
+      needExperience: 250
+      needCoins: 150
+      unlock: 
+      hp: 180
+      attack: 11
+      armor: 10
+      critChance: 3.6
+    - level: 14
+      needExperience: 270
+      needCoins: 170
+      unlock: 
+      hp: 185
+      attack: 11
+      armor: 10
+      critChance: 3.7
+    - level: 15
+      needExperience: 290
+      needCoins: 190
+      unlock: 
+      hp: 190
+      attack: 11
+      armor: 10
+      critChance: 3.7
+    - level: 16
+      needExperience: 320
+      needCoins: 210
+      unlock: 
+      hp: 195
+      attack: 12
+      armor: 10
+      critChance: 3.8
+    - level: 17
+      needExperience: 340
+      needCoins: 230
+      unlock: 
+      hp: 201
+      attack: 12
+      armor: 11
+      critChance: 3.8
+    - level: 18
+      needExperience: 370
+      needCoins: 260
+      unlock: 
+      hp: 206
+      attack: 12
+      armor: 11
+      critChance: 3.9
+    - level: 19
+      needExperience: 400
+      needCoins: 280
+      unlock: 
+      hp: 211
+      attack: 12
+      armor: 11
+      critChance: 3.9
+    - level: 20
+      needExperience: 470
+      needCoins: 460
+      unlock: 
+      hp: 216
+      attack: 13
+      armor: 11
+      critChance: 4
+    - level: 21
+      needExperience: 530
+      needCoins: 500
+      unlock: 
+      hp: 221
+      attack: 13
+      armor: 12
+      critChance: 4.1
+    - level: 22
+      needExperience: 570
+      needCoins: 550
+      unlock: 
+      hp: 226
+      attack: 13
+      armor: 12
+      critChance: 4.1
+    - level: 23
+      needExperience: 620
+      needCoins: 610
+      unlock: 
+      hp: 231
+      attack: 13
+      armor: 12
+      critChance: 4.2
+    - level: 24
+      needExperience: 670
+      needCoins: 670
+      unlock: 
+      hp: 236
+      attack: 14
+      armor: 12
+      critChance: 4.2
+    - level: 25
+      needExperience: 720
+      needCoins: 740
+      unlock: 
+      hp: 241
+      attack: 14
+      armor: 13
+      critChance: 4.3
+    - level: 26
+      needExperience: 780
+      needCoins: 810
+      unlock: 
+      hp: 246
+      attack: 14
+      armor: 13
+      critChance: 4.3
+    - level: 27
+      needExperience: 850
+      needCoins: 890
+      unlock: 
+      hp: 251
+      attack: 14
+      armor: 13
+      critChance: 4.4
+    - level: 28
+      needExperience: 910
+      needCoins: 980
+      unlock: 
+      hp: 256
+      attack: 15
+      armor: 13
+      critChance: 4.4
+    - level: 29
+      needExperience: 980
+      needCoins: 1070
+      unlock: 
+      hp: 261
+      attack: 15
+      armor: 14
+      critChance: 4.5
+    - level: 30
+      needExperience: 1060
+      needCoins: 1170
+      unlock: 
+      hp: 266
+      attack: 15
+      armor: 14
+      critChance: 4.5
+    - level: 31
+      needExperience: 1140
+      needCoins: 1280
+      unlock: 
+      hp: 271
+      attack: 15
+      armor: 14
+      critChance: 4.6
+    - level: 32
+      needExperience: 1230
+      needCoins: 1400
+      unlock: 
+      hp: 276
+      attack: 16
+      armor: 14
+      critChance: 4.6
+    - level: 33
+      needExperience: 1320
+      needCoins: 1530
+      unlock: 
+      hp: 281
+      attack: 16
+      armor: 15
+      critChance: 4.7
+    - level: 34
+      needExperience: 1410
+      needCoins: 1670
+      unlock: 
+      hp: 286
+      attack: 16
+      armor: 15
+      critChance: 4.7
+    - level: 35
+      needExperience: 1510
+      needCoins: 1820
+      unlock: 
+      hp: 291
+      attack: 16
+      armor: 15
+      critChance: 4.8
+    - level: 36
+      needExperience: 1620
+      needCoins: 1980
+      unlock: 
+      hp: 296
+      attack: 17
+      armor: 15
+      critChance: 4.8
+    - level: 37
+      needExperience: 1730
+      needCoins: 2150
+      unlock: 
+      hp: 302
+      attack: 17
+      armor: 16
+      critChance: 4.9
+    - level: 38
+      needExperience: 1840
+      needCoins: 2330
+      unlock: 
+      hp: 307
+      attack: 17
+      armor: 16
+      critChance: 4.9
+    - level: 39
+      needExperience: 1960
+      needCoins: 2520
+      unlock: 
+      hp: 312
+      attack: 17
+      armor: 16
+      critChance: 5
+    - level: 40
+      needExperience: 2730
+      needCoins: 3060
+      unlock: 
+      hp: 312
+      attack: 18
+      armor: 16
+      critChance: 5
+    - level: 41
+      needExperience: 2980
+      needCoins: 5000
+      unlock: 
+      hp: 317
+      attack: 18
+      armor: 16
+      critChance: 5.1
+    - level: 42
+      needExperience: 3250
+      needCoins: 5500
+      unlock: 
+      hp: 322
+      attack: 18
+      armor: 17
+      critChance: 5.1
+    - level: 43
+      needExperience: 3530
+      needCoins: 6050
+      unlock: 
+      hp: 327
+      attack: 18
+      armor: 17
+      critChance: 5.2
+    - level: 44
+      needExperience: 3830
+      needCoins: 6660
+      unlock: 
+      hp: 332
+      attack: 19
+      armor: 17
+      critChance: 5.2
+    - level: 45
+      needExperience: 4140
+      needCoins: 7320
+      unlock: 
+      hp: 337
+      attack: 19
+      armor: 17
+      critChance: 5.3
+    - level: 46
+      needExperience: 4470
+      needCoins: 8050
+      unlock: 
+      hp: 342
+      attack: 19
+      armor: 18
+      critChance: 5.3
+    - level: 47
+      needExperience: 4820
+      needCoins: 8850
+      unlock: 
+      hp: 347
+      attack: 19
+      armor: 18
+      critChance: 5.4
+    - level: 48
+      needExperience: 5190
+      needCoins: 9730
+      unlock: 
+      hp: 352
+      attack: 20
+      armor: 18
+      critChance: 5.4
+    - level: 49
+      needExperience: 5590
+      needCoins: 10680
+      unlock: 
+      hp: 357
+      attack: 20
+      armor: 18
+      critChance: 5.5
+    - level: 50
+      needExperience: 6010
+      needCoins: 11720
+      unlock: booster_mid_open
+      hp: 362
+      attack: 20
+      armor: 19
+      critChance: 5.5
+    - level: 51
+      needExperience: 6450
+      needCoins: 12840
+      unlock: 
+      hp: 367
+      attack: 20
+      armor: 19
+      critChance: 5.6
+    - level: 52
+      needExperience: 6920
+      needCoins: 14040
+      unlock: 
+      hp: 372
+      attack: 21
+      armor: 19
+      critChance: 5.6
+    - level: 53
+      needExperience: 7420
+      needCoins: 15330
+      unlock: 
+      hp: 377
+      attack: 21
+      armor: 19
+      critChance: 5.7
+    - level: 54
+      needExperience: 7950
+      needCoins: 16710
+      unlock: 
+      hp: 382
+      attack: 21
+      armor: 20
+      critChance: 5.7
+    - level: 55
+      needExperience: 8510
+      needCoins: 18180
+      unlock: 
+      hp: 387
+      attack: 21
+      armor: 20
+      critChance: 5.8
+    - level: 56
+      needExperience: 9100
+      needCoins: 19750
+      unlock: 
+      hp: 392
+      attack: 22
+      armor: 20
+      critChance: 5.8
+    - level: 57
+      needExperience: 9720
+      needCoins: 21420
+      unlock: 
+      hp: 397
+      attack: 22
+      armor: 20
+      critChance: 5.9
+    - level: 58
+      needExperience: 10370
+      needCoins: 23190
+      unlock: 
+      hp: 403
+      attack: 22
+      armor: 21
+      critChance: 5.9
+    - level: 59
+      needExperience: 11060
+      needCoins: 25060
+      unlock: 
+      hp: 408
+      attack: 22
+      armor: 21
+      critChance: 6
+    - level: 60
+      needExperience: 15540
+      needCoins: 21580
+      unlock: 
+      hp: 408
+      attack: 23
+      armor: 21
+      critChance: 6
+    - level: 61
+      needExperience: 16950
+      needCoins: 22000
+      unlock: 
+      hp: 413
+      attack: 23
+      armor: 21
+      critChance: 6.1
+    - level: 62
+      needExperience: 18430
+      needCoins: 22450
+      unlock: 
+      hp: 418
+      attack: 23
+      armor: 22
+      critChance: 6.1
+    - level: 63
+      needExperience: 19980
+      needCoins: 22900
+      unlock: 
+      hp: 423
+      attack: 23
+      armor: 22
+      critChance: 6.2
+    - level: 64
+      needExperience: 21610
+      needCoins: 23360
+      unlock: 
+      hp: 428
+      attack: 24
+      armor: 22
+      critChance: 6.2
+    - level: 65
+      needExperience: 23320
+      needCoins: 23830
+      unlock: 
+      hp: 433
+      attack: 24
+      armor: 22
+      critChance: 6.3
+    - level: 66
+      needExperience: 25110
+      needCoins: 24310
+      unlock: 
+      hp: 438
+      attack: 24
+      armor: 23
+      critChance: 6.3
+    - level: 67
+      needExperience: 26980
+      needCoins: 24800
+      unlock: 
+      hp: 443
+      attack: 24
+      armor: 23
+      critChance: 6.4
+    - level: 68
+      needExperience: 28940
+      needCoins: 25300
+      unlock: 
+      hp: 448
+      attack: 25
+      armor: 23
+      critChance: 6.4
+    - level: 69
+      needExperience: 30990
+      needCoins: 25810
+      unlock: 
+      hp: 453
+      attack: 25
+      armor: 23
+      critChance: 6.5
+    - level: 70
+      needExperience: 33130
+      needCoins: 26330
+      unlock: 
+      hp: 458
+      attack: 25
+      armor: 24
+      critChance: 6.5
+    - level: 71
+      needExperience: 35370
+      needCoins: 26860
+      unlock: 
+      hp: 463
+      attack: 25
+      armor: 24
+      critChance: 6.6
+    - level: 72
+      needExperience: 37700
+      needCoins: 27400
+      unlock: 
+      hp: 468
+      attack: 26
+      armor: 24
+      critChance: 6.6
+    - level: 73
+      needExperience: 40130
+      needCoins: 27950
+      unlock: 
+      hp: 473
+      attack: 26
+      armor: 24
+      critChance: 6.7
+    - level: 74
+      needExperience: 42660
+      needCoins: 28510
+      unlock: 
+      hp: 478
+      attack: 26
+      armor: 25
+      critChance: 6.7
+    - level: 75
+      needExperience: 45290
+      needCoins: 29080
+      unlock: 
+      hp: 483
+      attack: 26
+      armor: 25
+      critChance: 6.8
+    - level: 76
+      needExperience: 48030
+      needCoins: 29660
+      unlock: 
+      hp: 488
+      attack: 27
+      armor: 25
+      critChance: 6.8
+    - level: 77
+      needExperience: 50880
+      needCoins: 30250
+      unlock: 
+      hp: 493
+      attack: 27
+      armor: 25
+      critChance: 6.9
+    - level: 78
+      needExperience: 53850
+      needCoins: 30850
+      unlock: 
+      hp: 499
+      attack: 27
+      armor: 26
+      critChance: 6.9
+    - level: 79
+      needExperience: 56940
+      needCoins: 31460
+      unlock: 
+      hp: 504
+      attack: 27
+      armor: 26
+      critChance: 7
+    - level: 80
+      needExperience: 88530
+      needCoins: 32050
+      unlock: 
+      hp: 504
+      attack: 28
+      armor: 26
+      critChance: 7
+    - level: 81
+      needExperience: 96570
+      needCoins: 33000
+      unlock: 
+      hp: 509
+      attack: 28
+      armor: 27
+      critChance: 7.1
+    - level: 82
+      needExperience: 105740
+      needCoins: 33660
+      unlock: 
+      hp: 514
+      attack: 29
+      armor: 28
+      critChance: 7.1
+    - level: 83
+      needExperience: 115070
+      needCoins: 34340
+      unlock: 
+      hp: 519
+      attack: 29
+      armor: 28
+      critChance: 7.2
+    - level: 84
+      needExperience: 124570
+      needCoins: 35030
+      unlock: 
+      hp: 524
+      attack: 29
+      armor: 29
+      critChance: 7.2
+    - level: 85
+      needExperience: 134250
+      needCoins: 35730
+      unlock: 
+      hp: 529
+      attack: 30
+      armor: 29
+      critChance: 7.3
+    - level: 86
+      needExperience: 144120
+      needCoins: 36440
+      unlock: 
+      hp: 534
+      attack: 30
+      armor: 30
+      critChance: 7.3
+    - level: 87
+      needExperience: 154170
+      needCoins: 37160
+      unlock: 
+      hp: 539
+      attack: 31
+      armor: 30
+      critChance: 7.4
+    - level: 88
+      needExperience: 164420
+      needCoins: 37890
+      unlock: 
+      hp: 544
+      attack: 31
+      armor: 31
+      critChance: 7.4
+    - level: 89
+      needExperience: 174870
+      needCoins: 38630
+      unlock: 
+      hp: 549
+      attack: 31
+      armor: 31
+      critChance: 7.5
+    - level: 90
+      needExperience: 185520
+      needCoins: 39380
+      unlock: 
+      hp: 554
+      attack: 32
+      armor: 32
+      critChance: 7.5
+    - level: 91
+      needExperience: 196380
+      needCoins: 40140
+      unlock: 
+      hp: 559
+      attack: 32
+      armor: 32
+      critChance: 7.6
+    - level: 92
+      needExperience: 207450
+      needCoins: 40910
+      unlock: 
+      hp: 564
+      attack: 33
+      armor: 33
+      critChance: 7.6
+    - level: 93
+      needExperience: 218740
+      needCoins: 41690
+      unlock: 
+      hp: 569
+      attack: 33
+      armor: 33
+      critChance: 7.7
+    - level: 94
+      needExperience: 230250
+      needCoins: 42480
+      unlock: 
+      hp: 574
+      attack: 33
+      armor: 34
+      critChance: 7.7
+    - level: 95
+      needExperience: 241990
+      needCoins: 43280
+      unlock: 
+      hp: 579
+      attack: 34
+      armor: 34
+      critChance: 7.8
+    - level: 96
+      needExperience: 256120
+      needCoins: 44410
+      unlock: 
+      hp: 585
+      attack: 34
+      armor: 35
+      critChance: 7.8
+    - level: 97
+      needExperience: 271490
+      needCoins: 45300
+      unlock: 
+      hp: 590
+      attack: 35
+      armor: 35
+      critChance: 7.9
+    - level: 98
+      needExperience: 288030
+      needCoins: 46210
+      unlock: 
+      hp: 595
+      attack: 35
+      armor: 35
+      critChance: 7.9
+    - level: 99
+      needExperience: 306810
+      needCoins: 47130
+      unlock: 
+      hp: 600
+      attack: 35
+      armor: 35
+      critChance: 8
+    - level: 100
+      needExperience: 326850
+      needCoins: 48070
+      unlock: booster_high_open
+      hp: 600
+      attack: 35
+      armor: 35
+      critChance: 8
+  - id: PaladinBronze
+    levels:
+    - level: 1
+      needExperience: 0
+      needCoins: 0
+      unlock: booster_base_open
+      hp: 105
+      attack: 12
+      armor: 4
+      critChance: 7
+    - level: 2
+      needExperience: 50
+      needCoins: 20
+      unlock: 
+      hp: 109
+      attack: 12
+      armor: 4
+      critChance: 7.1
+    - level: 3
+      needExperience: 100
+      needCoins: 20
+      unlock: 
+      hp: 113
+      attack: 12
+      armor: 4
+      critChance: 7.3
+    - level: 4
+      needExperience: 110
+      needCoins: 30
+      unlock: 
+      hp: 117
+      attack: 13
+      armor: 4
+      critChance: 7.4
+    - level: 5
+      needExperience: 120
+      needCoins: 30
+      unlock: 
+      hp: 121
+      attack: 13
+      armor: 4
+      critChance: 7.5
+    - level: 6
+      needExperience: 130
+      needCoins: 40
+      unlock: 
+      hp: 125
+      attack: 13
+      armor: 5
+      critChance: 7.6
+    - level: 7
+      needExperience: 140
+      needCoins: 50
+      unlock: 
+      hp: 129
+      attack: 14
+      armor: 5
+      critChance: 7.8
+    - level: 8
+      needExperience: 150
+      needCoins: 50
+      unlock: 
+      hp: 133
+      attack: 14
+      armor: 5
+      critChance: 7.9
+    - level: 9
+      needExperience: 170
+      needCoins: 60
+      unlock: 
+      hp: 137
+      attack: 14
+      armor: 5
+      critChance: 8
+    - level: 10
+      needExperience: 190
+      needCoins: 80
+      unlock: 
+      hp: 141
+      attack: 15
+      armor: 5
+      critChance: 8.1
+    - level: 11
+      needExperience: 210
+      needCoins: 100
+      unlock: 
+      hp: 145
+      attack: 15
+      armor: 5
+      critChance: 8.3
+    - level: 12
+      needExperience: 230
+      needCoins: 120
+      unlock: 
+      hp: 149
+      attack: 15
+      armor: 6
+      critChance: 8.4
+    - level: 13
+      needExperience: 250
+      needCoins: 150
+      unlock: 
+      hp: 153
+      attack: 16
+      armor: 6
+      critChance: 8.5
+    - level: 14
+      needExperience: 270
+      needCoins: 170
+      unlock: 
+      hp: 157
+      attack: 16
+      armor: 6
+      critChance: 8.6
+    - level: 15
+      needExperience: 290
+      needCoins: 190
+      unlock: 
+      hp: 161
+      attack: 16
+      armor: 6
+      critChance: 8.8
+    - level: 16
+      needExperience: 320
+      needCoins: 210
+      unlock: 
+      hp: 165
+      attack: 17
+      armor: 6
+      critChance: 8.9
+    - level: 17
+      needExperience: 340
+      needCoins: 230
+      unlock: 
+      hp: 173
+      attack: 17
+      armor: 6
+      critChance: 9
+    - level: 18
+      needExperience: 370
+      needCoins: 260
+      unlock: 
+      hp: 177
+      attack: 18
+      armor: 7
+      critChance: 9.1
+    - level: 19
+      needExperience: 400
+      needCoins: 280
+      unlock: 
+      hp: 185
+      attack: 19
+      armor: 7
+      critChance: 9.3
+    - level: 20
+      needExperience: 470
+      needCoins: 460
+      unlock: 
+      hp: 189
+      attack: 20
+      armor: 7
+      critChance: 9.5
+    - level: 21
+      needExperience: 530
+      needCoins: 500
+      unlock: 
+      hp: 193
+      attack: 20
+      armor: 7
+      critChance: 9.7
+    - level: 22
+      needExperience: 570
+      needCoins: 550
+      unlock: 
+      hp: 197
+      attack: 21
+      armor: 7
+      critChance: 9.8
+    - level: 23
+      needExperience: 620
+      needCoins: 610
+      unlock: 
+      hp: 201
+      attack: 21
+      armor: 7
+      critChance: 10
+    - level: 24
+      needExperience: 670
+      needCoins: 670
+      unlock: 
+      hp: 205
+      attack: 21
+      armor: 8
+      critChance: 10.1
+    - level: 25
+      needExperience: 720
+      needCoins: 740
+      unlock: 
+      hp: 209
+      attack: 22
+      armor: 8
+      critChance: 10.3
+    - level: 26
+      needExperience: 780
+      needCoins: 810
+      unlock: 
+      hp: 213
+      attack: 22
+      armor: 8
+      critChance: 10.4
+    - level: 27
+      needExperience: 850
+      needCoins: 890
+      unlock: 
+      hp: 217
+      attack: 22
+      armor: 8
+      critChance: 10.6
+    - level: 28
+      needExperience: 910
+      needCoins: 980
+      unlock: 
+      hp: 221
+      attack: 23
+      armor: 8
+      critChance: 10.7
+    - level: 29
+      needExperience: 980
+      needCoins: 1070
+      unlock: 
+      hp: 225
+      attack: 23
+      armor: 8
+      critChance: 10.9
+    - level: 30
+      needExperience: 1060
+      needCoins: 1170
+      unlock: 
+      hp: 229
+      attack: 23
+      armor: 9
+      critChance: 11
+    - level: 31
+      needExperience: 1140
+      needCoins: 1280
+      unlock: 
+      hp: 233
+      attack: 24
+      armor: 9
+      critChance: 11.2
+    - level: 32
+      needExperience: 1230
+      needCoins: 1400
+      unlock: 
+      hp: 237
+      attack: 24
+      armor: 9
+      critChance: 11.3
+    - level: 33
+      needExperience: 1320
+      needCoins: 1530
+      unlock: 
+      hp: 241
+      attack: 24
+      armor: 9
+      critChance: 11.5
+    - level: 34
+      needExperience: 1410
+      needCoins: 1670
+      unlock: 
+      hp: 245
+      attack: 25
+      armor: 9
+      critChance: 11.6
+    - level: 35
+      needExperience: 1510
+      needCoins: 1820
+      unlock: 
+      hp: 249
+      attack: 25
+      armor: 9
+      critChance: 11.8
+    - level: 36
+      needExperience: 1620
+      needCoins: 1980
+      unlock: 
+      hp: 253
+      attack: 25
+      armor: 10
+      critChance: 11.9
+    - level: 37
+      needExperience: 1730
+      needCoins: 2150
+      unlock: 
+      hp: 261
+      attack: 26
+      armor: 10
+      critChance: 12.1
+    - level: 38
+      needExperience: 1840
+      needCoins: 2330
+      unlock: 
+      hp: 265
+      attack: 26
+      armor: 10
+      critChance: 12.2
+    - level: 39
+      needExperience: 1960
+      needCoins: 2520
+      unlock: 
+      hp: 269
+      attack: 27
+      armor: 10
+      critChance: 12.4
+    - level: 40
+      needExperience: 2730
+      needCoins: 3060
+      unlock: 
+      hp: 273
+      attack: 28
+      armor: 10
+      critChance: 12.5
+    - level: 41
+      needExperience: 2980
+      needCoins: 5000
+      unlock: 
+      hp: 277
+      attack: 28
+      armor: 10
+      critChance: 12.7
+    - level: 42
+      needExperience: 3250
+      needCoins: 5500
+      unlock: 
+      hp: 281
+      attack: 28
+      armor: 10
+      critChance: 12.8
+    - level: 43
+      needExperience: 3530
+      needCoins: 6050
+      unlock: 
+      hp: 285
+      attack: 29
+      armor: 11
+      critChance: 13
+    - level: 44
+      needExperience: 3830
+      needCoins: 6660
+      unlock: 
+      hp: 289
+      attack: 29
+      armor: 11
+      critChance: 13.1
+    - level: 45
+      needExperience: 4140
+      needCoins: 7320
+      unlock: 
+      hp: 293
+      attack: 29
+      armor: 11
+      critChance: 13.3
+    - level: 46
+      needExperience: 4470
+      needCoins: 8050
+      unlock: 
+      hp: 297
+      attack: 30
+      armor: 11
+      critChance: 13.4
+    - level: 47
+      needExperience: 4820
+      needCoins: 8850
+      unlock: 
+      hp: 301
+      attack: 30
+      armor: 11
+      critChance: 13.6
+    - level: 48
+      needExperience: 5190
+      needCoins: 9730
+      unlock: 
+      hp: 305
+      attack: 30
+      armor: 11
+      critChance: 13.7
+    - level: 49
+      needExperience: 5590
+      needCoins: 10680
+      unlock: 
+      hp: 309
+      attack: 31
+      armor: 12
+      critChance: 13.9
+    - level: 50
+      needExperience: 6010
+      needCoins: 11720
+      unlock: booster_mid_open
+      hp: 313
+      attack: 31
+      armor: 12
+      critChance: 14
+    - level: 51
+      needExperience: 6450
+      needCoins: 12840
+      unlock: 
+      hp: 317
+      attack: 31
+      armor: 12
+      critChance: 14.2
+    - level: 52
+      needExperience: 6920
+      needCoins: 14040
+      unlock: 
+      hp: 321
+      attack: 32
+      armor: 12
+      critChance: 14.3
+    - level: 53
+      needExperience: 7420
+      needCoins: 15330
+      unlock: 
+      hp: 325
+      attack: 32
+      armor: 12
+      critChance: 14.5
+    - level: 54
+      needExperience: 7950
+      needCoins: 16710
+      unlock: 
+      hp: 329
+      attack: 32
+      armor: 12
+      critChance: 14.6
+    - level: 55
+      needExperience: 8510
+      needCoins: 18180
+      unlock: 
+      hp: 333
+      attack: 33
+      armor: 13
+      critChance: 14.8
+    - level: 56
+      needExperience: 9100
+      needCoins: 19750
+      unlock: 
+      hp: 337
+      attack: 33
+      armor: 13
+      critChance: 14.9
+    - level: 57
+      needExperience: 9720
+      needCoins: 21420
+      unlock: 
+      hp: 341
+      attack: 34
+      armor: 13
+      critChance: 15.1
+    - level: 58
+      needExperience: 10370
+      needCoins: 23190
+      unlock: 
+      hp: 349
+      attack: 34
+      armor: 13
+      critChance: 15.2
+    - level: 59
+      needExperience: 11060
+      needCoins: 25060
+      unlock: 
+      hp: 353
+      attack: 35
+      armor: 13
+      critChance: 15.4
+    - level: 60
+      needExperience: 15540
+      needCoins: 21580
+      unlock: 
+      hp: 357
+      attack: 36
+      armor: 13
+      critChance: 15.5
+    - level: 61
+      needExperience: 16950
+      needCoins: 22000
+      unlock: 
+      hp: 361
+      attack: 36
+      armor: 13
+      critChance: 15.7
+    - level: 62
+      needExperience: 18430
+      needCoins: 22450
+      unlock: 
+      hp: 365
+      attack: 37
+      armor: 14
+      critChance: 15.8
+    - level: 63
+      needExperience: 19980
+      needCoins: 22900
+      unlock: 
+      hp: 369
+      attack: 37
+      armor: 14
+      critChance: 16
+    - level: 64
+      needExperience: 21610
+      needCoins: 23360
+      unlock: 
+      hp: 373
+      attack: 37
+      armor: 14
+      critChance: 16.1
+    - level: 65
+      needExperience: 23320
+      needCoins: 23830
+      unlock: 
+      hp: 377
+      attack: 38
+      armor: 14
+      critChance: 16.3
+    - level: 66
+      needExperience: 25110
+      needCoins: 24310
+      unlock: 
+      hp: 381
+      attack: 38
+      armor: 14
+      critChance: 16.4
+    - level: 67
+      needExperience: 26980
+      needCoins: 24800
+      unlock: 
+      hp: 385
+      attack: 38
+      armor: 14
+      critChance: 16.6
+    - level: 68
+      needExperience: 28940
+      needCoins: 25300
+      unlock: 
+      hp: 389
+      attack: 39
+      armor: 15
+      critChance: 16.7
+    - level: 69
+      needExperience: 30990
+      needCoins: 25810
+      unlock: 
+      hp: 393
+      attack: 39
+      armor: 15
+      critChance: 16.9
+    - level: 70
+      needExperience: 33130
+      needCoins: 26330
+      unlock: 
+      hp: 397
+      attack: 39
+      armor: 15
+      critChance: 17
+    - level: 71
+      needExperience: 35370
+      needCoins: 26860
+      unlock: 
+      hp: 401
+      attack: 40
+      armor: 15
+      critChance: 17.2
+    - level: 72
+      needExperience: 37700
+      needCoins: 27400
+      unlock: 
+      hp: 405
+      attack: 40
+      armor: 15
+      critChance: 17.3
+    - level: 73
+      needExperience: 40130
+      needCoins: 27950
+      unlock: 
+      hp: 409
+      attack: 40
+      armor: 15
+      critChance: 17.5
+    - level: 74
+      needExperience: 42660
+      needCoins: 28510
+      unlock: 
+      hp: 413
+      attack: 41
+      armor: 16
+      critChance: 17.6
+    - level: 75
+      needExperience: 45290
+      needCoins: 29080
+      unlock: 
+      hp: 417
+      attack: 41
+      armor: 16
+      critChance: 17.8
+    - level: 76
+      needExperience: 48030
+      needCoins: 29660
+      unlock: 
+      hp: 421
+      attack: 42
+      armor: 16
+      critChance: 17.9
+    - level: 77
+      needExperience: 50880
+      needCoins: 30250
+      unlock: 
+      hp: 425
+      attack: 42
+      armor: 16
+      critChance: 18.1
+    - level: 78
+      needExperience: 53850
+      needCoins: 30850
+      unlock: 
+      hp: 433
+      attack: 43
+      armor: 16
+      critChance: 18.2
+    - level: 79
+      needExperience: 56940
+      needCoins: 31460
+      unlock: 
+      hp: 437
+      attack: 43
+      armor: 16
+      critChance: 18.4
+    - level: 80
+      needExperience: 88530
+      needCoins: 32050
+      unlock: 
+      hp: 441
+      attack: 44
+      armor: 16
+      critChance: 18.5
+    - level: 81
+      needExperience: 96570
+      needCoins: 33000
+      unlock: 
+      hp: 445
+      attack: 44
+      armor: 16
+      critChance: 18.7
+    - level: 82
+      needExperience: 105740
+      needCoins: 33660
+      unlock: 
+      hp: 449
+      attack: 45
+      armor: 17
+      critChance: 18.8
+    - level: 83
+      needExperience: 115070
+      needCoins: 34340
+      unlock: 
+      hp: 453
+      attack: 45
+      armor: 17
+      critChance: 18.9
+    - level: 84
+      needExperience: 124570
+      needCoins: 35030
+      unlock: 
+      hp: 457
+      attack: 46
+      armor: 17
+      critChance: 19
+    - level: 85
+      needExperience: 134250
+      needCoins: 35730
+      unlock: 
+      hp: 461
+      attack: 46
+      armor: 17
+      critChance: 19.1
+    - level: 86
+      needExperience: 144120
+      needCoins: 36440
+      unlock: 
+      hp: 465
+      attack: 47
+      armor: 17
+      critChance: 19.2
+    - level: 87
+      needExperience: 154170
+      needCoins: 37160
+      unlock: 
+      hp: 469
+      attack: 47
+      armor: 18
+      critChance: 19.3
+    - level: 88
+      needExperience: 164420
+      needCoins: 37890
+      unlock: 
+      hp: 473
+      attack: 48
+      armor: 18
+      critChance: 19.4
+    - level: 89
+      needExperience: 174870
+      needCoins: 38630
+      unlock: 
+      hp: 477
+      attack: 48
+      armor: 18
+      critChance: 19.5
+    - level: 90
+      needExperience: 185520
+      needCoins: 39380
+      unlock: 
+      hp: 481
+      attack: 49
+      armor: 18
+      critChance: 19.6
+    - level: 91
+      needExperience: 196380
+      needCoins: 40140
+      unlock: 
+      hp: 485
+      attack: 49
+      armor: 18
+      critChance: 19.7
+    - level: 92
+      needExperience: 207450
+      needCoins: 40910
+      unlock: 
+      hp: 489
+      attack: 50
+      armor: 19
+      critChance: 19.8
+    - level: 93
+      needExperience: 218740
+      needCoins: 41690
+      unlock: 
+      hp: 493
+      attack: 50
+      armor: 19
+      critChance: 19.9
+    - level: 94
+      needExperience: 230250
+      needCoins: 42480
+      unlock: 
+      hp: 497
+      attack: 51
+      armor: 19
+      critChance: 20
+    - level: 95
+      needExperience: 241990
+      needCoins: 43280
+      unlock: 
+      hp: 501
+      attack: 52
+      armor: 19
+      critChance: 20
+    - level: 96
+      needExperience: 256120
+      needCoins: 44410
+      unlock: 
+      hp: 505
+      attack: 52
+      armor: 19
+      critChance: 20
+    - level: 97
+      needExperience: 271490
+      needCoins: 45300
+      unlock: 
+      hp: 513
+      attack: 53
+      armor: 20
+      critChance: 20
+    - level: 98
+      needExperience: 288030
+      needCoins: 46210
+      unlock: 
+      hp: 517
+      attack: 54
+      armor: 20
+      critChance: 20
+    - level: 99
+      needExperience: 306810
+      needCoins: 47130
+      unlock: 
+      hp: 521
+      attack: 54
+      armor: 20
+      critChance: 20
+    - level: 100
+      needExperience: 326850
+      needCoins: 48070
+      unlock: booster_high_open
+      hp: 525
+      attack: 55
+      armor: 20
+      critChance: 20
+  - id: BarbarianSilver
+    levels:
+    - level: 1
+      needExperience: 0
+      needCoins: 0
+      unlock: booster_base_open
+      hp: 110
+      attack: 18
+      armor: 5
+      critChance: 8
+    - level: 2
+      needExperience: 50
+      needCoins: 20
+      unlock: 
+      hp: 114
+      attack: 18
+      armor: 5
+      critChance: 8.2
+    - level: 3
+      needExperience: 100
+      needCoins: 20
+      unlock: 
+      hp: 118
+      attack: 19
+      armor: 5
+      critChance: 8.3
+    - level: 4
+      needExperience: 110
+      needCoins: 30
+      unlock: 
+      hp: 122
+      attack: 19
+      armor: 5
+      critChance: 8.5
+    - level: 5
+      needExperience: 120
+      needCoins: 30
+      unlock: 
+      hp: 126
+      attack: 20
+      armor: 5
+      critChance: 8.6
+    - level: 6
+      needExperience: 130
+      needCoins: 40
+      unlock: 
+      hp: 130
+      attack: 20
+      armor: 6
+      critChance: 8.8
+    - level: 7
+      needExperience: 140
+      needCoins: 50
+      unlock: 
+      hp: 134
+      attack: 21
+      armor: 6
+      critChance: 8.9
+    - level: 8
+      needExperience: 150
+      needCoins: 50
+      unlock: 
+      hp: 138
+      attack: 21
+      armor: 6
+      critChance: 9.1
+    - level: 9
+      needExperience: 170
+      needCoins: 60
+      unlock: 
+      hp: 142
+      attack: 22
+      armor: 6
+      critChance: 9.2
+    - level: 10
+      needExperience: 190
+      needCoins: 80
+      unlock: 
+      hp: 146
+      attack: 22
+      armor: 6
+      critChance: 9.4
+    - level: 11
+      needExperience: 210
+      needCoins: 100
+      unlock: 
+      hp: 150
+      attack: 23
+      armor: 6
+      critChance: 9.5
+    - level: 12
+      needExperience: 230
+      needCoins: 120
+      unlock: 
+      hp: 154
+      attack: 23
+      armor: 7
+      critChance: 9.7
+    - level: 13
+      needExperience: 250
+      needCoins: 150
+      unlock: 
+      hp: 158
+      attack: 24
+      armor: 7
+      critChance: 9.8
+    - level: 14
+      needExperience: 270
+      needCoins: 170
+      unlock: 
+      hp: 162
+      attack: 24
+      armor: 7
+      critChance: 10
+    - level: 15
+      needExperience: 290
+      needCoins: 190
+      unlock: 
+      hp: 166
+      attack: 25
+      armor: 7
+      critChance: 10.1
+    - level: 16
+      needExperience: 320
+      needCoins: 210
+      unlock: 
+      hp: 170
+      attack: 25
+      armor: 7
+      critChance: 10.3
+    - level: 17
+      needExperience: 340
+      needCoins: 230
+      unlock: 
+      hp: 178
+      attack: 26
+      armor: 7
+      critChance: 10.4
+    - level: 18
+      needExperience: 370
+      needCoins: 260
+      unlock: 
+      hp: 182
+      attack: 27
+      armor: 8
+      critChance: 10.6
+    - level: 19
+      needExperience: 400
+      needCoins: 280
+      unlock: 
+      hp: 190
+      attack: 28
+      armor: 8
+      critChance: 10.7
+    - level: 20
+      needExperience: 470
+      needCoins: 460
+      unlock: 
+      hp: 198
+      attack: 29
+      armor: 8
+      critChance: 11
+    - level: 21
+      needExperience: 530
+      needCoins: 500
+      unlock: 
+      hp: 202
+      attack: 29
+      armor: 8
+      critChance: 11.2
+    - level: 22
+      needExperience: 570
+      needCoins: 550
+      unlock: 
+      hp: 206
+      attack: 30
+      armor: 8
+      critChance: 11.3
+    - level: 23
+      needExperience: 620
+      needCoins: 610
+      unlock: 
+      hp: 210
+      attack: 30
+      armor: 8
+      critChance: 11.5
+    - level: 24
+      needExperience: 670
+      needCoins: 670
+      unlock: 
+      hp: 214
+      attack: 31
+      armor: 9
+      critChance: 11.6
+    - level: 25
+      needExperience: 720
+      needCoins: 740
+      unlock: 
+      hp: 218
+      attack: 31
+      armor: 9
+      critChance: 11.8
+    - level: 26
+      needExperience: 780
+      needCoins: 810
+      unlock: 
+      hp: 222
+      attack: 32
+      armor: 9
+      critChance: 11.9
+    - level: 27
+      needExperience: 850
+      needCoins: 890
+      unlock: 
+      hp: 226
+      attack: 32
+      armor: 9
+      critChance: 12.1
+    - level: 28
+      needExperience: 910
+      needCoins: 980
+      unlock: 
+      hp: 230
+      attack: 33
+      armor: 9
+      critChance: 12.2
+    - level: 29
+      needExperience: 980
+      needCoins: 1070
+      unlock: 
+      hp: 234
+      attack: 33
+      armor: 9
+      critChance: 12.4
+    - level: 30
+      needExperience: 1060
+      needCoins: 1170
+      unlock: 
+      hp: 238
+      attack: 34
+      armor: 10
+      critChance: 12.5
+    - level: 31
+      needExperience: 1140
+      needCoins: 1280
+      unlock: 
+      hp: 242
+      attack: 34
+      armor: 10
+      critChance: 12.7
+    - level: 32
+      needExperience: 1230
+      needCoins: 1400
+      unlock: 
+      hp: 246
+      attack: 35
+      armor: 10
+      critChance: 12.8
+    - level: 33
+      needExperience: 1320
+      needCoins: 1530
+      unlock: 
+      hp: 250
+      attack: 35
+      armor: 10
+      critChance: 13
+    - level: 34
+      needExperience: 1410
+      needCoins: 1670
+      unlock: 
+      hp: 254
+      attack: 36
+      armor: 10
+      critChance: 13.1
+    - level: 35
+      needExperience: 1510
+      needCoins: 1820
+      unlock: 
+      hp: 258
+      attack: 36
+      armor: 10
+      critChance: 13.3
+    - level: 36
+      needExperience: 1620
+      needCoins: 1980
+      unlock: 
+      hp: 262
+      attack: 37
+      armor: 11
+      critChance: 13.4
+    - level: 37
+      needExperience: 1730
+      needCoins: 2150
+      unlock: 
+      hp: 270
+      attack: 38
+      armor: 11
+      critChance: 13.6
+    - level: 38
+      needExperience: 1840
+      needCoins: 2330
+      unlock: 
+      hp: 274
+      attack: 38
+      armor: 11
+      critChance: 13.7
+    - level: 39
+      needExperience: 1960
+      needCoins: 2520
+      unlock: 
+      hp: 282
+      attack: 39
+      armor: 11
+      critChance: 13.9
+    - level: 40
+      needExperience: 2730
+      needCoins: 3060
+      unlock: 
+      hp: 286
+      attack: 40
+      armor: 11
+      critChance: 14
+    - level: 41
+      needExperience: 2980
+      needCoins: 5000
+      unlock: 
+      hp: 290
+      attack: 40
+      armor: 11
+      critChance: 14.2
+    - level: 42
+      needExperience: 3250
+      needCoins: 5500
+      unlock: 
+      hp: 294
+      attack: 41
+      armor: 11
+      critChance: 14.3
+    - level: 43
+      needExperience: 3530
+      needCoins: 6050
+      unlock: 
+      hp: 298
+      attack: 41
+      armor: 12
+      critChance: 14.5
+    - level: 44
+      needExperience: 3830
+      needCoins: 6660
+      unlock: 
+      hp: 302
+      attack: 42
+      armor: 12
+      critChance: 14.6
+    - level: 45
+      needExperience: 4140
+      needCoins: 7320
+      unlock: 
+      hp: 306
+      attack: 42
+      armor: 12
+      critChance: 14.8
+    - level: 46
+      needExperience: 4470
+      needCoins: 8050
+      unlock: 
+      hp: 310
+      attack: 43
+      armor: 12
+      critChance: 14.9
+    - level: 47
+      needExperience: 4820
+      needCoins: 8850
+      unlock: 
+      hp: 314
+      attack: 43
+      armor: 12
+      critChance: 15.1
+    - level: 48
+      needExperience: 5190
+      needCoins: 9730
+      unlock: 
+      hp: 318
+      attack: 44
+      armor: 12
+      critChance: 15.2
+    - level: 49
+      needExperience: 5590
+      needCoins: 10680
+      unlock: 
+      hp: 322
+      attack: 44
+      armor: 13
+      critChance: 15.4
+    - level: 50
+      needExperience: 6010
+      needCoins: 11720
+      unlock: booster_mid_open
+      hp: 326
+      attack: 45
+      armor: 13
+      critChance: 15.5
+    - level: 51
+      needExperience: 6450
+      needCoins: 12840
+      unlock: 
+      hp: 330
+      attack: 45
+      armor: 13
+      critChance: 15.7
+    - level: 52
+      needExperience: 6920
+      needCoins: 14040
+      unlock: 
+      hp: 334
+      attack: 46
+      armor: 13
+      critChance: 15.8
+    - level: 53
+      needExperience: 7420
+      needCoins: 15330
+      unlock: 
+      hp: 338
+      attack: 46
+      armor: 13
+      critChance: 16
+    - level: 54
+      needExperience: 7950
+      needCoins: 16710
+      unlock: 
+      hp: 342
+      attack: 47
+      armor: 13
+      critChance: 16.1
+    - level: 55
+      needExperience: 8510
+      needCoins: 18180
+      unlock: 
+      hp: 346
+      attack: 47
+      armor: 14
+      critChance: 16.3
+    - level: 56
+      needExperience: 9100
+      needCoins: 19750
+      unlock: 
+      hp: 350
+      attack: 48
+      armor: 14
+      critChance: 16.4
+    - level: 57
+      needExperience: 9720
+      needCoins: 21420
+      unlock: 
+      hp: 354
+      attack: 49
+      armor: 14
+      critChance: 16.6
+    - level: 58
+      needExperience: 10370
+      needCoins: 23190
+      unlock: 
+      hp: 362
+      attack: 49
+      armor: 14
+      critChance: 16.7
+    - level: 59
+      needExperience: 11060
+      needCoins: 25060
+      unlock: 
+      hp: 366
+      attack: 50
+      armor: 14
+      critChance: 16.9
+    - level: 60
+      needExperience: 15540
+      needCoins: 21580
+      unlock: 
+      hp: 374
+      attack: 51
+      armor: 14
+      critChance: 17
+    - level: 61
+      needExperience: 16950
+      needCoins: 22000
+      unlock: 
+      hp: 378
+      attack: 51
+      armor: 14
+      critChance: 17.3
+    - level: 62
+      needExperience: 18430
+      needCoins: 22450
+      unlock: 
+      hp: 382
+      attack: 52
+      armor: 15
+      critChance: 17.5
+    - level: 63
+      needExperience: 19980
+      needCoins: 22900
+      unlock: 
+      hp: 386
+      attack: 52
+      armor: 15
+      critChance: 17.7
+    - level: 64
+      needExperience: 21610
+      needCoins: 23360
+      unlock: 
+      hp: 390
+      attack: 53
+      armor: 15
+      critChance: 17.9
+    - level: 65
+      needExperience: 23320
+      needCoins: 23830
+      unlock: 
+      hp: 394
+      attack: 53
+      armor: 15
+      critChance: 18.1
+    - level: 66
+      needExperience: 25110
+      needCoins: 24310
+      unlock: 
+      hp: 398
+      attack: 54
+      armor: 15
+      critChance: 18.3
+    - level: 67
+      needExperience: 26980
+      needCoins: 24800
+      unlock: 
+      hp: 402
+      attack: 54
+      armor: 15
+      critChance: 18.5
+    - level: 68
+      needExperience: 28940
+      needCoins: 25300
+      unlock: 
+      hp: 406
+      attack: 55
+      armor: 16
+      critChance: 18.7
+    - level: 69
+      needExperience: 30990
+      needCoins: 25810
+      unlock: 
+      hp: 410
+      attack: 55
+      armor: 16
+      critChance: 18.9
+    - level: 70
+      needExperience: 33130
+      needCoins: 26330
+      unlock: 
+      hp: 414
+      attack: 56
+      armor: 16
+      critChance: 19.1
+    - level: 71
+      needExperience: 35370
+      needCoins: 26860
+      unlock: 
+      hp: 418
+      attack: 56
+      armor: 16
+      critChance: 19.3
+    - level: 72
+      needExperience: 37700
+      needCoins: 27400
+      unlock: 
+      hp: 422
+      attack: 57
+      armor: 16
+      critChance: 19.5
+    - level: 73
+      needExperience: 40130
+      needCoins: 27950
+      unlock: 
+      hp: 426
+      attack: 57
+      armor: 16
+      critChance: 19.7
+    - level: 74
+      needExperience: 42660
+      needCoins: 28510
+      unlock: 
+      hp: 430
+      attack: 58
+      armor: 17
+      critChance: 19.9
+    - level: 75
+      needExperience: 45290
+      needCoins: 29080
+      unlock: 
+      hp: 434
+      attack: 58
+      armor: 17
+      critChance: 20.1
+    - level: 76
+      needExperience: 48030
+      needCoins: 29660
+      unlock: 
+      hp: 438
+      attack: 59
+      armor: 17
+      critChance: 20.3
+    - level: 77
+      needExperience: 50880
+      needCoins: 30250
+      unlock: 
+      hp: 442
+      attack: 60
+      armor: 17
+      critChance: 20.5
+    - level: 78
+      needExperience: 53850
+      needCoins: 30850
+      unlock: 
+      hp: 450
+      attack: 60
+      armor: 17
+      critChance: 20.7
+    - level: 79
+      needExperience: 56940
+      needCoins: 31460
+      unlock: 
+      hp: 454
+      attack: 61
+      armor: 17
+      critChance: 20.9
+    - level: 80
+      needExperience: 88530
+      needCoins: 32050
+      unlock: 
+      hp: 462
+      attack: 62
+      armor: 17
+      critChance: 21
+    - level: 81
+      needExperience: 96570
+      needCoins: 33000
+      unlock: 
+      hp: 466
+      attack: 62
+      armor: 17
+      critChance: 21.2
+    - level: 82
+      needExperience: 105740
+      needCoins: 33660
+      unlock: 
+      hp: 470
+      attack: 63
+      armor: 18
+      critChance: 21.3
+    - level: 83
+      needExperience: 115070
+      needCoins: 34340
+      unlock: 
+      hp: 474
+      attack: 64
+      armor: 18
+      critChance: 21.5
+    - level: 84
+      needExperience: 124570
+      needCoins: 35030
+      unlock: 
+      hp: 478
+      attack: 64
+      armor: 18
+      critChance: 21.6
+    - level: 85
+      needExperience: 134250
+      needCoins: 35730
+      unlock: 
+      hp: 482
+      attack: 65
+      armor: 18
+      critChance: 21.8
+    - level: 86
+      needExperience: 144120
+      needCoins: 36440
+      unlock: 
+      hp: 486
+      attack: 66
+      armor: 18
+      critChance: 21.9
+    - level: 87
+      needExperience: 154170
+      needCoins: 37160
+      unlock: 
+      hp: 490
+      attack: 66
+      armor: 18
+      critChance: 22.1
+    - level: 88
+      needExperience: 164420
+      needCoins: 37890
+      unlock: 
+      hp: 494
+      attack: 67
+      armor: 19
+      critChance: 22.2
+    - level: 89
+      needExperience: 174870
+      needCoins: 38630
+      unlock: 
+      hp: 498
+      attack: 68
+      armor: 19
+      critChance: 22.4
+    - level: 90
+      needExperience: 185520
+      needCoins: 39380
+      unlock: 
+      hp: 502
+      attack: 68
+      armor: 19
+      critChance: 22.5
+    - level: 91
+      needExperience: 196380
+      needCoins: 40140
+      unlock: 
+      hp: 506
+      attack: 69
+      armor: 19
+      critChance: 22.7
+    - level: 92
+      needExperience: 207450
+      needCoins: 40910
+      unlock: 
+      hp: 510
+      attack: 70
+      armor: 19
+      critChance: 22.8
+    - level: 93
+      needExperience: 218740
+      needCoins: 41690
+      unlock: 
+      hp: 514
+      attack: 70
+      armor: 19
+      critChance: 23
+    - level: 94
+      needExperience: 230250
+      needCoins: 42480
+      unlock: 
+      hp: 518
+      attack: 71
+      armor: 20
+      critChance: 23.1
+    - level: 95
+      needExperience: 241990
+      needCoins: 43280
+      unlock: 
+      hp: 522
+      attack: 72
+      armor: 20
+      critChance: 23.3
+    - level: 96
+      needExperience: 256120
+      needCoins: 44410
+      unlock: 
+      hp: 526
+      attack: 73
+      armor: 20
+      critChance: 23.4
+    - level: 97
+      needExperience: 271490
+      needCoins: 45300
+      unlock: 
+      hp: 534
+      attack: 73
+      armor: 20
+      critChance: 23.6
+    - level: 98
+      needExperience: 288030
+      needCoins: 46210
+      unlock: 
+      hp: 538
+      attack: 74
+      armor: 20
+      critChance: 23.7
+    - level: 99
+      needExperience: 306810
+      needCoins: 47130
+      unlock: 
+      hp: 546
+      attack: 74
+      armor: 20
+      critChance: 23.9
+    - level: 100
+      needExperience: 326850
+      needCoins: 48070
+      unlock: booster_high_open
+      hp: 550
+      attack: 75
+      armor: 20
+      critChance: 24
+  - id: WizardGold
+    levels:
+    - level: 1
+      needExperience: 0
+      needCoins: 0
+      unlock: booster_base_open
+      hp: 130
+      attack: 25
+      armor: 7
+      critChance: 9
+    - level: 2
+      needExperience: 50
+      needCoins: 20
+      unlock: 
+      hp: 135
+      attack: 26
+      armor: 7
+      critChance: 9.2
+    - level: 3
+      needExperience: 100
+      needCoins: 20
+      unlock: 
+      hp: 140
+      attack: 26
+      armor: 7
+      critChance: 9.4
+    - level: 4
+      needExperience: 110
+      needCoins: 30
+      unlock: 
+      hp: 145
+      attack: 27
+      armor: 8
+      critChance: 9.6
+    - level: 5
+      needExperience: 120
+      needCoins: 30
+      unlock: 
+      hp: 150
+      attack: 28
+      armor: 8
+      critChance: 9.8
+    - level: 6
+      needExperience: 130
+      needCoins: 40
+      unlock: 
+      hp: 155
+      attack: 28
+      armor: 8
+      critChance: 10
+    - level: 7
+      needExperience: 140
+      needCoins: 50
+      unlock: 
+      hp: 160
+      attack: 29
+      armor: 8
+      critChance: 10.2
+    - level: 8
+      needExperience: 150
+      needCoins: 50
+      unlock: 
+      hp: 165
+      attack: 30
+      armor: 8
+      critChance: 10.4
+    - level: 9
+      needExperience: 170
+      needCoins: 60
+      unlock: 
+      hp: 170
+      attack: 30
+      armor: 9
+      critChance: 10.6
+    - level: 10
+      needExperience: 190
+      needCoins: 80
+      unlock: 
+      hp: 175
+      attack: 31
+      armor: 9
+      critChance: 10.8
+    - level: 11
+      needExperience: 210
+      needCoins: 100
+      unlock: 
+      hp: 180
+      attack: 32
+      armor: 9
+      critChance: 11
+    - level: 12
+      needExperience: 230
+      needCoins: 120
+      unlock: 
+      hp: 185
+      attack: 32
+      armor: 9
+      critChance: 11.2
+    - level: 13
+      needExperience: 250
+      needCoins: 150
+      unlock: 
+      hp: 190
+      attack: 33
+      armor: 9
+      critChance: 11.4
+    - level: 14
+      needExperience: 270
+      needCoins: 170
+      unlock: 
+      hp: 195
+      attack: 34
+      armor: 10
+      critChance: 11.6
+    - level: 15
+      needExperience: 290
+      needCoins: 190
+      unlock: 
+      hp: 200
+      attack: 34
+      armor: 10
+      critChance: 11.8
+    - level: 16
+      needExperience: 320
+      needCoins: 210
+      unlock: 
+      hp: 205
+      attack: 35
+      armor: 10
+      critChance: 12
+    - level: 17
+      needExperience: 340
+      needCoins: 230
+      unlock: 
+      hp: 210
+      attack: 36
+      armor: 10
+      critChance: 12.2
+    - level: 18
+      needExperience: 370
+      needCoins: 260
+      unlock: 
+      hp: 219
+      attack: 37
+      armor: 10
+      critChance: 12.4
+    - level: 19
+      needExperience: 400
+      needCoins: 280
+      unlock: 
+      hp: 224
+      attack: 38
+      armor: 11
+      critChance: 12.6
+    - level: 20
+      needExperience: 470
+      needCoins: 460
+      unlock: 
+      hp: 234
+      attack: 40
+      armor: 11
+      critChance: 13
+    - level: 21
+      needExperience: 530
+      needCoins: 500
+      unlock: 
+      hp: 239
+      attack: 41
+      armor: 11
+      critChance: 13.2
+    - level: 22
+      needExperience: 570
+      needCoins: 550
+      unlock: 
+      hp: 244
+      attack: 41
+      armor: 11
+      critChance: 13.4
+    - level: 23
+      needExperience: 620
+      needCoins: 610
+      unlock: 
+      hp: 249
+      attack: 42
+      armor: 11
+      critChance: 13.6
+    - level: 24
+      needExperience: 670
+      needCoins: 670
+      unlock: 
+      hp: 254
+      attack: 43
+      armor: 12
+      critChance: 13.8
+    - level: 25
+      needExperience: 720
+      needCoins: 740
+      unlock: 
+      hp: 259
+      attack: 43
+      armor: 12
+      critChance: 14
+    - level: 26
+      needExperience: 780
+      needCoins: 810
+      unlock: 
+      hp: 264
+      attack: 44
+      armor: 12
+      critChance: 14.2
+    - level: 27
+      needExperience: 850
+      needCoins: 890
+      unlock: 
+      hp: 269
+      attack: 45
+      armor: 12
+      critChance: 14.4
+    - level: 28
+      needExperience: 910
+      needCoins: 980
+      unlock: 
+      hp: 274
+      attack: 45
+      armor: 12
+      critChance: 14.6
+    - level: 29
+      needExperience: 980
+      needCoins: 1070
+      unlock: 
+      hp: 279
+      attack: 46
+      armor: 13
+      critChance: 14.8
+    - level: 30
+      needExperience: 1060
+      needCoins: 1170
+      unlock: 
+      hp: 284
+      attack: 47
+      armor: 13
+      critChance: 15
+    - level: 31
+      needExperience: 1140
+      needCoins: 1280
+      unlock: 
+      hp: 289
+      attack: 47
+      armor: 13
+      critChance: 15.2
+    - level: 32
+      needExperience: 1230
+      needCoins: 1400
+      unlock: 
+      hp: 294
+      attack: 48
+      armor: 13
+      critChance: 15.4
+    - level: 33
+      needExperience: 1320
+      needCoins: 1530
+      unlock: 
+      hp: 299
+      attack: 49
+      armor: 13
+      critChance: 15.6
+    - level: 34
+      needExperience: 1410
+      needCoins: 1670
+      unlock: 
+      hp: 304
+      attack: 49
+      armor: 14
+      critChance: 15.8
+    - level: 35
+      needExperience: 1510
+      needCoins: 1820
+      unlock: 
+      hp: 309
+      attack: 50
+      armor: 14
+      critChance: 16
+    - level: 36
+      needExperience: 1620
+      needCoins: 1980
+      unlock: 
+      hp: 314
+      attack: 51
+      armor: 14
+      critChance: 16.2
+    - level: 37
+      needExperience: 1730
+      needCoins: 2150
+      unlock: 
+      hp: 323
+      attack: 52
+      armor: 14
+      critChance: 16.4
+    - level: 38
+      needExperience: 1840
+      needCoins: 2330
+      unlock: 
+      hp: 328
+      attack: 53
+      armor: 14
+      critChance: 16.6
+    - level: 39
+      needExperience: 1960
+      needCoins: 2520
+      unlock: 
+      hp: 333
+      attack: 54
+      armor: 15
+      critChance: 16.8
+    - level: 40
+      needExperience: 2730
+      needCoins: 3060
+      unlock: 
+      hp: 338
+      attack: 55
+      armor: 15
+      critChance: 17
+    - level: 41
+      needExperience: 2980
+      needCoins: 5000
+      unlock: 
+      hp: 343
+      attack: 56
+      armor: 15
+      critChance: 17.2
+    - level: 42
+      needExperience: 3250
+      needCoins: 5500
+      unlock: 
+      hp: 348
+      attack: 56
+      armor: 15
+      critChance: 17.4
+    - level: 43
+      needExperience: 3530
+      needCoins: 6050
+      unlock: 
+      hp: 353
+      attack: 57
+      armor: 15
+      critChance: 17.6
+    - level: 44
+      needExperience: 3830
+      needCoins: 6660
+      unlock: 
+      hp: 358
+      attack: 58
+      armor: 16
+      critChance: 17.8
+    - level: 45
+      needExperience: 4140
+      needCoins: 7320
+      unlock: 
+      hp: 363
+      attack: 58
+      armor: 16
+      critChance: 18
+    - level: 46
+      needExperience: 4470
+      needCoins: 8050
+      unlock: 
+      hp: 368
+      attack: 59
+      armor: 16
+      critChance: 18.2
+    - level: 47
+      needExperience: 4820
+      needCoins: 8850
+      unlock: 
+      hp: 373
+      attack: 60
+      armor: 16
+      critChance: 18.4
+    - level: 48
+      needExperience: 5190
+      needCoins: 9730
+      unlock: 
+      hp: 378
+      attack: 60
+      armor: 16
+      critChance: 18.6
+    - level: 49
+      needExperience: 5590
+      needCoins: 10680
+      unlock: 
+      hp: 383
+      attack: 61
+      armor: 17
+      critChance: 18.8
+    - level: 50
+      needExperience: 6010
+      needCoins: 11720
+      unlock: booster_mid_open
+      hp: 388
+      attack: 62
+      armor: 17
+      critChance: 19
+    - level: 51
+      needExperience: 6450
+      needCoins: 12840
+      unlock: 
+      hp: 393
+      attack: 62
+      armor: 17
+      critChance: 19.2
+    - level: 52
+      needExperience: 6920
+      needCoins: 14040
+      unlock: 
+      hp: 398
+      attack: 63
+      armor: 17
+      critChance: 19.4
+    - level: 53
+      needExperience: 7420
+      needCoins: 15330
+      unlock: 
+      hp: 403
+      attack: 64
+      armor: 17
+      critChance: 19.6
+    - level: 54
+      needExperience: 7950
+      needCoins: 16710
+      unlock: 
+      hp: 408
+      attack: 64
+      armor: 18
+      critChance: 19.8
+    - level: 55
+      needExperience: 8510
+      needCoins: 18180
+      unlock: 
+      hp: 413
+      attack: 65
+      armor: 18
+      critChance: 20
+    - level: 56
+      needExperience: 9100
+      needCoins: 19750
+      unlock: 
+      hp: 418
+      attack: 66
+      armor: 18
+      critChance: 20.2
+    - level: 57
+      needExperience: 9720
+      needCoins: 21420
+      unlock: 
+      hp: 423
+      attack: 67
+      armor: 18
+      critChance: 20.4
+    - level: 58
+      needExperience: 10370
+      needCoins: 23190
+      unlock: 
+      hp: 432
+      attack: 68
+      armor: 18
+      critChance: 20.6
+    - level: 59
+      needExperience: 11060
+      needCoins: 25060
+      unlock: 
+      hp: 437
+      attack: 69
+      armor: 19
+      critChance: 20.8
+    - level: 60
+      needExperience: 15540
+      needCoins: 21580
+      unlock: 
+      hp: 442
+      attack: 70
+      armor: 19
+      critChance: 21
+    - level: 61
+      needExperience: 16950
+      needCoins: 22000
+      unlock: 
+      hp: 447
+      attack: 71
+      armor: 19
+      critChance: 21.2
+    - level: 62
+      needExperience: 18430
+      needCoins: 22450
+      unlock: 
+      hp: 452
+      attack: 71
+      armor: 19
+      critChance: 21.3
+    - level: 63
+      needExperience: 19980
+      needCoins: 22900
+      unlock: 
+      hp: 457
+      attack: 72
+      armor: 19
+      critChance: 21.5
+    - level: 64
+      needExperience: 21610
+      needCoins: 23360
+      unlock: 
+      hp: 462
+      attack: 73
+      armor: 20
+      critChance: 21.6
+    - level: 65
+      needExperience: 23320
+      needCoins: 23830
+      unlock: 
+      hp: 467
+      attack: 73
+      armor: 20
+      critChance: 21.8
+    - level: 66
+      needExperience: 25110
+      needCoins: 24310
+      unlock: 
+      hp: 472
+      attack: 74
+      armor: 20
+      critChance: 21.9
+    - level: 67
+      needExperience: 26980
+      needCoins: 24800
+      unlock: 
+      hp: 477
+      attack: 75
+      armor: 20
+      critChance: 22.1
+    - level: 68
+      needExperience: 28940
+      needCoins: 25300
+      unlock: 
+      hp: 482
+      attack: 75
+      armor: 20
+      critChance: 22.2
+    - level: 69
+      needExperience: 30990
+      needCoins: 25810
+      unlock: 
+      hp: 487
+      attack: 76
+      armor: 21
+      critChance: 22.4
+    - level: 70
+      needExperience: 33130
+      needCoins: 26330
+      unlock: 
+      hp: 492
+      attack: 77
+      armor: 21
+      critChance: 22.5
+    - level: 71
+      needExperience: 35370
+      needCoins: 26860
+      unlock: 
+      hp: 497
+      attack: 77
+      armor: 21
+      critChance: 22.7
+    - level: 72
+      needExperience: 37700
+      needCoins: 27400
+      unlock: 
+      hp: 502
+      attack: 78
+      armor: 21
+      critChance: 22.8
+    - level: 73
+      needExperience: 40130
+      needCoins: 27950
+      unlock: 
+      hp: 507
+      attack: 79
+      armor: 21
+      critChance: 23
+    - level: 74
+      needExperience: 42660
+      needCoins: 28510
+      unlock: 
+      hp: 512
+      attack: 79
+      armor: 22
+      critChance: 23.1
+    - level: 75
+      needExperience: 45290
+      needCoins: 29080
+      unlock: 
+      hp: 517
+      attack: 80
+      armor: 22
+      critChance: 23.3
+    - level: 76
+      needExperience: 48030
+      needCoins: 29660
+      unlock: 
+      hp: 522
+      attack: 81
+      armor: 22
+      critChance: 23.4
+    - level: 77
+      needExperience: 50880
+      needCoins: 30250
+      unlock: 
+      hp: 527
+      attack: 82
+      armor: 22
+      critChance: 23.6
+    - level: 78
+      needExperience: 53850
+      needCoins: 30850
+      unlock: 
+      hp: 536
+      attack: 83
+      armor: 22
+      critChance: 23.7
+    - level: 79
+      needExperience: 56940
+      needCoins: 31460
+      unlock: 
+      hp: 541
+      attack: 84
+      armor: 23
+      critChance: 23.9
+    - level: 80
+      needExperience: 88530
+      needCoins: 32050
+      unlock: 
+      hp: 546
+      attack: 85
+      armor: 23
+      critChance: 24
+    - level: 81
+      needExperience: 96570
+      needCoins: 33000
+      unlock: 
+      hp: 551
+      attack: 86
+      armor: 23
+      critChance: 24.2
+    - level: 82
+      needExperience: 105740
+      needCoins: 33660
+      unlock: 
+      hp: 556
+      attack: 87
+      armor: 23
+      critChance: 24.3
+    - level: 83
+      needExperience: 115070
+      needCoins: 34340
+      unlock: 
+      hp: 561
+      attack: 87
+      armor: 24
+      critChance: 24.5
+    - level: 84
+      needExperience: 124570
+      needCoins: 35030
+      unlock: 
+      hp: 566
+      attack: 88
+      armor: 24
+      critChance: 24.6
+    - level: 85
+      needExperience: 134250
+      needCoins: 35730
+      unlock: 
+      hp: 571
+      attack: 89
+      armor: 24
+      critChance: 24.8
+    - level: 86
+      needExperience: 144120
+      needCoins: 36440
+      unlock: 
+      hp: 576
+      attack: 89
+      armor: 24
+      critChance: 24.9
+    - level: 87
+      needExperience: 154170
+      needCoins: 37160
+      unlock: 
+      hp: 581
+      attack: 90
+      armor: 25
+      critChance: 25.1
+    - level: 88
+      needExperience: 164420
+      needCoins: 37890
+      unlock: 
+      hp: 586
+      attack: 91
+      armor: 25
+      critChance: 25.2
+    - level: 89
+      needExperience: 174870
+      needCoins: 38630
+      unlock: 
+      hp: 591
+      attack: 91
+      armor: 25
+      critChance: 25.4
+    - level: 90
+      needExperience: 185520
+      needCoins: 39380
+      unlock: 
+      hp: 596
+      attack: 92
+      armor: 25
+      critChance: 25.5
+    - level: 91
+      needExperience: 196380
+      needCoins: 40140
+      unlock: 
+      hp: 601
+      attack: 93
+      armor: 26
+      critChance: 25.7
+    - level: 92
+      needExperience: 207450
+      needCoins: 40910
+      unlock: 
+      hp: 606
+      attack: 94
+      armor: 26
+      critChance: 25.8
+    - level: 93
+      needExperience: 218740
+      needCoins: 41690
+      unlock: 
+      hp: 611
+      attack: 95
+      armor: 26
+      critChance: 26
+    - level: 94
+      needExperience: 230250
+      needCoins: 42480
+      unlock: 
+      hp: 616
+      attack: 96
+      armor: 26
+      critChance: 26.1
+    - level: 95
+      needExperience: 241990
+      needCoins: 43280
+      unlock: 
+      hp: 621
+      attack: 96
+      armor: 27
+      critChance: 26.3
+    - level: 96
+      needExperience: 256120
+      needCoins: 44410
+      unlock: 
+      hp: 626
+      attack: 97
+      armor: 27
+      critChance: 26.4
+    - level: 97
+      needExperience: 271490
+      needCoins: 45300
+      unlock: 
+      hp: 635
+      attack: 98
+      armor: 27
+      critChance: 26.6
+    - level: 98
+      needExperience: 288030
+      needCoins: 46210
+      unlock: 
+      hp: 640
+      attack: 99
+      armor: 27
+      critChance: 26.7
+    - level: 99
+      needExperience: 306810
+      needCoins: 47130
+      unlock: 
+      hp: 645
+      attack: 99
+      armor: 28
+      critChance: 26.9
+    - level: 100
+      needExperience: 326850
+      needCoins: 48070
+      unlock: booster_high_open
+      hp: 650
+      attack: 100
+      armor: 28
+      critChance: 27
+  heroRanks:
+  - stars: 1
+    levelLimit: 20
+    needCards: 0
+    statsMultiplier: 1
+    needGems: 200
+  - stars: 2
+    levelLimit: 40
+    needCards: 5
+    statsMultiplier: 5
+    needGems: 300
+  - stars: 3
+    levelLimit: 60
+    needCards: 20
+    statsMultiplier: 10
+    needGems: 500
+  - stars: 4
+    levelLimit: 80
+    needCards: 30
+    statsMultiplier: 15
+    needGems: 700
+  - stars: 5
+    levelLimit: 100
+    needCards: 40
+    statsMultiplier: 20
+    needGems: 0
+  recovery:
+  - rarity: bronze
+    seconds: 900
+  - rarity: silver
+    seconds: 1800
+  - rarity: gold
+    seconds: 3600
+  - rarity: diamond
+    seconds: 7200
+  - rarity: legendary
+    seconds: 14400
+  boosters:
+  - id: booster_gem_zap
+    actionType: auto
+    rarity: common
+    name: Gem Zap
+    paramType: count
+    param1: 4
+    param2: 0
+    charge: 4
+    image: '-'
+    description: Removes 4 random pieces from the board.
+  - id: booster_hummer_down
+    actionType: target
+    rarity: common
+    name: Hammer Down
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 5
+    image: Booster_Hammer_Down
+    description: Removes 5 tiles in a cross pattern
+  - id: booster_teleport
+    actionType: target
+    rarity: common
+    name: Teleport
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 5
+    image: Booster_Teleport
+    description: Swap any two selected pieces on the board
+  - id: booster_chaos_sweep
+    actionType: auto
+    rarity: common
+    name: Chaos Sweep
+    paramType: count
+    param1: 6
+    param2: 0
+    charge: 6
+    image: Booster_Chaos_Sweep
+    description: Removes 6 random elements from the board
+  - id: booster_gem_brust
+    actionType: auto
+    rarity: common
+    name: Gem Burst
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 6
+    image: '-'
+    description: Removes one piece of each color from the board.
+  - id: booster_column_crash
+    actionType: auto
+    rarity: common
+    name: Column Crash
+    paramType: count
+    param1: 1
+    param2: 0
+    charge: 6
+    image: '-'
+    description: Clears one random 1 column completely.
+  - id: booster_diagonal_crash
+    actionType: auto
+    rarity: common
+    name: Diagonal Slash
+    paramType: count
+    param1: 1
+    param2: 0
+    charge: 7
+    image: '-'
+    description: Clears one random 1 diagonal line of pieces.
+  - id: booster_corner_blast
+    actionType: auto
+    rarity: common
+    name: Corner Blast
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 4
+    image: '-'
+    description: Clears all four corner pieces of the board.
+  - id: booster_firecracker
+    actionType: target
+    rarity: common
+    name: Firecracker
+    paramType: count
+    param1: 4
+    param2: 0
+    charge: 5
+    image: '-'
+    description: Clears the selected piece and its four adjacent pieces.
+  - id: booster_cluster_crush
+    actionType: target
+    rarity: common
+    name: Cluster Crush
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 5
+    image: '-'
+    description: Clears a connected group of pieces of the same color at a chosen
+      location.
+  - id: booster_color_surge
+    actionType: auto
+    rarity: common
+    name: Color Surge
+    paramType: count
+    param1: 4
+    param2: 0
+    charge: 4
+    image: '-'
+    description: Removes 4 random pieces of your hero's color.
+  - id: booster_power_spark
+    actionType: auto
+    rarity: common
+    name: Power Spark
+    paramType: col_row
+    param1: 1
+    param2: 0
+    charge: 8
+    image: Booster_Power_Spark
+    description: Transforms a random piece into a small bomb that clears adjacent
+      pieces when triggered.
+  - id: booster_sonic_wave
+    actionType: auto
+    rarity: common
+    name: Sonic Wave
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 5
+    image: '-'
+    description: Shifts all tiles one position to the right, wrapping to the next
+      row.
+  - id: booster_precision_strike
+    actionType: target
+    rarity: rare
+    name: Precision Strike
+    paramType: col_row
+    param1: 3
+    param2: 1
+    charge: 7
+    image: Booster_Precision_Strike
+    description: Removes all elements in a 3x3 area around the selected cell
+  - id: booster_line_breaker
+    actionType: target
+    rarity: rare
+    name: Line Breaker
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 7
+    image: '-'
+    description: Clears an entire row of your choice.
+  - id: booster_multipler
+    actionType: target
+    rarity: rare
+    name: Mulitplier
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 7
+    image: Booster_Mulitplier
+    description: On your next move, all pieces double in count.
+  - id: booster_column_crusher
+    actionType: target
+    rarity: rare
+    name: Column Crusher
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 7
+    image: '-'
+    description: Clears an entire column of your choice.
+  - id: booster_prism_aura
+    actionType: target
+    rarity: rare
+    name: Prism Aura
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 5
+    image: '-'
+    description: Transforms a selected piece into a wild piece that match one of
+      adjacent pieces with any color.
+  - id: booster_lighting_strike
+    actionType: auto
+    rarity: rare
+    name: Lightning Strike
+    paramType: count
+    param1: 2
+    param2: 0
+    charge: 12
+    image: Booster_Lightning_Strike
+    description: Clears two random columns.
+  - id: booster_color_flood
+    actionType: auto
+    rarity: rare
+    name: Color Flood
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 8
+    image: '-'
+    description: Clears all pieces of your hero's color from the board.
+  - id: booster_chaos_storm
+    actionType: auto
+    rarity: rare
+    name: Chaos Storm
+    paramType: count
+    param1: 7
+    param2: 0
+    charge: 6
+    image: '-'
+    description: Removes 7 random pieces from the board.
+  - id: booster_twin_blast
+    actionType: auto
+    rarity: rare
+    name: Twin Blast
+    paramType: col_row
+    param1: 2
+    param2: 2
+    charge: 7
+    image: '-'
+    description: Clears 2 separate 2x2 blocks of pieces at random locations.
+  - id: booster_gem_forge
+    actionType: auto
+    rarity: rare
+    name: Gem Forge
+    paramType: count
+    param1: 2
+    param2: 0
+    charge: 6
+    image: Booster_Gem_Forge
+    description: Transforms 2 random pieces into line-clearing special pieces.
+  - id: booster_shockwave
+    actionType: auto
+    rarity: rare
+    name: Shockwave
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 7
+    image: Booster_Shockwave
+    description: Clears the middle row and middle column of the board.
+  - id: booster_earthquake
+    actionType: auto
+    rarity: rare
+    name: Earthquake
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 6
+    image: '-'
+    description: Removes all tiles in the bottom two rows of the board.
+  - id: booster_fire_trail
+    actionType: auto
+    rarity: rare
+    name: Fire Trail
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 6
+    image: '-'
+    description: Creates a line of red tiles from one side of the board to the other.
+  - id: booster_tornado
+    actionType: target
+    rarity: rare
+    name: Tornado
+    paramType: col_row
+    param1: 5
+    param2: 0
+    charge: 9
+    image: '-'
+    description: Shuffles all tiles in a 5x5 area around the selected position.
+  - id: booster_frost_nova
+    actionType: auto
+    rarity: rare
+    name: Frost Nova
+    paramType: count
+    param1: 8
+    param2: 1
+    charge: 7
+    image: Booster_Freeze
+    description: Freezes 8 random tiles, preventing them from being matched for 1
+      turn.
+  - id: booster_color_cascade
+    actionType: target
+    rarity: epic
+    name: Color Cascade
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 10
+    image: Booster_Color_Cascade
+    description: Clears all pieces of a selected color from the board.
+  - id: booster_power_crystal
+    actionType: target
+    rarity: epic
+    name: Power Crystal
+    paramType: col_row
+    param1: 4
+    param2: 0
+    charge: 12
+    image: Booster_Power_Crystal
+    description: Transforms a selected piece into a powerful bomb that clears a large
+      (4x4) area when triggered.
+  - id: booster_edge_sweep
+    actionType: auto
+    rarity: epic
+    name: Edge Sweep
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 6
+    image: '-'
+    description: Clears all pieces on the choosen edge of the board.
+  - id: booster_meteor_storm
+    actionType: auto
+    rarity: epic
+    name: Meteor Storm
+    paramType: count
+    param1: 10
+    param2: 0
+    charge: 9
+    image: '-'
+    description: Clears 10 random pieces from the board.
+  - id: booster_earthshatter
+    actionType: target
+    rarity: epic
+    name: Earthshatter
+    paramType: col_row
+    param1: 4
+    param2: 8
+    charge: 7
+    image: '-'
+    description: Clears 8 random pieces in a 4x4 area around a selected spot.
+  - id: booster_crystal_rain
+    actionType: auto
+    rarity: epic
+    name: Crystal Rain
+    paramType: count
+    param1: 3
+    param2: 0
+    charge: 10
+    image: '-'
+    description: Transforms 3 random pieces into special pieces such as bombs or
+      line clearers.
+  - id: booster_gem_flood
+    actionType: auto
+    rarity: epic
+    name: Gem Flood
+    paramType: count
+    param1: 10
+    param2: 0
+    charge: 12
+    image: '-'
+    description: Turns 10 random pieces into your hero's color.
+  - id: booster_chromatic_swap
+    actionType: target
+    rarity: epic
+    name: Chromatic Swap
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 8
+    image: '-'
+    description: Swaps all pieces of two random colors on the board.
+  - id: booster_trident_strike
+    actionType: target
+    rarity: epic
+    name: Trident Strike
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 12
+    image: '-'
+    description: Clears two adjacent columns centered on a selected column.
+  - id: booster_chromatic_surge
+    actionType: target
+    rarity: epic
+    name: Chromatic Surge
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 12
+    image: '-'
+    description: Clears all pieces of one selected and one random colors from the
+      board.
+  - id: booster_mirror_match
+    actionType: auto
+    rarity: epic
+    name: Mirror Match
+    paramType: count
+    param1: 5
+    param2: 0
+    charge: 8
+    image: '-'
+    description: Creates a match of 5 tiles of your hero's color in a random valid
+      location.
+  - id: booster_mana_burn
+    actionType: auto
+    rarity: epic
+    name: Mana Burn
+    paramType: special
+    param1: 5
+    param2: 0
+    charge: 7
+    image: '-'
+    description: Each blue star on the board deals 5 damage to the opponent.
+  - id: booster_starfire
+    actionType: auto
+    rarity: legendary
+    name: Starfire
+    paramType: count
+    param1: 5
+    param2: 0
+    charge: 12
+    image: '-'
+    description: Transforms 5 random pieces into special stars, each clearing entire
+      rows or columns when activated.
+  - id: booster_gravity_surge
+    actionType: target
+    rarity: legendary
+    name: Gravity Surge
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 13
+    image: '-'
+    description: Pulls all pieces of a selected color towards a chosen spot, causing
+      multiple matches.
+  - id: booster_meteor_rain
+    actionType: auto
+    rarity: legendary
+    name: Meteor Rain
+    paramType: count
+    param1: 15
+    param2: 0
+    charge: 13
+    image: '-'
+    description: Clears 15 random pieces from the board.
+  - id: booster_elemental_fury
+    actionType: target
+    rarity: legendary
+    name: Elemental Fury
+    paramType: col_row
+    param1: 5
+    param2: 0
+    charge: 13
+    image: '-'
+    description: Clears all pieces in a 5x5 area around the selected tile, replaced
+      with hero's color pieces.
+  - id: booster_quantum_shift
+    actionType: auto
+    rarity: legendary
+    name: Quantum Shift
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 12
+    image: '-'
+    description: Randomly rearranges all pieces on the board, creating at least 3
+      guaranteed matches instantly.
+  - id: booster_ultimate_prism
+    actionType: target
+    rarity: legendary
+    name: Ultimate Prism
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 14
+    image: '-'
+    description: Converts all pieces of one chosen color into another selected color.
+  - id: booster_nova_blast
+    actionType: auto
+    rarity: legendary
+    name: Nova Blast
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 14
+    image: '-'
+    description: Removes all special pieces from the board, activating their effects
+      simultaneously.
+  - id: booster_time_warp
+    actionType: auto
+    rarity: legendary
+    name: Time Warp
+    paramType: count
+    param1: 2
+    param2: 0
+    charge: 14
+    image: '-'
+    description: Grants the player 2 additional moves immediately.
+  - id: booster_celestial_shield
+    actionType: auto
+    rarity: legendary
+    name: Celestial Shield
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 10
+    image: '-'
+    description: Reduces incoming damage by 75% for the opponent's next turn.
+  - id: booster_void_collapse
+    actionType: auto
+    rarity: legendary
+    name: Void Collapse
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 15
+    image: '-'
+    description: Clears all pieces on the board, completely refreshing the board
+      with new pieces.
+  - id: booster_frozen_time
+    actionType: auto
+    rarity: legendary
+    name: Frozen Time
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 8
+    image: '-'
+    description: Stuns opponent for your next turn, reducing their damage by 40%.
+  - id: booster_cosmic_mirror
+    actionType: auto
+    rarity: legendary
+    name: Cosmic Mirror
+    paramType: special
+    param1: 0
+    param2: 0
+    charge: 7
+    image: '-'
+    description: Duplicates your last match pattern in a random location on the board.
+  - id: booster_diamond_storm
+    actionType: auto
+    rarity: legendary
+    name: Diamond Storm
+    paramType: count
+    param1: 4
+    param2: 0
+    charge: 7
+    image: '-'
+    description: Creates 4 special arrow tiles that clear entire rows or columns
+      when matched.
+  perks:
+  - id: powerup_hammer
+    actionType: target
+    rarity: common
+    name: Hummer
+    paramType: special
+    param1: 0
+    param2: 0
+    image: PowerUp_Hummer
+    icon: PowerUp_Hummer_Icon
+    description: Destroys a selected piece on the board.
+  - id: powerup_shuffle
+    actionType: auto
+    rarity: common
+    name: Shuffle
+    paramType: special
+    param1: 0
+    param2: 0
+    image: PowerUp_Shuffle
+    icon: PowerUp_Shuffle_Icon
+    description: Randomly rearranges all pieces on the board.
+  - id: powerup_swap
+    actionType: target
+    rarity: common
+    name: Swap
+    paramType: special
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Swaps positions of two adjustant pieces on the board without using
+      a move.
+  - id: powerup_dynamite
+    actionType: target
+    rarity: common
+    name: Dynamite
+    paramType: count
+    param1: 8
+    param2: 0
+    image: 
+    icon: 
+    description: Clears the selected piece and its adjacent pieces.
+  - id: powerup_strength_boost
+    actionType: auto
+    rarity: common
+    name: Strength Boost
+    paramType: special
+    param1: 1
+    param2: 0
+    image: PowerUp_Strength
+    icon: PowerUp_Strength_Icon
+    description: Your next move deals +1 damage per piece matched.
+  - id: powerup_time_extension
+    actionType: auto
+    rarity: common
+    name: Time Extension
+    paramType: count
+    param1: 5
+    param2: 0
+    image: PowerUp_Time_Extension
+    icon: PowerUp_Time_Extension_Icon
+    description: Adds 5 seconds to your turn timer.
+  - id: powerup_lucky_strike
+    actionType: auto
+    rarity: common
+    name: Lucky Strike
+    paramType: count
+    param1: 3
+    param2: 0
+    image: 
+    icon: 
+    description: Removes 3 random pieces from the board.
+  - id: powerup_color_convert
+    actionType: target
+    rarity: common
+    name: Color Convert
+    paramType: special
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Changes a selected piece to your hero's color.
+  - id: powerup_column_blast
+    actionType: target
+    rarity: common
+    name: Column Blast
+    paramType: special
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Clears an entire column from the board.
+  - id: powerup_quick_recovery
+    actionType: auto
+    rarity: common
+    name: Quick Recovery
+    paramType: count
+    param1: 30
+    param2: 0
+    image: 
+    icon: 
+    description: Reduces your hero's recovery time by 30% after the match.
+  - id: powerup_color_splash
+    actionType: auto
+    rarity: common
+    name: Color Splash
+    paramType: count
+    param1: 3
+    param2: 0
+    image: 
+    icon: 
+    description: Turns 3 random pieces into your hero's color.
+  - id: powerup_remove_cross
+    actionType: target
+    rarity: rare
+    name: Remove Cross
+    paramType: special
+    param1: 0
+    param2: 0
+    image: PowerUp_Remove_Cross
+    icon: PowerUp_Remove_Cross_Icon
+    description: Clears the entire row and column through a selected piece.
+  - id: powerup_shield
+    actionType: auto
+    rarity: rare
+    name: Shield
+    paramType: count
+    param1: 50
+    param2: 0
+    image: PowerUp_Shield
+    icon: PowerUp_Shield_Icon
+    description: Reduces the damage from the next enemy move by 50%.
+  - id: powerup_detonate
+    actionType: target
+    rarity: rare
+    name: Detonate
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Activates a selected bomb or special piece on the board without
+      using a move.
+  - id: powerup_time_freeze
+    actionType: auto
+    rarity: rare
+    name: Time Freeze
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Pauses the turn timer for 10 seconds.
+  - id: powerup_power_surge
+    actionType: auto
+    rarity: rare
+    name: Power Surge
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Adds 3 blue stars to your booster meter.
+  - id: powerup_double_damage
+    actionType: auto
+    rarity: rare
+    name: Double Damage
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Your next move deals double damage.
+  - id: powerup_antidote
+    actionType: auto
+    rarity: rare
+    name: Antidote
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Removes all negative status effects from your hero.
+  - id: powerup_row_blast
+    actionType: target
+    rarity: rare
+    name: Row Blast
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Clears an entire row from the board.
+  - id: powerup_wild_card
+    actionType: target
+    rarity: rare
+    name: Wild Card
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Transforms a selected piece into a wild piece that can match with
+      any color.
+  - id: powerup_healing_potion
+    actionType: auto
+    rarity: rare
+    name: Healing Potion
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Restores 15% of your hero's base health.
+  - id: powerup_triple_strike
+    actionType: target
+    rarity: epic
+    name: Triple Strike
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Destroys three selected pieces on the board.
+  - id: powerup_color_merge
+    actionType: target
+    rarity: epic
+    name: Color Merge
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Changes all pieces of one selected color into your hero's color.
+  - id: powerup_immunity
+    actionType: auto
+    rarity: epic
+    name: Immunity
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Halven damage from the next enemy move.
+  - id: powerup_starfall
+    actionType: auto
+    rarity: epic
+    name: Starfall
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Adds 3 blue star pieces to the board.
+  - id: powerup_chain_reaction
+    actionType: auto
+    rarity: epic
+    name: Chain Reaction
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Activates all special pieces on the board simultaneously.
+  - id: powerup_mega_bomb
+    actionType: target
+    rarity: epic
+    name: Mega Bomb
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Clears a 3x3 area of your choice on the board.
+  - id: powerup_wildfire
+    actionType: random
+    rarity: epic
+    name: Wildfire
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Removes 8 random pieces from the board.
+  - id: powerup_color_blast
+    actionType: target
+    rarity: epic
+    name: Color Blast
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Clears all pieces of a selected color from the board.
+  - id: powerup_healing_wave
+    actionType: auto
+    rarity: epic
+    name: Healing Wave
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Restores 33% of your hero's base health.
+  - id: powerup_instant_recharge
+    actionType: auto
+    rarity: epic
+    name: Instant Recharge
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Fills your hero's booster meter to full.
+  - id: powerup_safety_net
+    actionType: auto
+    rarity: epic
+    name: Safety Net
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Prevents your health from dropping below 10% for one attack.
+  - id: powerup_tile_magnet
+    actionType: target
+    rarity: epic
+    name: Tile Magnet
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Pulls all tiles of a selected color to the bottom of the board.
+  - id: powerup_cascade_trigger
+    actionType: auto
+    rarity: epic
+    name: Cascade Trigger
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Forces a board reshuffle that guarantees at least 3 cascading matches.
+  - id: powerup_stun_strike
+    actionType: auto
+    rarity: legendary
+    name: Stun Strike
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Reduces opponent's damage by 35% for their next turn.
+  - id: powerup_mirror_image
+    actionType: auto
+    rarity: legendary
+    name: Mirror Image
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Creates a duplicate of your current board layout that you can preview
+      potential moves on.
+  - id: powerup_perfect_match
+    actionType: auto
+    rarity: legendary
+    name: Perfect Match
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Creates a guaranteed match of 5 tiles in a line.
+  - id: powerup_gem_crusher
+    actionType: auto
+    rarity: legendary
+    name: Gem Crusher
+    paramType: 
+    param1: 0
+    param2: 0
+    image: 
+    icon: 
+    description: Destroys all special tiles on the board and deals 5 damage for each.
+  perkPrices:
+  - rarity: common
+    needGems: 100
+  - rarity: rare
+    needGems: 250
+  - rarity: epic
+    needGems: 500
+  - rarity: legendary
+    needGems: 1000
+  items:
+  - id: gemSmalPack
+    name: Small Gem Pack
+    image: Ruby_x1
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: gemMediumPack
+    name: Medium Gem Pack
+    image: Ruby_x2
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: gemLargePack
+    name: Large Gem Pack
+    image: Ruby_x3
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: gemXLPack
+    name: XL Gem Pack
+    image: Ruby_x4
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: gemXXLPack
+    name: XXL Gem Pack
+    image: Ruby_x5
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: gemMegaPack
+    name: Mega Gem Pack
+    image: Ruby_x6
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: coinSmalPack
+    name: Small Coin Pack
+    image: Gold_x1
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: coinMediumPack
+    name: Medium Coin Pack
+    image: Gold_x2
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: coinLargePack
+    name: Large Coin Pack
+    image: Gold_x3
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: coinXLPack
+    name: XL Coin Pack
+    image: Gold_x4
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: coinXXLPack
+    name: XXL Coin Pack
+    image: Gold_x5
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: coinMegaPack
+    name: Mega Coin Pack
+    image: Gold_x6
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: potionRecovery
+    name: Recovery Potion
+    image: Buttle_x1
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: potionRecoveryBundle
+    name: Recovery Potion Bundle
+    image: Buttle_x2
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: xpBasic
+    name: Basic XP Material
+    image: XPGold
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: xpAdvanced
+    name: Advanced XP Material
+    image: XPGold
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: xpPremium
+    name: Premium XP Material
+    image: XPBlue
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: energyRefill
+    name: Energy Refill
+    image: EnergyUP
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: energyBoost
+    name: Energy Boost
+    image: Energy24
+    timeLimit: 86400
+    multiplier: 0
+    unlock: 
+  - id: chestChampion
+    name: Champion Chest
+    image: ChestPurpleGold
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: chestChampionFragment1
+    name: Champion Chest Fragment 1
+    image: ChestPurpleGoldFragment1
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: chestChampionFragment2
+    name: Champion Chest Fragment 2
+    image: ChestPurpleGoldFragment2
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: chestChampionFragment3
+    name: Champion Chest Fragment 3
+    image: ChestPurpleGoldFragment3
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: chestGladiator
+    name: Gladiator Chest
+    image: ChestRedGold
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: chestHero
+    name: Hero Chest
+    image: ChestBlueGold
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: heroBronze
+    name: Bronze Hero Card
+    image: Hero_Bronze_Card
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: heroSilver
+    name: Silver Hero Card
+    image: Hero_Silver_Card
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: heroGold
+    name: Gold Hero Card
+    image: Hero_Gold_Card
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: heroDiamond
+    name: Diamond Hero Card
+    image: Hero_Diamond_Card
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: heroLegendary
+    name: Legendary Hero Card
+    image: Hero_Legendary_Card
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: powerCommon
+    name: Common PowerUp
+    image: PowerUp_Common
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: powerRare
+    name: Rare PowerUp
+    image: PowerUp_Rare
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: powerEpic
+    name: Epic PowerUp
+    image: PowerUp_Epic
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: powerLegendary
+    name: Legendary PowerUp
+    image: PowerUp_Legendary
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: fortuneWheel
+    name: Wheel Fortune
+    image: WheelIcon
+    timeLimit: 0
+    multiplier: 0
+    unlock: 
+  - id: welcomPack
+    name: Welcome Pack
+    image: 
+    timeLimit: 0
+    multiplier: 3
+    unlock: 
+  - id: newPlayerBundle
+    name: New Player Bundle
+    image: 
+    timeLimit: 0
+    multiplier: 3
+    unlock: 
+  - id: bronzeLeagueBundle
+    name: Bronze League Bundle
+    image: RankBronze
+    timeLimit: 0
+    multiplier: 2.5
+    unlock: reach_bronze_league
+  - id: silverLeagueBundle
+    name: Silver League Bundle
+    image: RankSilver
+    timeLimit: 0
+    multiplier: 2.4
+    unlock: reach_silver_league
+  - id: goldLeagueBundle
+    name: Gold League Bundle
+    image: RankGold
+    timeLimit: 0
+    multiplier: 2.2
+    unlock: reach_gold_league
+  - id: platinumLeagueBundle
+    name: Platinum League Pack
+    image: RankDiamond
+    timeLimit: 0
+    multiplier: 2
+    unlock: reach_platinum_league
+  chests:
+  - chestId: chestChampion
+    itemId: heroLegendary
+    amount: 1
+    probability: 8
+  - chestId: chestChampion
+    itemId: heroDiamond
+    amount: 2
+    probability: 22
+  - chestId: chestChampion
+    itemId: heroGold
+    amount: 3
+    probability: 30
+  - chestId: chestChampion
+    itemId: potionRecovery
+    amount: 3
+    probability: 100
+  - chestId: chestChampion
+    itemId: xpPremium
+    amount: 1000
+    probability: 100
+  - chestId: chestChampion
+    itemId: energyRefill
+    amount: 1
+    probability: 100
+  - chestId: chestChampion
+    itemId: coinLargePack
+    amount: 2500
+    probability: 100
+  - chestId: chestGladiator
+    itemId: heroDiamond
+    amount: 1
+    probability: 5
+  - chestId: chestGladiator
+    itemId: heroGold
+    amount: 2
+    probability: 25
+  - chestId: chestGladiator
+    itemId: heroSilver
+    amount: 3
+    probability: 40
+  - chestId: chestGladiator
+    itemId: potionRecovery
+    amount: 1
+    probability: 70
+  - chestId: chestGladiator
+    itemId: xpAdvanced
+    amount: 500
+    probability: 100
+  - chestId: chestGladiator
+    itemId: energyRefill
+    amount: 1
+    probability: 50
+  - chestId: chestGladiator
+    itemId: coinMediumPack
+    amount: 1500
+    probability: 100
+  - chestId: chestHero
+    itemId: heroGold
+    amount: 1
+    probability: 3
+  - chestId: chestHero
+    itemId: heroSilver
+    amount: 1
+    probability: 20
+  - chestId: chestHero
+    itemId: heroBronze
+    amount: 2
+    probability: 60
+  - chestId: chestHero
+    itemId: potionRecovery
+    amount: 1
+    probability: 35
+  - chestId: chestHero
+    itemId: xpBase
+    amount: 100
+    probability: 100
+  - chestId: chestHero
+    itemId: coinSmalPack
+    amount: 750
+    probability: 100
+  shop:
+  - id: fortuneWheel
+    itemId: fortuneWheel
+    amount: 1
+    needGems: 300
+    realPrice: 0
+    special: off
+    active: 1
+    description: 
+  - id: potionRecovery
+    itemId: potionRecovery
+    amount: 1
+    needGems: 1000
+    realPrice: 0
+    special: off
+    active: 1
+    description: Instantly removes recovery time for one hero
+  - id: potionRecoveryBundle
+    itemId: potionRecoveryBundle
+    amount: 3
+    needGems: 2500
+    realPrice: 0
+    special: off
+    active: 1
+    description: Contains 3 Recovery Potions
+  - id: xpBasic
+    itemId: xpBasic
+    amount: 100
+    needGems: 2000
+    realPrice: 0
+    special: off
+    active: 0
+    description: Grants 100 XP to any hero
+  - id: xpAdvanced
+    itemId: xpAdvanced
+    amount: 300
+    needGems: 3000
+    realPrice: 0
+    special: off
+    active: 0
+    description: Grants 300 XP to any hero
+  - id: xpPremium
+    itemId: xpPremium
+    amount: 1000
+    needGems: 8000
+    realPrice: 0
+    special: off
+    active: 0
+    description: Grants 1000 XP to any hero
+  - id: energyRefill
+    itemId: energyRefill
+    amount: 1
+    needGems: 500
+    realPrice: 0
+    special: off
+    active: 0
+    description: Restores full energy immediately
+  - id: energyBoost
+    itemId: energyBoost
+    amount: 1
+    needGems: 1000
+    realPrice: 0
+    special: off
+    active: 0
+    description: Increases max energy by 1 for 24 hours
+  - id: thrillex.puzzle.arena.welcomepack
+    itemId: welcomePack
+    amount: 1
+    needGems: 0
+    realPrice: 2,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.newplayerbundle
+    itemId: newPlayerBundle
+    amount: 1
+    needGems: 0
+    realPrice: 4,99
+    special: off
+    active: 0
+    description: 
+  - id: thrillex.puzzle.arena.bronzeleaguebundle
+    itemId: bronzeLeagueBundle
+    amount: 1
+    needGems: 0
+    realPrice: 9,99
+    special: off
+    active: 0
+    description: 
+  - id: thrillex.puzzle.arena.silverleaguebundle
+    itemId: silverLeagueBundle
+    amount: 1
+    needGems: 0
+    realPrice: 19,99
+    special: off
+    active: 0
+    description: 
+  - id: thrillex.puzzle.arena.goldleaguebundle
+    itemId: goldLeagueBundle
+    amount: 1
+    needGems: 0
+    realPrice: 39,99
+    special: off
+    active: 0
+    description: 
+  - id: thrillex.puzzle.arena.platinumleaguebundle
+    itemId: platinumLeagueBundle
+    amount: 1
+    needGems: 0
+    realPrice: 74,99
+    special: off
+    active: 0
+    description: 
+  - id: thrillex.puzzle.arena.chestchampion
+    itemId: chestChampion
+    amount: 1
+    needGems: 0
+    realPrice: 19,99
+    special: off
+    active: 0
+    description: 
+  - id: thrillex.puzzle.arena.chestgladiator
+    itemId: chestGladiator
+    amount: 1
+    needGems: 0
+    realPrice: 9,99
+    special: off
+    active: 0
+    description: 
+  - id: thrillex.puzzle.arena.chesthero
+    itemId: chestHero
+    amount: 1
+    needGems: 0
+    realPrice: 4,99
+    special: off
+    active: 0
+    description: 
+  - id: thrillex.puzzle.arena.coinoffer.one
+    itemId: coinSmalPack
+    amount: 300
+    needGems: 0
+    realPrice: 0,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.coinoffer.two
+    itemId: coinMediumPack
+    amount: 850
+    needGems: 0
+    realPrice: 2,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.coinoffer.three
+    itemId: coinLargePack
+    amount: 2000
+    needGems: 0
+    realPrice: 4,99
+    special: Popular Offer
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.coinoffer.four
+    itemId: coinXLPack
+    amount: 4500
+    needGems: 0
+    realPrice: 9,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.coinoffer.five
+    itemId: coinXXLPack
+    amount: 7500
+    needGems: 0
+    realPrice: 14,99
+    special: Limited daily offer
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.coinoffer.six
+    itemId: coinMegaPack
+    amount: 15000
+    needGems: 0
+    realPrice: 39,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.gemsoffer.one
+    itemId: gemSmalPack
+    amount: 150
+    needGems: 0
+    realPrice: 0,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.gemsoffer.two
+    itemId: gemMediumPack
+    amount: 500
+    needGems: 0
+    realPrice: 2,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.gemsoffer.three
+    itemId: gemLargePack
+    amount: 850
+    needGems: 0
+    realPrice: 4,99
+    special: Popular Offer
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.gemsoffer.four
+    itemId: gemXLPack
+    amount: 1400
+    needGems: 0
+    realPrice: 9,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.gemsoffer.five
+    itemId: gemXXLPack
+    amount: 3200
+    needGems: 0
+    realPrice: 19,99
+    special: off
+    active: 1
+    description: 
+  - id: thrillex.puzzle.arena.gemsoffer.six
+    itemId: gemMegaPack
+    amount: 5400
+    needGems: 0
+    realPrice: 49,99
+    special: Best Value
+    active: 1
+    description: 
+  offers:
+  - offerId: welcomPack
+    itemId: gemSmalPack
+    amount: 2000
+  - offerId: welcomPack
+    itemId: heroGold
+    amount: 1
+  - offerId: newPlayerBundle
+    itemId: gemSmalPack
+    amount: 5000
+  - offerId: newPlayerBundle
+    itemId: potionRecovery
+    amount: 3
+  - offerId: newPlayerBundle
+    itemId: energyRefill
+    amount: 2
+  - offerId: bronzeLeagueBundle
+    itemId: chestHero
+    amount: 2
+  - offerId: bronzeLeagueBundle
+    itemId: gemSmalPack
+    amount: 5000
+  - offerId: silverLeagueBundle
+    itemId: chestGladiator
+    amount: 1
+  - offerId: silverLeagueBundle
+    itemId: gemMediumPack
+    amount: 8000
+  - offerId: silverLeagueBundle
+    itemId: potionRecovery
+    amount: 3
+  - offerId: goldLeagueBundle
+    itemId: chestChampion
+    amount: 1
+  - offerId: goldLeagueBundle
+    itemId: gemLargePack
+    amount: 15000
+  - offerId: goldLeagueBundle
+    itemId: potionRecovery
+    amount: 5
+  - offerId: platinumLeagueBundle
+    itemId: chestChampion
+    amount: 2
+  - offerId: platinumLeagueBundle
+    itemId: coinXLPack
+    amount: 3000
+  - offerId: platinumLeagueBundle
+    itemId: potionRecovery
+    amount: 10
+  wheel:
+  - itemId: coinSmalPack
+    amount: 250
+    probability: 25
+  - itemId: coinMediumPack
+    amount: 500
+    probability: 18
+  - itemId: coinLargePack
+    amount: 1000
+    probability: 8
+  - itemId: powerCommon
+    amount: 1
+    probability: 15
+  - itemId: powerRare
+    amount: 1
+    probability: 8
+  - itemId: powerEpic
+    amount: 1
+    probability: 3
+  - itemId: powerLegendary
+    amount: 1
+    probability: 1
+  - itemId: gemSmalPack
+    amount: 100
+    probability: 10
+  - itemId: gemSmalPack
+    amount: 250
+    probability: 5
+  - itemId: gemMediumPack
+    amount: 500
+    probability: 2
+  - itemId: gemSmalPack
+    amount: 100
+    probability: 3
+  - itemId: potionRecovery
+    amount: 1
+    probability: 2
+  tutorial:
+  - step: 1
+    group: start
+    showMode: finger
+    skip: 0
+    next: no
+    nextAction: close
+    backgroundType: singlequadmask
+    backgroundIntensity: 0.5
+    dialog: Touch to Start
+  - step: 1
+    group: initbattle
+    showMode: dialog
+    skip: 0
+    next: yes
+    nextAction: 
+    backgroundType: def
+    backgroundIntensity: 0.3
+    dialog: Welcome to Match Arena! I'm Matchy!
+  - step: 2
+    group: initbattle
+    showMode: dialog
+    skip: 0
+    next: auto
+    nextAction: 
+    backgroundType: def
+    backgroundIntensity: 0.3
+    dialog: What should I call you?
+  - step: 3
+    group: initbattle
+    showMode: entername
+    skip: 0
+    next: no
+    nextAction: outentername
+    backgroundType: def
+    backgroundIntensity: 0.3
+    dialog: 
+  - step: 4
+    group: initbattle
+    showMode: dialog
+    skip: 0
+    next: yes
+    nextAction: outdialog
+    backgroundType: def
+    backgroundIntensity: 0.3
+    dialog: Knock out your opponent! Reduce their HP to zero!
+  - step: 5
+    group: initbattle
+    showMode: finger
+    skip: 0
+    next: no
+    nextAction: close
+    backgroundType: singlequadmask
+    backgroundIntensity: 0.5
+    dialog: 
+  - step: 1
+    group: match3
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: outdialog
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: Match 3+ tiles for attack!
+  - step: 2
+    group: match3
+    showMode: movefinger
+    skip: 1
+    next: no
+    nextAction: close
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: 
+  - step: 1
+    group: match4
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: 
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: Matching 4+ tiles creates a special tile and gives you an extra move
+  - step: 2
+    group: match4
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: outdialog
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: Try this one
+  - step: 3
+    group: match4
+    showMode: movefinger
+    skip: 1
+    next: no
+    nextAction: close
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: 
+  - step: 1
+    group: special
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: outdialog
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: Match the special tile to activate it!
+  - step: 2
+    group: special
+    showMode: movefinger
+    skip: 1
+    next: no
+    nextAction: close
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: 
+  - step: 1
+    group: enemy
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: close
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: Now it's the opponent's turn!
+  - step: 1
+    group: player
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: outdialog
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: There is opportunity for a better match. Try using Hammer Perk
+  - step: 2
+    group: player
+    showMode: finger
+    skip: 1
+    next: no
+    nextAction: close
+    backgroundType: none
+    backgroundIntensity: 0.1
+    dialog: 
+  - step: 1
+    group: bluegems
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: close
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: Blue tiles charge your booster!
+  - step: 1
+    group: booster
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: outdialog
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: Booster is ready, activate it!
+  - step: 2
+    group: booster
+    showMode: finger
+    skip: 1
+    next: no
+    nextAction: close
+    backgroundType: none
+    backgroundIntensity: 0.1
+    dialog: 
+  - step: 1
+    group: shuffle
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: outdialog
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: Looks like there are no good matches available. Try the Shuffle Perk
+  - step: 2
+    group: shuffle
+    showMode: finger
+    skip: 1
+    next: no
+    nextAction: close
+    backgroundType: none
+    backgroundIntensity: 0.1
+    dialog: 
+  - step: 1
+    group: win
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: 
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: VICTORY
+  - step: 2
+    group: win
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: close
+    backgroundType: m3def
+    backgroundIntensity: 0.3
+    dialog: 'Achievement: First Win!'
+  - step: 1
+    group: lobby
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: outdialog
+    backgroundType: def
+    backgroundIntensity: 0.3
+    dialog: Play matches, collect heroes, join events!
+  - step: 2
+    group: lobby
+    showMode: finger
+    skip: 1
+    next: no
+    nextAction: outfinger
+    backgroundType: atlasmask
+    backgroundIntensity: 0.5
+    dialog: 
+  - step: 3
+    group: lobby
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: outdialog
+    backgroundType: def
+    backgroundIntensity: 0.3
+    dialog: Visit the shop to unlock more perks!
+  - step: 4
+    group: lobby
+    showMode: finger
+    skip: 1
+    next: no
+    nextAction: outfinger
+    backgroundType: atlasmask
+    backgroundIntensity: 0.5
+    dialog: 
+  - step: 5
+    group: lobby
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: 
+    backgroundType: def
+    backgroundIntensity: 0.3
+    dialog: Your journey begins!
+  - step: 6
+    group: lobby
+    showMode: dialog
+    skip: 1
+    next: yes
+    nextAction: close
+    backgroundType: def
+    backgroundIntensity: 0.3
+    dialog: Tutorial complete! Daily quests unlocked!

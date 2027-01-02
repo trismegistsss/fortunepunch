@@ -38,7 +38,7 @@ namespace com.FortunePunch.Battle
 
         public void Show(Fighter fighter, int maxCharges, bool instant = false)
         {
-            coins.text = fighter.Coins.ToString();
+            coins.text = fighter.Gems.ToString();
             health.text = fighter.Shield > 0 ? $"{fighter.Hp} (+{fighter.Shield})" : fighter.Hp.ToString();
             charges.text = $"{fighter.Charges}/{maxCharges}";
             Fill(healthFill, (float)fighter.Hp / fighter.Stats.hp, instant);
