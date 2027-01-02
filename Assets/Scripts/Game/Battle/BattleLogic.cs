@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Data;
 using com.FortunePunch.Slot;
@@ -14,7 +15,13 @@ namespace com.FortunePunch.Battle
         public CharacterStats Stats;
         public int Hp;
         public int Shield;
-        public int Charges;      // прогресс до фриспина
+        public int Charges;      // заряд усилителя
+        public int ChargeMax;
+        public string Booster;
+        public float NextHit = 1f;      // множитель следующего удара (перки)
+        public float Guard;             // доля следующего удара соперника, которая гасится
+        public SlotSymbolConfig[] Previous;
+        public readonly List<(string id, int reel)> Armed = new();
         public int Gems;         // у игрока - его счёт, у бота - запас на бой
     }
 
@@ -27,7 +34,6 @@ namespace com.FortunePunch.Battle
         public bool Crit;
         public int Shield;
         public int Heal;
-        public bool FreeSpin;
 
         public bool Miss => Payout == 0;
     }
@@ -41,11 +47,11 @@ namespace com.FortunePunch.Battle
         private const string BattleSet = "battle_set";
 
         public static SpinOutcome Resolve(BattleConfig config, Fighter attacker, Fighter defender, SlotResult result,
-            SlotSymbolConfig[] line, int bet, float coefficient, Func<float> random01)
+            SlotSymbolConfig[] line, int bet, float coefficient, Func<float> random01, bool charge = true)
         {
             var outcome = new SpinOutcome();
             var chip = attacker.Hero.chip;
-            AddCharges(config, attacker, line, chip, ref outcome);
+            if (charge) AddCharges(config, attacker, line, chip);
             if (!result.IsWin) return outcome;
 
             outcome.Payout = bet * result.Multiplier;
@@ -104,17 +110,13 @@ namespace com.FortunePunch.Battle
             return tables.trophies.Find(r => r.result == key && r.enemyLeague == difference).trophy;
         }
 
-        // каждый символ цвета героя на линии - деление, даже без выигрыша
+        // каждый символ цвета героя на линии заряжает усилитель, даже без выигрыша
         private static void AddCharges(BattleConfig config, Fighter fighter, SlotSymbolConfig[] line,
-            SlotSymbolConfig chip, ref SpinOutcome outcome)
+            SlotSymbolConfig chip)
         {
             if (chip == null) return;
             foreach (var symbol in line)
-                if (symbol == chip) fighter.Charges++;
-
-            if (fighter.Charges < config.freeSpinCharges) return;
-            fighter.Charges = 0;
-            outcome.FreeSpin = true;
+                if (symbol == chip) fighter.Charges = Math.Min(fighter.ChargeMax, fighter.Charges + config.chargePerChip);
         }
 
         private static void Hit(BattleConfig config, Fighter attacker, Fighter defender, float power, bool sureCrit,
@@ -123,6 +125,9 @@ namespace com.FortunePunch.Battle
             var damage = power * 100f / (100f + defender.Stats.armor);
             outcome.Crit = sureCrit || random01() * 100f < attacker.Stats.critChance;
             if (outcome.Crit) damage *= config.critMultiplier;
+            damage *= attacker.NextHit * (1f - defender.Guard);
+            attacker.NextHit = 1f;
+            defender.Guard = 0f;
 
             var total = Mathf.Max(1, Mathf.RoundToInt(damage));
             outcome.Attack = true;

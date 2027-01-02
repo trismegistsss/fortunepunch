@@ -6,6 +6,7 @@ using com.FortunePunch.Heroes;
 using com.FortunePunch.Iap;
 using com.FortunePunch.Matchmaking;
 using com.FortunePunch.Shop;
+using com.FortunePunch.Skills;
 using com.FortunePunch.Wheel;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -33,12 +34,15 @@ namespace com.FortunePunch.MainMenu
         [SerializeField] private RecoveryPopupView recoveryPopup;
         [SerializeField] private WheelView wheelWindow;
         [SerializeField] private Button wheelButton;
+        [SerializeField] private PrepView prepWindow;
+        [SerializeField] private SkillCatalog skillCatalog;
 
         private ISaveStorage _storage;
         private PlayerBalance _balance;
         private HeroRoster _roster;
         private IapService _iap;
         private WheelService _wheel;
+        private SkillInventory _skills;
 
         protected override void SetManagers()
         {
@@ -47,6 +51,7 @@ namespace com.FortunePunch.MainMenu
             _roster = Container.Register(new HeroRoster(characters, _balance, _storage, Bus));
             _iap = Container.Register(new IapService(purchases, _balance, _storage));
             _wheel = Container.Register(new WheelService(battleConfig.tables, _balance, _storage));
+            _skills = Container.Register(new SkillInventory(skillCatalog, battleConfig.tables, _balance, _storage));
         }
 
         protected override void SetControllers()
@@ -58,8 +63,9 @@ namespace com.FortunePunch.MainMenu
                 Bus));
             var recovery = Container.Register(new RecoveryPopupController(recoveryPopup, _roster, _balance, balanceConfig,
                 menu.OpenHeroes));
+            var prep = Container.Register(new PrepController(prepWindow, _skills, _roster, _balance));
             Container.Register(new BattleStartController(playButton, _balance, battleConfig, search, gems, _roster,
-                recovery));
+                recovery, prep));
             Container.Register(new ShopPageController(shopPage, purchases, _iap));
             Container.Register(new HeroPageController(heroPage, _roster, Bus));
             Container.Register(new SelectedHeroController(selectedHero, _roster, Bus));

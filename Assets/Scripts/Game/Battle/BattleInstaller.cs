@@ -1,6 +1,7 @@
 using com.FortunePunch.Balance;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
+using com.FortunePunch.Skills;
 using UnityEngine;
 
 namespace com.FortunePunch.Battle
@@ -13,21 +14,24 @@ namespace com.FortunePunch.Battle
         [SerializeField] private CharacterDatabase characters;
         [SerializeField] private BattleController controller;
         [SerializeField] private CharacterArenaBackground arena;
+        [SerializeField] private SkillCatalog skillCatalog;
 
         private PlayerBalance _balance;
         private HeroRoster _roster;
+        private SkillInventory _skills;
 
         protected override void SetManagers()
         {
             var storage = Container.Register<ISaveStorage>(new JsonFileStorage());
             _balance = Container.Register(new PlayerBalance(balanceConfig, storage, Bus));
             _roster = Container.Register(new HeroRoster(characters, _balance, storage, Bus));
+            _skills = Container.Register(new SkillInventory(skillCatalog, battleConfig.tables, _balance, storage));
         }
 
         protected override void Awake()
         {
             base.Awake();
-            controller.Construct(battleConfig, _balance, _roster, characters);
+            controller.Construct(battleConfig, _balance, _roster, characters, _skills);
             arena.Show(_roster.Arena.battleBackground);
         }
     }

@@ -48,3 +48,8 @@ protected override void SetModels()
 - `Wheel/`: `WheelService` (сохранение `wheel.json`, выбор и выдача приза), `WheelView`, `WheelController`.
   Приз выбирается при нажатии, выдаётся после анимации; незабранный выдаётся при следующем запуске.
 - Арена боя: `HeroRoster.Arena`, выбор стрелками в поиске соперника, показывает `BattleInstaller`.
+
+## Умения (2027-01-02)
+
+- `Skills/SkillCatalog` (ассет), `Skills/SkillInventory` (сохранение `skills.json`), `Battle/SkillRules` (эффекты без сцены,
+  ими пользуются бой и симулятор), `Menu/PrepView` и `PrepController`.

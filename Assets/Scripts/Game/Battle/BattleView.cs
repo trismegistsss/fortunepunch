@@ -39,6 +39,14 @@ namespace com.FortunePunch.Battle
         [SerializeField] private Button betMin;
         [SerializeField] private Button spin;
 
+        [Header("Усилитель и перки")]
+        [SerializeField] private Button booster;
+        [SerializeField] private Image boosterIcon;
+        [SerializeField] private Button[] perks;
+        [SerializeField] private Image[] perkIcons;
+        [SerializeField] private Button[] reelTargets;      // поверх барабанов
+        [SerializeField] private TMP_Text hint;
+
         [Header("Всплывающие окна")]
         [SerializeField] private RectTransform eventsRoot;
         [SerializeField] private GameObject[] banners;          // в порядке BattleBanner
@@ -57,6 +65,9 @@ namespace com.FortunePunch.Battle
         [SerializeField] private Button resultContinue;
 
         public event Action SpinClicked;
+        public event Action BoosterClicked;
+        public event Action<int> PerkClicked;
+        public event Action<int> ReelClicked;
         public event Action BetUpClicked;
         public event Action BetDownClicked;
         public event Action BetMaxClicked;
@@ -77,8 +88,56 @@ namespace com.FortunePunch.Battle
             exitYes.onClick.AddListener(() => ExitConfirmed?.Invoke());
             exitNo.onClick.AddListener(() => ExitCancelled?.Invoke());
             resultContinue.onClick.AddListener(() => ContinueClicked?.Invoke());
+            booster.onClick.AddListener(() => BoosterClicked?.Invoke());
+            for (var i = 0; i < perks.Length; i++)
+            {
+                var index = i;
+                perks[i].onClick.AddListener(() => PerkClicked?.Invoke(index));
+            }
+
+            for (var i = 0; i < reelTargets.Length; i++)
+            {
+                var index = i;
+                reelTargets[i].onClick.AddListener(() => ReelClicked?.Invoke(index));
+            }
+
+            ShowTargets(false);
+            ShowHint("");
             exitPanel.SetActive(false);
             resultPanel.SetActive(false);
+        }
+
+        // armed - уже включено на ближайшее вращение
+        public void ShowBooster(Sprite icon, bool usable, bool armed)
+        {
+            booster.gameObject.SetActive(icon != null);
+            boosterIcon.sprite = icon;
+            booster.interactable = usable;
+            Paint(boosterIcon, usable, armed);
+        }
+
+        public void ShowPerk(int index, Sprite icon, bool usable, bool armed)
+        {
+            if (index >= perks.Length) return;
+            perks[index].gameObject.SetActive(icon != null);
+            perkIcons[index].sprite = icon;
+            perks[index].interactable = usable;
+            Paint(perkIcons[index], usable, armed);
+        }
+
+        public int PerkSlots => perks.Length;
+
+        public void ShowTargets(bool visible)
+        {
+            foreach (var target in reelTargets) target.gameObject.SetActive(visible);
+        }
+
+        public void ShowHint(string text) => hint.text = text;
+
+        private static void Paint(Image icon, bool usable, bool armed)
+        {
+            icon.color = usable || armed ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.7f);
+            icon.transform.localScale = Vector3.one * (armed ? 1.18f : 1f);
         }
 
         public void ShowBet(int value) => bet.text = value.ToString();
@@ -87,6 +146,9 @@ namespace com.FortunePunch.Battle
         {
             foreach (var button in new[] { spin, betUp, betDown, betMax, betMin }) button.interactable = enabled;
         }
+
+        // только кнопка SPIN: окно переспина
+        public void SetSpin(bool enabled) => spin.interactable = enabled;
 
         public void ShowTime(float left, float total)
         {

@@ -71,6 +71,16 @@ namespace com.FortunePunch.Balance
             Commit();
         }
 
+        // забирает все карты редкости: их разбирает инвентарь перков
+        public int TakePerkCards(int rarity)
+        {
+            var count = PerkCards(rarity);
+            if (count == 0) return 0;
+            _data.perkCards[rarity] = 0;
+            Commit();
+            return count;
+        }
+
         public void AddCups(int amount)
         {
             _data.cups = Math.Max(0, _data.cups + amount);

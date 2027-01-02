@@ -22,6 +22,7 @@ namespace com.FortunePunch.Battle
         public TMP_Text charges;
         public Image chip;
         public Animator figure;
+        public bool fromRight;          // полосы соперника заполняются справа налево
 
         private Tween _idle;
 
@@ -54,12 +55,21 @@ namespace com.FortunePunch.Battle
             if (thenIdle) _idle = DOVirtual.DelayedCall(ClipTime, () => figure.Play("idle", 0, 0f)).SetLink(figure.gameObject);
         }
 
-        private static void Fill(RectTransform fill, float value, bool instant)
+        private void Fill(RectTransform fill, float value, bool instant)
         {
-            var target = new Vector2(Mathf.Clamp01(value), 1f);
+            value = Mathf.Clamp01(value);
+            var min = new Vector2(fromRight ? 1f - value : 0f, 0f);
+            var max = new Vector2(fromRight ? 1f : value, 1f);
             fill.DOKill();
-            if (instant) fill.anchorMax = target;
-            else fill.DOAnchorMax(target, 0.35f).SetLink(fill.gameObject);
+            if (instant)
+            {
+                fill.anchorMin = min;
+                fill.anchorMax = max;
+                return;
+            }
+
+            fill.DOAnchorMin(min, 0.35f).SetLink(fill.gameObject);
+            fill.DOAnchorMax(max, 0.35f).SetLink(fill.gameObject);
         }
     }
 }

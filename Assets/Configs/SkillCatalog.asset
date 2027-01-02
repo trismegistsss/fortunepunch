@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510866a8e72b26e43b4e3702545ba306, type: 3}
+  m_Name: SkillCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::com.FortunePunch.Skills.SkillCatalog
+  boosters:
+  - id: booster_hummer_down
+    title: "\u041C\u043E\u043B\u043E\u0442 \u0440\u044B\u0446\u0430\u0440\u044F"
+    hint: "\u043D\u0430 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u043C \u0431\u0430\u0440\u0430\u0431\u0430\u043D\u0435
+      \u0432\u044B\u043F\u0430\u0434\u0443\u0442 \u043C\u0435\u0447\u0438"
+    icon: {fileID: 21300000, guid: 3e4e41ed5653e9a46a00c31f5a898806, type: 3}
+  - id: booster_precision_strike
+    title: "\u0422\u043E\u0447\u043D\u044B\u0439 \u0443\u0434\u0430\u0440"
+    hint: "\u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u0431\u0430\u0440\u0430\u0431\u0430\u043D
+      \u0441\u0442\u0430\u043D\u0435\u0442 Wild"
+    icon: {fileID: 21300000, guid: 25d1b8039917ceb44b8017867594576a, type: 3}
+  - id: booster_shockwave
+    title: "\u0423\u0434\u0430\u0440\u043D\u0430\u044F \u0432\u043E\u043B\u043D\u0430"
+    hint: "\u0441\u0440\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440\u0430\u0431\u0430\u043D
+      Wild, \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 x1,5"
+    icon: {fileID: 21300000, guid: 7583f0af288c76840842ec1d10a3b11c, type: 3}
+  - id: booster_teleport
+    title: "\u0422\u0435\u043B\u0435\u043F\u043E\u0440\u0442"
+    hint: "\u0441\u0438\u043C\u0432\u043E\u043B \u043F\u0440\u043E\u0448\u043B\u043E\u0439
+      \u043B\u0438\u043D\u0438\u0438 \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F
+      \u043D\u0430 \u0431\u0430\u0440\u0430\u0431\u0430\u043D\u0435"
+    icon: {fileID: 21300000, guid: 914634bc842037945a776897095d79ea, type: 3}
+  - id: booster_multipler
+    title: "\u041C\u043D\u043E\u0436\u0438\u0442\u0435\u043B\u044C"
+    hint: "\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043B\u0438\u043D\u0438\u0438
+      x2"
+    icon: {fileID: 21300000, guid: 66712d0edca922b4896f19303fea4e5f, type: 3}
+  - id: booster_twin_blast
+    title: "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u0432\u0437\u0440\u044B\u0432"
+    hint: "+1 \u0432\u0440\u0430\u0449\u0435\u043D\u0438\u0435 \u0432 \u044D\u0442\u043E\u0442
+      \u0445\u043E\u0434"
+    icon: {fileID: 21300000, guid: 82fbb71c511668b459aae958440c6f8f, type: 3}
+  - id: booster_chaos_sweep
+    title: "\u0412\u0438\u0445\u0440\u044C \u0445\u0430\u043E\u0441\u0430"
+    hint: "\u0434\u0432\u0430 \u0438\u0441\u0445\u043E\u0434\u0430, \u0431\u0435\u0440\u0451\u0442\u0441\u044F
+      \u043B\u0443\u0447\u0448\u0438\u0439"
+    icon: {fileID: 21300000, guid: 92cc246469f831c4c89fd01629751e93, type: 3}
+  - id: booster_lighting_strike
+    title: "\u041C\u043E\u043B\u043D\u0438\u044F"
+    hint: "\u0434\u0432\u0430 \u0431\u0430\u0440\u0430\u0431\u0430\u043D\u0430 \u0441\u0442\u0430\u043D\u0443\u0442
+      Wild"
+    icon: {fileID: 21300000, guid: cdcf651d2ff82e84b907cfffbf91fdef, type: 3}
+  - id: booster_color_cascade
+    title: "\u0426\u0432\u0435\u0442\u043D\u043E\u0439 \u043A\u0430\u0441\u043A\u0430\u0434"
+    hint: "\u0432\u0441\u0435 \u0444\u0438\u0448\u043A\u0438 \u0441\u0442\u0430\u043D\u0443\u0442
+      \u0446\u0432\u0435\u0442\u0430 \u0433\u0435\u0440\u043E\u044F"
+    icon: {fileID: 21300000, guid: ce48329e4ef508449bd74d5600471c4b, type: 3}
+  - id: booster_power_spark
+    title: "\u0418\u0441\u043A\u0440\u0430 \u0441\u0438\u043B\u044B"
+    hint: "\u043D\u0430 \u043B\u0438\u043D\u0438\u0438 \u0433\u0430\u0440\u0430\u043D\u0442\u0438\u0440\u043E\u0432\u0430\u043D
+      x2"
+    icon: {fileID: 21300000, guid: 62594d5396e21db4a82c4f2fbf211ffa, type: 3}
+  - id: booster_gem_forge
+    title: "\u041A\u0443\u0437\u043D\u0438\u0446\u0430"
+    hint: "\u0434\u043E \u0434\u0432\u0443\u0445 \u0444\u0438\u0448\u0435\u043A \u0441\u0442\u0430\u043D\u0443\u0442
+      \u043C\u0435\u0447\u0430\u043C\u0438"
+    icon: {fileID: 21300000, guid: 2c54a43aac467224685f8c1ed436b8a0, type: 3}
+  - id: booster_power_crystal
+    title: "\u041A\u0440\u0438\u0441\u0442\u0430\u043B\u043B \u043C\u043E\u0449\u0438"
+    hint: "\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043B\u0438\u043D\u0438\u0438
+      x2,5"
+    icon: {fileID: 21300000, guid: 0a23b96120d898e4d8cc440a1a5a24c4, type: 3}
+  perks:
+  - id: powerup_hammer
+    title: "\u041C\u043E\u043B\u043E\u0442"
+    hint: "\u043F\u0435\u0440\u0435\u0441\u043F\u0438\u043D \u043E\u0434\u043D\u043E\u0433\u043E
+      \u0431\u0430\u0440\u0430\u0431\u0430\u043D\u0430 \u043F\u043E\u0441\u043B\u0435
+      \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438"
+    icon: {fileID: 21300000, guid: c1490ff7eb92ea849a00d7caa2b7339e, type: 3}
+  - id: powerup_shuffle
+    title: "\u041F\u0435\u0440\u0435\u043C\u0435\u0448\u0430\u0442\u044C"
+    hint: "\u043F\u0435\u0440\u0435\u0441\u043F\u0438\u043D \u0432\u0441\u0435\u0445
+      \u0431\u0430\u0440\u0430\u0431\u0430\u043D\u043E\u0432 \u043F\u043E\u0441\u043B\u0435
+      \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438"
+    icon: {fileID: 21300000, guid: c2423ee320d8ed246a6ba02d563096a4, type: 3}
+  - id: powerup_strength_boost
+    title: "\u0421\u0438\u043B\u0430"
+    hint: "\u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0443\u0434\u0430\u0440
+      +20%"
+    icon: {fileID: 21300000, guid: 8c01b271d7b63004097a2bcefee90818, type: 3}
+  - id: powerup_lucky_strike
+    title: "\u0423\u0434\u0430\u0447\u0430"
+    hint: "Wild \u043D\u0430 \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u043E\u043C
+      \u0431\u0430\u0440\u0430\u0431\u0430\u043D\u0435"
+    icon: {fileID: 21300000, guid: 7ba13032c50082c459625834fde9a551, type: 3}
+  - id: powerup_remove_cross
+    title: "\u0424\u0438\u043A\u0441\u0430\u0446\u0438\u044F"
+    hint: "\u0431\u0430\u0440\u0430\u0431\u0430\u043D \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442
+      \u043F\u0440\u043E\u0448\u043B\u044B\u0439 \u0441\u0438\u043C\u0432\u043E\u043B"
+    icon: {fileID: 21300000, guid: a58fcba6c26986643a4f3bb0e990696c, type: 3}
+  - id: powerup_shield
+    title: "\u0429\u0438\u0442"
+    hint: "\u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0443\u0434\u0430\u0440
+      \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u0430 \u0441\u043B\u0430\u0431\u0435\u0435
+      \u0432\u0434\u0432\u043E\u0435"
+    icon: {fileID: 21300000, guid: 280d470074f52b649b9b5f9747ba3d82, type: 3}
+  - id: powerup_power_surge
+    title: "\u041F\u0440\u0438\u043B\u0438\u0432 \u0441\u0438\u043B"
+    hint: "+3 \u0437\u0430\u0440\u044F\u0434\u0430 \u0443\u0441\u0438\u043B\u0438\u0442\u0435\u043B\u044F"
+    icon: {fileID: 21300000, guid: e168275b3cad5484d92b2f3d8bc0d77b, type: 3}
+  - id: powerup_double_damage
+    title: "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u0443\u0440\u043E\u043D"
+    hint: "\u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0443\u0434\u0430\u0440
+      x2"
+    icon: {fileID: 21300000, guid: 53796bced50ade246bea10b7c83a2fb7, type: 3}
+  - id: powerup_color_merge
+    title: "\u0421\u043B\u0438\u044F\u043D\u0438\u0435 \u0446\u0432\u0435\u0442\u0430"
+    hint: "\u0432\u0441\u0435 \u0444\u0438\u0448\u043A\u0438 \u0441\u0442\u0430\u043D\u0443\u0442
+      \u0446\u0432\u0435\u0442\u0430 \u0433\u0435\u0440\u043E\u044F"
+    icon: {fileID: 21300000, guid: 6634987b7ea6b964c830abdbe2807769, type: 3}
+  - id: powerup_instant_recharge
+    title: "\u041F\u0435\u0440\u0435\u0437\u0430\u0440\u044F\u0434\u043A\u0430"
+    hint: "\u043F\u043E\u043B\u043D\u0430\u044F \u0448\u043A\u0430\u043B\u0430 \u0443\u0441\u0438\u043B\u0438\u0442\u0435\u043B\u044F"
+    icon: {fileID: 21300000, guid: ec7caff11e2c72848aaaf9e842a67200, type: 3}
+  sets:
+  - heroes:
+    - knight
+    - dwarf
+    - golem
+    boosters:
+    - booster_hummer_down
+    - booster_precision_strike
+    - booster_shockwave
+  - heroes:
+    - witch
+    - demon
+    - alien
+    boosters:
+    - booster_teleport
+    - booster_multipler
+    - booster_twin_blast
+  - heroes:
+    - wizard
+    - eldar
+    boosters:
+    - booster_chaos_sweep
+    - booster_lighting_strike
+    - booster_color_cascade
+  - heroes:
+    - barbarian
+    - beastman
+    - ninja
+    boosters:
+    - booster_power_spark
+    - booster_gem_forge
+    - booster_power_crystal

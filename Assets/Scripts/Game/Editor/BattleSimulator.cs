@@ -2,6 +2,7 @@ using System;
 using System.Text;
 using com.FortunePunch.Battle;
 using com.FortunePunch.Characters;
+using com.FortunePunch.Skills;
 using com.FortunePunch.Slot;
 using UnityEditor;
 using UnityEngine;
@@ -19,7 +20,8 @@ namespace com.FortunePunch.EditorTools
             var config = AssetDatabase.LoadAssetAtPath<BattleConfig>("Assets/Configs/Balance/BattleConfig.asset");
             var slot = AssetDatabase.LoadAssetAtPath<SlotConfig>("Assets/Configs/Slot/SlotConfig.asset");
             var heroes = AssetDatabase.LoadAssetAtPath<CharacterDatabase>("Assets/Configs/Characters/CharacterDatabase.asset");
-            var report = new StringBuilder("[Simulator] зеркальные бои, боты ставят случайно\n");
+            _catalog = AssetDatabase.LoadAssetAtPath<SkillCatalog>("Assets/Configs/SkillCatalog.asset");
+            var report = new StringBuilder("[Simulator] зеркальные бои; оба включают усилитель, когда шкала полна\n");
 
             foreach (var playerLevel in new[] { 1, 4, 7 })
             foreach (var bet in new[] { 10, 50, 100 })
@@ -38,7 +40,7 @@ namespace com.FortunePunch.EditorTools
             for (var battle = 0; battle < Battles; battle++)
             {
                 var hero = heroes.characters[rng.Next(heroes.characters.Count)];
-                var sides = new[] { Create(hero), Create(hero) };
+                var sides = new[] { Create(config, hero), Create(config, hero) };
                 int round;
                 for (round = 1; round <= rule.rounds + 10; round++)
                 {
@@ -47,29 +49,27 @@ namespace com.FortunePunch.EditorTools
                         var side = sides[turn];
                         var other = sides[1 - turn];
                         var left = rule.spins;
-                        var free = false;
-                        var bet = 0;
-                        while ((free || left > 0 && side.Gems >= config.minBet) && side.Hp > 0 && other.Hp > 0)
+                        while (left > 0 && side.Gems >= config.minBet && side.Hp > 0 && other.Hp > 0)
                         {
-                            if (!free)
-                            {
-                                var limit = config.MaxBet(side.Gems, left + rule.spins * Mathf.Max(0, rule.rounds - round));
-                                bet = Mathf.Clamp(wanted, config.minBet, limit);
-                                side.Gems -= bet;
-                                staked += bet;
-                                left--;
-                            }
+                            var limit = config.MaxBet(side.Gems, left + rule.spins * Mathf.Max(0, rule.rounds - round));
+                            left += SkillRules.UseBooster(side, rng);
+                            var roll = SkillRules.Roll(slot, side, rng);
+                            var bet = roll.Altered ? 0 : Mathf.Clamp(wanted, config.minBet, limit);
+                            side.Gems -= bet;
+                            staked += bet;
+                            left--;
 
-                            var line = new SlotSymbolConfig[3];
-                            for (var i = 0; i < 3; i++) line[i] = slot.RandomSymbol(rng);
-                            var result = SlotEvaluator.Evaluate(slot, line);
-                            var outcome = BattleLogic.Resolve(config, side, other, result, line, bet,
-                                config.DamageCoefficient(rule.spins), () => (float)rng.NextDouble());
-                            side.Gems += outcome.Payout;
-                            paid += outcome.Payout;
+                            var result = SlotEvaluator.Evaluate(slot, roll.Line);
+                            var outcome = BattleLogic.Resolve(config, side, other, result, roll.Line,
+                                roll.Altered ? config.defaultBet : bet,
+                                config.DamageCoefficient(rule.spins) * roll.Power, () => (float)rng.NextDouble(),
+                                !roll.Altered);
+                            side.Previous = roll.Line;
+                            var payout = roll.Altered ? 0 : outcome.Payout;
+                            side.Gems += payout;
+                            paid += payout;
                             spinsDone++;
                             if (result.WinType == SlotWinType.Triple && left < rule.spins) left++;
-                            free = outcome.FreeSpin;
                         }
 
                         other.Shield = 0;
@@ -96,10 +96,17 @@ namespace com.FortunePunch.EditorTools
 
         private static float Share(Fighter fighter) => (float)fighter.Hp / fighter.Stats.hp;
 
-        private static Fighter Create(CharacterConfig hero)
+        private static SkillCatalog _catalog;
+
+        private static Fighter Create(BattleConfig config, CharacterConfig hero)
         {
             var stats = hero.GetStats(1);
-            return new Fighter { Hero = hero, Stats = stats, Hp = stats.hp, Gems = 1000 };
+            var booster = _catalog.DefaultBooster(hero.id, 1);
+            return new Fighter
+            {
+                Hero = hero, Stats = stats, Hp = stats.hp, Gems = 1000, Booster = booster,
+                ChargeMax = config.tables.boosters.Find(b => b.id == booster).charge
+            };
         }
     }
 }

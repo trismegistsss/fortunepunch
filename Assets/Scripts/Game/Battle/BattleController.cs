@@ -1,9 +1,11 @@
 using System.Collections;
+using System.Collections.Generic;
 using com.FortunePunch.Balance;
 using com.FortunePunch.Characters;
 using com.FortunePunch.Core;
 using com.FortunePunch.Data;
 using com.FortunePunch.Leaderboards;
+using com.FortunePunch.Skills;
 using com.FortunePunch.Slot;
 using DG.Tweening;
 using UnityEngine;
@@ -38,12 +40,23 @@ namespace com.FortunePunch.Battle
         private bool _spinRequested;
         private bool _paused;
         private bool _finished;
+        private SkillInventory _skills;
+        private List<string> _perks;
+        private readonly HashSet<string> _usedPerks = new();
+        private string _targeting;          // ждём выбор барабана для этого умения
+        private string _reroll;             // выбранный переспин после остановки
+        private int _rerollReel;
+        private bool _afterStop;
+        private int _bonusSpins;            // вращения, добавленные усилителем
 
         public Fighter Player => _player;
         public Fighter Enemy => _enemy;
 
-        public void Construct(BattleConfig config, PlayerBalance balance, HeroRoster roster, CharacterDatabase characters)
+        public void Construct(BattleConfig config, PlayerBalance balance, HeroRoster roster, CharacterDatabase characters,
+            SkillInventory skills)
         {
+            _skills = skills;
+            _perks = skills.Loadout();
             _config = config;
             _balance = balance;
             _roster = roster;
@@ -56,9 +69,17 @@ namespace com.FortunePunch.Battle
             _player = Create("ВЫ", balance.Cups, hero, level, balance.Gems);
             _enemy = Create(BattleSetup.HasOpponent ? BattleSetup.OpponentName : Leaderboard.RandomFakeName(),
                 BattleSetup.HasOpponent ? BattleSetup.OpponentCups : balance.Cups, opponent, level, balance.Gems);
+            Equip(_player, skills.Booster(hero.id, level));
+            Equip(_enemy, skills.Catalog.DefaultBooster(opponent.id, level));
             _bet = config.defaultBet;
             _betLimit = config.maxBet;
             _rule = config.Rule(balance.Level);
+        }
+
+        private void Equip(Fighter fighter, string booster)
+        {
+            fighter.Booster = booster;
+            fighter.ChargeMax = _config.tables.boosters.Find(b => b.id == booster).charge;
         }
 
         private static Fighter Create(string name, int cups, CharacterConfig hero, int level, int gems)
@@ -79,8 +100,12 @@ namespace com.FortunePunch.Battle
             view.ExitConfirmed += Surrender;
             view.ContinueClicked += () => SceneManager.LoadScene(MainScene);
 
-            view.player.Setup(_player, _config.freeSpinCharges);
-            view.enemy.Setup(_enemy, _config.freeSpinCharges);
+            view.BoosterClicked += OnBooster;
+            view.PerkClicked += OnPerk;
+            view.ReelClicked += OnReel;
+            view.player.Setup(_player, _player.ChargeMax);
+            view.enemy.Setup(_enemy, _enemy.ChargeMax);
+            RefreshSkills();
             view.SetControls(false);
             view.ShowTime(0f, _config.turnSeconds);
             view.ShowSteps(true, _rule.spins, _rule.spins);
@@ -112,7 +137,92 @@ namespace com.FortunePunch.Battle
 
         private void OnSpin()
         {
-            if (_waitingSpin && !_paused) _spinRequested = true;
+            if (!_waitingSpin || _paused) return;
+            CancelTargeting();
+            _spinRequested = true;
+        }
+
+        private void OnBooster()
+        {
+            if (!_waitingSpin || _paused || _afterStop || !SkillRules.BoosterReady(_player)) return;
+            Choose(_player.Booster);
+        }
+
+        private void OnPerk(int index)
+        {
+            if (!_waitingSpin || _paused || index >= _perks.Count || !PerkUsable(_perks[index])) return;
+            Choose(_perks[index]);
+        }
+
+        private void Choose(string id)
+        {
+            if (!SkillRules.NeedsReel(id))
+            {
+                CancelTargeting();
+                Use(id, 0);
+                return;
+            }
+
+            _targeting = id;
+            view.ShowTargets(true);
+            view.ShowHint("Выберите барабан");
+        }
+
+        private void OnReel(int reel)
+        {
+            if (_targeting == null || _paused) return;
+            var id = _targeting;
+            CancelTargeting();
+            Use(id, reel);
+        }
+
+        private void CancelTargeting()
+        {
+            _targeting = null;
+            view.ShowTargets(false);
+        }
+
+        private void Use(string id, int reel)
+        {
+            if (id != _player.Booster)
+            {
+                _usedPerks.Add(id);
+                _skills.Consume(id);
+            }
+
+            var title = id == _player.Booster ? _skills.Catalog.Booster(id).title : _skills.Catalog.Perk(id).title;
+            view.ShowHint(title);
+            if (_afterStop)
+            {
+                _reroll = id;
+                _rerollReel = reel;
+                _spinRequested = true;
+            }
+            else _bonusSpins += SkillRules.Activate(_player, id, reel);
+
+            Redraw();
+            RefreshSkills();
+        }
+
+        // перед вращением доступны обычные перки, после остановки - только переспины
+        private bool PerkUsable(string id)
+        {
+            if (_usedPerks.Contains(id) || SkillRules.AfterStop(id) != _afterStop) return false;
+            return !SkillRules.NeedsPrevious(id) || _player.Previous != null;
+        }
+
+        private void RefreshSkills()
+        {
+            var booster = _skills.Catalog.Booster(_player.Booster);
+            view.ShowBooster(booster.icon, _waitingSpin && !_afterStop && SkillRules.BoosterReady(_player),
+                _player.Armed.FindIndex(a => a.id == _player.Booster) >= 0);
+            for (var i = 0; i < view.PerkSlots; i++)
+            {
+                var id = i < _perks.Count ? _perks[i] : null;
+                view.ShowPerk(i, id == null ? null : _skills.Catalog.Perk(id).icon,
+                    id != null && _waitingSpin && PerkUsable(id),
+                    id != null && _player.Armed.FindIndex(a => a.id == id) >= 0);
+            }
         }
 
         private IEnumerator Run()
@@ -148,75 +258,102 @@ namespace com.FortunePunch.Battle
         private int CompareHealth() =>
             ((long)_player.Hp * _enemy.Stats.hp).CompareTo((long)_enemy.Hp * _player.Stats.hp);
 
-        // ход: несколько вращений под один таймер; тройка возвращает вращение, фриспин его не тратит
+        // ход: несколько вращений под один таймер; тройка возвращает вращение
         private IEnumerator Turn(bool own, int roundsAfter)
         {
             var side = own ? _player : _enemy;
             var other = own ? _enemy : _player;
             var spins = _rule.spins;
             var left = spins;
-            var bet = 0;
-            var free = false;
             _turnLeft = _config.turnSeconds;
+            _bonusSpins = 0;
             view.ShowSteps(own, left, spins);
 
             yield return Show(own ? BattleBanner.PlayerTurn : BattleBanner.EnemyTurn);
 
-            while ((free || left > 0 && CanBet(side)) && _player.Hp > 0 && _enemy.Hp > 0)
+            while (left > 0 && CanBet(side) && _player.Hp > 0 && _enemy.Hp > 0)
             {
                 var limit = _config.MaxBet(side.Gems, left + spins * roundsAfter);
                 if (own)
                 {
-                    if (!free) _betLimit = limit;
-                    yield return WaitPlayer(free, bet);
+                    _betLimit = limit;
+                    yield return WaitPlayer();
                     if (!_spinRequested) break;      // время вышло: остальные вращения сгорают
+                    left += _bonusSpins;
+                    _bonusSpins = 0;
                 }
-                else yield return WaitBot();
-
-                if (!free)
+                else
                 {
-                    bet = own ? _bet : Mathf.Clamp(_config.botBets[_rng.Next(_config.botBets.Length)], _config.minBet, limit);
-                    if (own) _balance.TrySpend(CurrencyType.Gems, bet);
-                    side.Gems = own ? _balance.Gems : side.Gems - bet;
-                    view.ShowSteps(own, --left, spins);
+                    yield return WaitBot();
+                    left += SkillRules.UseBooster(side, _rng);
+                    Redraw();
                 }
+
+                var roll = SkillRules.Roll(slot.Config, side, _rng);
+                var bet = roll.Altered ? 0
+                    : own ? _bet : Mathf.Clamp(_config.botBets[_rng.Next(_config.botBets.Length)], _config.minBet, limit);
+                if (own) _balance.TrySpend(CurrencyType.Gems, bet);
+                side.Gems = own ? _balance.Gems : side.Gems - bet;
+                left--;
+                view.ShowSteps(own, left, Mathf.Max(spins, left));
 
                 view.ShowBet(bet);
+                view.ShowHint(roll.Altered ? "Без ставки: линию изменило умение" : "");
+                if (own) RefreshSkills();
                 Redraw();
 
-                var line = new SlotSymbolConfig[3];
-                for (var i = 0; i < line.Length; i++) line[i] = slot.Config.RandomSymbol(_rng);
-                var done = false;
+                var line = roll.Line;
                 var result = default(SlotResult);
-                slot.Spin(r => { result = r; done = true; }, line);
-                while (!done) yield return null;
+                yield return Spin(line, r => result = r);
+                var paid = bet * result.Multiplier;     // выплата всегда по первой линии
 
-                var outcome = BattleLogic.Resolve(_config, side, other, result, line, bet,
-                    _config.DamageCoefficient(spins), () => (float)_rng.NextDouble());
-                if (outcome.Payout > 0)
+                if (own)
                 {
-                    if (own) _balance.Add(CurrencyType.Gems, outcome.Payout);
-                    side.Gems = own ? _balance.Gems : side.Gems + outcome.Payout;
+                    yield return WaitReroll();
+                    if (_reroll != null)
+                    {
+                        line = SkillRules.Reroll(slot.Config, line, _reroll, _rerollReel, _rng);
+                        yield return Spin(line, r => result = r);
+                    }
+                }
+
+                var outcome = BattleLogic.Resolve(_config, side, other, result, line,
+                    roll.Altered ? _config.defaultBet : bet, _config.DamageCoefficient(spins) * roll.Power,
+                    () => (float)_rng.NextDouble(), !roll.Altered);
+                side.Previous = line;
+                if (paid > 0)
+                {
+                    if (own) _balance.Add(CurrencyType.Gems, paid);
+                    side.Gems = own ? _balance.Gems : side.Gems + paid;
                 }
 
                 if (result.WinType == SlotWinType.Triple && left < spins) view.ShowSteps(own, ++left, spins);
 
+                view.ShowHint("");
                 yield return Present(own, outcome);
-                free = outcome.FreeSpin;
             }
 
             view.ShowTime(0f, _config.turnSeconds);
         }
 
-        // фриспин идёт по прошлой ставке, менять её нельзя
-        private IEnumerator WaitPlayer(bool free, int freeBet)
+        private IEnumerator Spin(SlotSymbolConfig[] line, System.Action<SlotResult> done)
         {
-            if (free) view.ShowBet(freeBet);
-            else SetBet(_bet);
+            var stopped = false;
+            slot.Spin(r =>
+            {
+                done(r);
+                stopped = true;
+            }, line);
+            while (!stopped) yield return null;
+        }
 
+        private IEnumerator WaitPlayer()
+        {
+            SetBet(_bet);
             view.SetControls(true);
             _waitingSpin = true;
             _spinRequested = false;
+            RefreshSkills();
 
             while (!_spinRequested && _turnLeft > 0f)
             {
@@ -227,7 +364,44 @@ namespace com.FortunePunch.Battle
 
             while (_paused) yield return null;
             _waitingSpin = false;
+            CancelTargeting();
             view.SetControls(false);
+            RefreshSkills();
+        }
+
+        // окно после остановки барабанов: молот или перемешивание; SPIN - оставить как есть
+        private IEnumerator WaitReroll()
+        {
+            _reroll = null;
+            _afterStop = true;
+            if (!_perks.Exists(PerkUsable))
+            {
+                _afterStop = false;
+                yield break;
+            }
+
+            view.SetControls(false);
+            view.SetSpin(true);
+            view.ShowHint("Переспин? SPIN - оставить");
+            _waitingSpin = true;
+            _spinRequested = false;
+            RefreshSkills();
+
+            var wait = _config.rerollSeconds;
+            while (!_spinRequested && (wait > 0f || _targeting != null))
+            {
+                if (!_paused) wait -= Time.deltaTime;
+                if (!_paused && _targeting != null && wait < -_config.rerollSeconds) CancelTargeting();
+                yield return null;
+            }
+
+            while (_paused) yield return null;
+            _waitingSpin = false;
+            _afterStop = false;
+            CancelTargeting();
+            view.SetSpin(false);
+            view.ShowHint("");
+            RefreshSkills();
         }
 
         private IEnumerator WaitBot()
@@ -258,16 +432,14 @@ namespace com.FortunePunch.Battle
 
             if (outcome.Shield > 0) view.Float(own, $"Щит +{outcome.Shield}", ShieldColor);
             if (outcome.Heal > 0) view.Float(own, $"+{outcome.Heal}", HealColor);
-            if (outcome.FreeSpin) view.Float(own, "ФРИСПИН!", Color.yellow);
-
             Redraw();
             yield return new WaitForSeconds(0.9f);
         }
 
         private void Redraw()
         {
-            view.player.Show(_player, _config.freeSpinCharges);
-            view.enemy.Show(_enemy, _config.freeSpinCharges);
+            view.player.Show(_player, _player.ChargeMax);
+            view.enemy.Show(_enemy, _enemy.ChargeMax);
         }
 
         private IEnumerator Show(BattleBanner banner, string title = null)

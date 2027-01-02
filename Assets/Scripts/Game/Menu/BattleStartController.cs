@@ -22,11 +22,12 @@ namespace com.FortunePunch.MainMenu
         private readonly GemPopupController _gems;
         private readonly HeroRoster _roster;
         private readonly RecoveryPopupController _recovery;
+        private readonly PrepController _prep;
         private bool _loading;
 
         public BattleStartController(Button play, PlayerBalance balance, BattleConfig battle,
             OpponentSearchController search, GemPopupController gems,
-            HeroRoster roster, RecoveryPopupController recovery)
+            HeroRoster roster, RecoveryPopupController recovery, PrepController prep)
         {
             _play = play;
             _balance = balance;
@@ -35,6 +36,7 @@ namespace com.FortunePunch.MainMenu
             _gems = gems;
             _roster = roster;
             _recovery = recovery;
+            _prep = prep;
         }
 
         public void Initialize() => _play.onClick.AddListener(OnPlay);
@@ -59,7 +61,7 @@ namespace com.FortunePunch.MainMenu
                 return;
             }
 
-            _search.Open(EnterBattle);
+            _prep.Open(() => _search.Open(EnterBattle));
         }
 
         private void EnterBattle()

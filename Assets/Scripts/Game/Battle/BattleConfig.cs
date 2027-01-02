@@ -25,8 +25,10 @@ namespace com.FortunePunch.Battle
         [Header("Ход")]
         [Tooltip("Один таймер на весь ход; не потраченные вращения сгорают")]
         [Min(1)] public float turnSeconds = 60f;
-        [Tooltip("Сколько символов своего цвета даёт фриспин")]
-        [Min(1)] public int freeSpinCharges = 2;
+        [Tooltip("Сколько зарядов усилителя даёт фишка своего цвета на линии")]
+        [Min(1)] public int chargePerChip = 2;
+        [Tooltip("Сколько ждать переспина молотом или перемешиванием после остановки")]
+        [Min(0)] public float rerollSeconds = 3f;
 
         [Header("Таблицы (раунды, вращения, трофеи, восстановление)")]
         public GameTables tables;
